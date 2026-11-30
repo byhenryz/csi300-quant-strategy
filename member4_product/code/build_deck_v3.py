@@ -799,9 +799,9 @@ def build_main_deck(D: dict):
         ["对比维度", "被动沪深300\n指数 ETF", "中高频量价\n指增私募", "主动价值红利\n公募基金", "本产品：沪深300\n价值低波 M4"],
         [
             ["收益与选股机制", "完全复制市值\n加权宽基指数", "多周期高频量价\n与机器学习", "基金经理主观\n基本面深度选股", "四因子等权打分\n+前75名保留缓冲"],
-            ["典型费率结构", "管理+托管约\n0.15%+0.05%", "行业惯例约\n1.0%+20% 提成", "固定管理+托管\n约 1.20%+0.20%", "机构C档 0.60%+0.15%\n+15% 超额高水位"],
-            ["换手与摩擦特征", "极低（仅随指数\n定期样本调整）", "年化单边换手\n常达数十倍", "偏低\n（主观中长期持有）", "单次单边 2.74%\n（年化单边约1.39倍）"],
-            ["主要适用局限", "弱市承受完整\n指数回撤(-24.8%)", "依赖算力投入且受\n盘口流动性约束", "风格持续性受投研\n人员变更影响", "强成长牛市弹性\n弱于高贝塔策略"],
+            ["费率收取机制", "低廉固定管理\n与托管费（无提成）", "固定管理费叠加\n业绩报酬提成", "固定管理与托管费\n（通常无提成）", "机构C档 0.60%+0.15%\n+15% 超额高水位"],
+            ["换手与摩擦特征", "极低（仅随指数\n定期样本调整）", "显著偏高（高频信号\n交易摩擦较大）", "偏低\n（主观中长期持有）", "单次单边 2.74%\n（每5交易日调仓）"],
+            ["主要适用局限", "无主动防御，弱市\n承担完整指数回撤", "依赖算力投入且受\n盘口流动性约束", "风格持续性受投研\n人员变更影响", "强成长牛市弹性\n弱于高贝塔策略"],
             ["核心配置定位", "低成本纯贝塔\n工具型配置", "高弹性超额\n进取型配置", "主观精选价值\n配置型产品", "规则透明可复现\n稳健防御型底仓"],
         ], font_size=8.5, highlight_rows={4}, col_widths=[1.04, 1.22, 1.30, 1.24, 1.29], left_align_cols={0})
     tbl_ids = track_ids(s, n2)
@@ -809,9 +809,9 @@ def build_main_deck(D: dict):
     n3 = len(s.shapes)
     add_rule(s, 6.52, 5.96, 6.09, 0.012, HAIRLINE)
     add_rule(s, 6.52, 5.96, 0.40, 0.026, SAGE_DEEP)
-    add_tb(s, 6.52, 6.12, 6.09, 0.72,
-           "在被动宽基 ETF、中高频量化指增与主动价值公募之间，M4 定位为规则白盒可复现、低摩擦损耗的大盘防御底仓。",
-           size=11.5, bold=True, color=INK, line_spacing=1.32, is_heading=True)
+    add_tb(s, 6.52, 6.10, 6.09, 0.78,
+           "注：外部同业按产品通行机制定性对比；回测期内基准沪深300价格指数最大回撤为 -24.80%，本策略 M4（-15.88%）定位为规则白盒、低摩擦的大盘防御底仓。",
+           size=10.6, bold=True, color=INK, line_spacing=1.30, is_heading=True)
     sum_ids = track_ids(s, n3)
     add_click_builds(s, [[(fig_ids, 0)], [(tbl_ids, 0)], [(sum_ids, 0)]])
 
@@ -829,13 +829,13 @@ def build_main_deck(D: dict):
 
     n2 = len(s.shapes)
     add_editorial_note(
-        s, 0.72, 5.48, 5.72, "3 亿与 5 亿元执行情景尾部超限核查",
+        s, 0.72, 5.48, 5.72, "已测 3 亿与 5 亿元情景尾部超限核查",
         f"沪深300 M4 的 1日/假设3日拆单/5日清仓 5% P10 为 {cap_hs['p10_1d_5pct_yi']:.2f} / {cap_hs['p10_3d_5pct_yi']:.2f} / {cap_hs['p10_5d_liq_yi']:.2f} 亿元。3 亿情景下 3日拆单与 5日清仓均 0 期超限（单日调仓 15/184 期超限）；5 亿情景下单日 {int(cs_5['breach_1d_5pct_cnt'])}/184 期、假设 3 日拆单 {int(cs_5['breach_3d_5pct_cnt'])}/184 期、5 日清仓 {int(cs_5['breach_5d_liq_cnt'])}/185 期（最长 {cs_5['max_liq_days_5pct']:.3f} 天）超限。",
         accent=TERRA_DEEP, head_size=11.8, body_size=10.4,
     )
     add_editorial_note(
-        s, 6.88, 5.48, 5.72, "10 亿与 15 亿元情景及拆单口径说明",
-        f"10 亿元情景下假设 3 日拆单与 5 日清仓超限分别为 {int(cs_10['breach_3d_5pct_cnt'])}/184 期与 {int(cs_10['breach_5d_liq_cnt'])}/185 期；15 亿元情景下升至 {int(cs_15['breach_3d_5pct_cnt'])}/184 期与 {int(cs_15['breach_5d_liq_cnt'])}/185 期。主回测采用次日开盘集中撮合，多日拆单属独立执行情景，首期宜控制在 3–6 亿低超限情景并配合尾部拆单。",
+        s, 6.88, 5.48, 5.72, "已测 10 亿与 15 亿元情景及拆单口径说明",
+        f"10 亿元情景下假设 3 日拆单与 5 日清仓超限分别为 {int(cs_10['breach_3d_5pct_cnt'])}/184 期与 {int(cs_10['breach_5d_liq_cnt'])}/185 期；15 亿元情景下升至 {int(cs_15['breach_3d_5pct_cnt'])}/184 期与 {int(cs_15['breach_5d_liq_cnt'])}/185 期。主回测采用次日开盘集中撮合，多日拆单属独立执行情景；对比已测四档结果，首期宜对应 3–5 亿元情景并配合尾部拆单。",
         accent=OCHRE_DEEP, head_size=11.8, body_size=10.4,
     )
     note_ids = track_ids(s, n2)
@@ -882,13 +882,13 @@ def build_main_deck(D: dict):
     add_header(s, "02 产品方案", "雪球公开组合归档运行凭证与三项研究边界说明", 14)
 
     n1 = len(s.shapes)
-    add_tb(s, 0.72, 1.52, 5.70, 0.32, f"雪球公开组合 {xv['portfolio_code']} 归档凭证（披露至 {snap_rec['snapshot_date']}）", size=13.5, bold=True, color=INK, is_heading=True)
+    add_tb(s, 0.72, 1.52, 5.70, 0.32, f"雪球公开组合 {xv['portfolio_code']} 脱敏凭证（截至 {snap_rec['snapshot_date']}）", size=13.5, bold=True, color=INK, is_heading=True)
     live_img = M4_XQ / snap_rec["composite_screenshot_relpath"]
     add_soft_rect(s, 0.72, 1.94, 5.70, 3.38, fill_color=BG_PAPER, border_color=HAIRLINE, dashed=False)
     add_pic_fit(s, live_img, 0.78, 2.00, 5.58, 3.26)
-    add_tb(s, 0.72, 5.42, 5.70, 1.48,
-           f"组合于 {ib_rec['rebalance_timestamp'][:10]} 按 M0a 30 股分层（4%×10+3%×20）建仓，截至 {snap_rec['snapshot_date']} 归档净值 {snap_rec['unit_nav']:.4f}（累计 {pct(snap_rec['cum_return'])}，同期沪深300 {pct(snap_rec['benchmark_return'])}）；{l1125['signal_date']} 拟议切换单单边换手 {l1125['zh3689205_one_way_turnover_pct']:.2f}%，M4 正式生效日以平台调仓回执为准。50 股主回测（+56.58%）、30 股前 45 缓冲历史映射（+77.63%，换手 3.15%）与平台模拟严格分列。",
-           size=10.1, color=STONE, line_spacing=1.30)
+    add_tb(s, 0.72, 5.42, 5.70, 1.50,
+           f"组合于 {ib_rec['rebalance_timestamp'][:10]} 按 M0a 30 股分层建仓，平台于 {xv['m4_switch_record']['rebalance_timestamp']} 记录切换至冻结主策略 M4（30 股前 45 缓冲代理，单边换手 {l1125['zh3689205_one_way_turnover_pct']:.2f}%）。截至 {snap_rec['snapshot_date']} 脱敏截图，净值 {snap_rec['unit_nav']:.4f}、建仓以来累计 {pct(snap_rec['cum_return'])}（含切换前 M0a 阶段；若评估 M4 切换后收益需另取切换时点净值作起点）。50 股主回测（+56.58%）与 30 股历史映射（+77.63%）严格分列。",
+           size=9.9, color=STONE, line_spacing=1.28)
     left_ids = track_ids(s, n1)
 
     n2 = len(s.shapes)

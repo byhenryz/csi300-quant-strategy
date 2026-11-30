@@ -570,7 +570,7 @@ def fig10_capacity_impact(D: dict) -> None:
     ax2.plot(cv08["aum_yi"], cv08["hs300_M4_main_net_ann"] * 100, color=BURGUNDY, lw=2.0, ls="-", label="沪深300 M4 (Y=0.8)")
     ax2.plot(cv08["aum_yi"], cv08["zz500_M4_peer_net_ann"] * 100, color=PINE, lw=1.6, ls="--", label="中证500 M4 (Y=0.8)")
     ax2.plot(cv08["aum_yi"], cv08["hs300_M0b_highturn_net_ann"] * 100, color=MUTED_RED, lw=1.25, ls="-.", label="沪深300 M0b (Y=0.8)")
-    ax2.axvspan(3.0, 6.0, color=BRONZE, alpha=0.14, label="3–6亿元低超限募资情景")
+    ax2.axvspan(3.0, 5.0, color=BRONZE, alpha=0.14, label="已测3–5亿元情景")
     ax2.axvline(10.0, color=SLATE_BLUE, ls=":", lw=0.9)
     ax2.axvline(15.0, color=SLATE_BLUE, ls=":", lw=0.9)
     ax2.axhline(0, color=INK, lw=0.6)

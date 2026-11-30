@@ -380,7 +380,7 @@ def fig08_capacity(D: dict):
     ax2.plot(cv08["aum_yi"], cv08["hs300_M4_main_net_ann"] * 100, color=TERRA_DEEP, lw=2.3, label="沪深300 M4（Y=0.8）")
     ax2.plot(cv08["aum_yi"], cv08["zz500_M4_peer_net_ann"] * 100, color=SAGE, lw=1.9, ls="--", label="中证500 M4（Y=0.8）")
     ax2.plot(cv08["aum_yi"], cv08["hs300_M0b_highturn_net_ann"] * 100, color=BRICK, lw=1.5, ls="-.", label="沪深300 M0b（高换手）")
-    ax2.axvspan(3.0, 5.0, color=SAGE, alpha=0.18, label="低超限可行区间(3–5亿)")
+    ax2.axvspan(3.0, 5.0, color=SAGE, alpha=0.18, label="已测3–5亿元情景")
     ax2.axvline(6.63, color=OCHRE, ls="--", lw=1.1)
     ax2.text(6.0, -5.5, "6.63亿\n5日清仓P10", fontsize=7.5, color=OCHRE_DEEP, ha="right")
     ax2.axvline(10.0, color=BRICK, ls=":", lw=1.2)
@@ -506,8 +506,8 @@ def fig12_peer_matrix(D: dict):
         # (x, y, size, color, label, dx, dy, ha)
         (8.5, 8.35, 320, TERRA_DEEP, "本产品 · 沪深300 M4（主回测）\n单次换手 2.74% | 回撤 -15.88%\n几何年化 +13.05% (C档费后 +10.39%)", -0.45, -0.05, "right"),
         (6.7, 6.35, 190, SAGE_DEEP, "中证500 M4（跨池同规格对照）\n单次换手 4.37% | 金融均值 22.3%", 0.38, -0.10, "left"),
-        (9.0, 2.35, 170, WARM_GRAY, "被动沪深300指数 ETF\n管理+托管约 0.20% · 换手极低\n无主动防御 · 承受完整指数回撤(-24.8%)", -0.35, 0.72, "right"),
-        (6.0, 4.15, 170, OCHRE_DEEP, "主动价值红利公募基金\n固定费约 1.40% · 换手偏低\n风格稳定度依赖基金经理个人判断", 0.32, 0.05, "left"),
+        (9.0, 2.35, 170, WARM_GRAY, "被动沪深300指数 ETF\n低廉固定费率 · 换手极低\n无主动防御 · 弱市承担完整指数回撤", -0.35, 0.72, "right"),
+        (6.0, 4.15, 170, OCHRE_DEEP, "主动价值红利公募基金\n固定管理费模式 · 换手偏低\n风格稳定度依赖基金经理个人判断", 0.32, 0.05, "left"),
         (2.5, 6.45, 190, OCHRE, "中高频量价指增私募/公募\n换手较高 · 依赖算力与高频因子\n大资金受盘口流动性与冲击成本约束", 0.15, 0.98, "center"),
         (1.6, 2.35, 150, BRICK, "本组实测高频量价对照 M0b\n单次换手 51.70% · 扣费净收益 -8.88%", 0.35, 0.05, "left"),
     ]
