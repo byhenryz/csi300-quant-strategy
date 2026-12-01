@@ -338,7 +338,12 @@ def build_ablation_main_rows(D: dict) -> str:
         ]
         if is_main:
             cells = [f"\\textbf{{\\textcolor{{Primary}}{{{c}}}}}" if i in (0, 1, 7) else f"\\textbf{{{c}}}" for i, c in enumerate(cells)]
-        rows.append(" & ".join(cells) + r" \\")
+            rows.append(r"\rowcolor{BoxBg} " + " & ".join(cells) + r" \\")
+        elif mod == "M5":
+            cells = [f"\\textbf{{\\textcolor{{Secondary}}{{{c}}}}}" if i in (0, 1, 7) else f"\\textbf{{{c}}}" for i, c in enumerate(cells)]
+            rows.append(r"\rowcolor{KpiBg} " + " & ".join(cells) + r" \\")
+        else:
+            rows.append(" & ".join(cells) + r" \\")
 
     hi = D["hs300_idx"]
     rows.append(
@@ -380,7 +385,12 @@ def build_ablation_main_rows(D: dict) -> str:
         ]
         if is_main:
             cells = [f"\\textbf{{\\textcolor{{Primary}}{{{c}}}}}" if i in (0, 1, 7, 8) else f"\\textbf{{{c}}}" for i, c in enumerate(cells)]
-        rows.append(" & ".join(cells) + r" \\")
+            rows.append(r"\rowcolor{BoxBg} " + " & ".join(cells) + r" \\")
+        elif mod == "M5":
+            cells = [f"\\textbf{{\\textcolor{{Secondary}}{{{c}}}}}" if i in (0, 1, 7, 8) else f"\\textbf{{{c}}}" for i, c in enumerate(cells)]
+            rows.append(r"\rowcolor{KpiBg} " + " & ".join(cells) + r" \\")
+        else:
+            rows.append(" & ".join(cells) + r" \\")
 
     zi = D["zz500_idx"]
     rows.append(
@@ -632,6 +642,7 @@ def build_tex_source(D: dict) -> str:
     fm_hs_lt = gdecomp(dc, "hs300_clean", "M4", "factor_lowturn_20")
     fm_hs_lowrisk = fm_hs_lv + fm_hs_lt
     fm_hs_res = gdecomp(dc, "hs300_clean", "M4", "specific_residual_and_timing")
+    fm_hs_net_arith = gdecomp(dc, "hs300_clean", "M4", "net_total_actual")
     fm_zz_lv = gdecomp(dc, "zz500", "M4", "factor_lowvol_60")
     fm_zz_lt = gdecomp(dc, "zz500", "M4", "factor_lowturn_20")
     fm_zz_lowrisk = fm_zz_lv + fm_zz_lt
@@ -866,7 +877,7 @@ def build_tex_source(D: dict) -> str:
 % 1. 机构眉题（Masthead）
 \begin{{tabularx}}{{\textwidth}}{{@{{}}X r@{{}}}}
   {{\sffamily\bfseries\fontsize{{12}}{{13.5}}\selectfont\textcolor{{Primary}}{{列祖列宗量化}}\hspace{{0.45em}}\textcolor{{RuleMuted}}{{|}}\hspace{{0.45em}}\fontsize{{9.2}}{{11}}\selectfont\textcolor{{SubInk}}{{金融工程与量化策略研究}}}} &
-  {{\sffamily\fontsize{{8.6}}{{10.5}}\selectfont\textcolor{{Primary}}{{\bfseries 证券研究报告 · 深度专题}}\hspace{{0.5em}}\textcolor{{SubInk}}{{2026年12月}}}}
+  {{\sffamily\fontsize{{8.6}}{{10.5}}\selectfont\textcolor{{Primary}}{{\bfseries 课程模拟证券研究报告 · 深度专题}}\hspace{{0.5em}}\textcolor{{SubInk}}{{2026年12月}}}}
 \end{{tabularx}}
 \vspace{{1.5pt}}
 {{\color{{Primary}}\rule{{\textwidth}}{{1.5pt}}}}\\[-8.5pt]
@@ -937,10 +948,10 @@ def build_tex_source(D: dict) -> str:
   arc=0pt,
   left=7pt, right=6.5pt, top=4pt, bottom=4pt
 ]
-\fontsize{{8.3}}{{11.7}}\selectfont
-\sqbullet\textbf{{低换手价值低波框架压降交易摩擦损耗：}}在 {dts['start']} 至 {dts['end']} 实盘约束回测（计双边万3佣金、千1滑点及固定卖出千1印花税，未扣产品费）中，高换手量价对照（M0b，每5交易日调仓）单次单边换手达 {fpct(m0b_hs_net['mean_half_turn'], signed=False)}\%，毛收益 {fpct(m0b_hs_gross['cum_return'])}\% 扣费后转为 {fpct(m0b_hs_net['cum_return'])}\%。M4 以账面市值比（BP）、盈利收益率（EP）与经行业市值中性化的60日低波、20日低换手四因子等权打分，配合 Top 50 等权与前75名保留缓冲带，将单次单边换手压至 {fpct(m4_hs['mean_half_turn'], signed=False)}\%，累计净收益 {fpct(m4_hs['cum_return'])}\%（几何年化 {fpct(m4_hs['ann_geom'])}\%；组合后复权含现金分红，对比基准沪深300价格指数不含分红）。\\[2.5pt]
-\sqbullet\textbf{{双股票池回测权衡与横截面归因分解：}}沪深300同池内五因子 M5 的收益、夏普与回撤优于 M4，且 M4 在历史留后区间收益（{fpct(m4_hs_seen['cum_return'])}\%）低于基准模型 M1（{fpct(m1_hs_seen['cum_return'])}\%）；但同规格用于中证500后，M4 在全期净收益（{fpct(m4_zz['cum_return'])}\%）、夏普（{fnum(m4_zz['sharpe_arith_rf0'], 3)}）与最大回撤（{fpct(m4_zz['max_drawdown'])}\%）三项指标上均优于 M5 并居全池首位。综合跨池一致性与减少派生因子的简洁性选定 M4。在该滞后持仓7因子横截面回归设定下，沪深300组合中低波与低换手合计贡献 {fpct(fm_hs_lowrisk)} 个百分点/年。\\[2.5pt]
-\sqbullet\textbf{{容量执行情景、历史模拟费后表现与模拟跟踪：}}按5\%日均成交参与率上限测算，已测3亿元情景下假设3日拆单与5日清仓均0期超限，5亿元情景下单日调仓、假设3日拆单与5日清仓分别有 {int(cs_hs_5['breach_1d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期、{int(cs_hs_5['breach_3d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期与 {int(cs_hs_5['breach_5d_liq_cnt'])}/{int(cs_hs_5['n_all_periods'])} 期超限（主回测采用次日开盘集中撮合，多日拆单属独立执行情景）。机构C档费率下扣除产品费后的历史模拟年化收益为 {fpct(fee_c['ann_geom'])}\%。雪球公开组合 ZH3689205 已于 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 记录向 M4 30股代理的模拟切换，归档截面披露至 {snap_rec['snapshot_date']}（累计 {fpct(snap_rec['cum_return'])}\%，含切换前 M0a 阶段），与历史回测分列呈现。\par
+\fontsize{{8.4}}{{12.0}}\selectfont
+\sqbullet\textbf{{交易成本约束下的选股思路与主回测结果：}}在 {dts['start']} 至 {dts['end']} 实盘约束回测（已扣佣金、滑点与固定千1印花税，未扣产品费）中，高换手短窗量价对照 M0b 单次单边换手达 {fpct(m0b_hs_net['mean_half_turn'], signed=False)}\%，毛收益 {fpct(m0b_hs_gross['cum_return'])}\% 扣费后转为 {fpct(m0b_hs_net['cum_return'])}\%。M4 以 BP、EP 与行业市值中性化 60 日低波、20 日低换手四因子等权叠加前 75 名保留缓冲带，将单次单边换手压降至 {fpct(m4_hs['mean_half_turn'], signed=False)}\%，累计净收益达 {fpct(m4_hs['cum_return'])}\%（几何年化 {fpct(m4_hs['ann_geom'])}\%；组合后复权含分红，对比基准沪深300价格指数不含分红）。\\[3pt]
+\sqbullet\textbf{{双股票池反例呈现与 M4 选型依据：}}沪深300同池内五因子 M5 的收益、夏普与回撤优于 M4，且 M4 在已参与方案讨论的历史留后区间收益（{fpct(m4_hs_seen['cum_return'])}\%）低于基准 M1（{fpct(m1_hs_seen['cum_return'])}\%）。但在中证500同规格对照中，M4 在全期净收益（{fpct(m4_zz['cum_return'])}\%）、夏普（{fnum(m4_zz['sharpe_arith_rf0'], 3)}）与最大回撤（{fpct(m4_zz['max_drawdown'])}\%）上全面优于 M5 并居全池首位，团队综合跨池一致性与减少派生因子的简洁性选定 M4。\\[3pt]
+\sqbullet\textbf{{产品费后模拟、容量压测与平台跟踪进度：}}机构 C 档费率（0.60\%管理+0.15\%托管、相对价格指数超额按年度高水位计提 15\%）下扣除产品费后的历史模拟几何年化为 {fpct(fee_c['ann_geom'])}\%，多档资金规模的成交参与率超限压测详列于第五章。雪球公开组合 ZH3689205 于 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 记录向 M4 30股代理切换，截至 {snap_rec['snapshot_date']} 归档净值 {snap_rec['unit_nav']:.4f}、建仓以来累计 {fpct(snap_rec['cum_return'])}\%（含切换前 M0a 阶段），与历史回测严格分列。\par
 \end{{tcolorbox}}
 
 \vspace{{3pt}}
@@ -1014,14 +1025,14 @@ def build_tex_source(D: dict) -> str:
 \subsection{{1.1 大盘宽基被动配置痛点与量化多因子定位}}
 \addcontentsline{{toc}}{{subsection}}{{1.1 大盘宽基被动配置痛点与量化多因子定位}}
 
-在 A 股机构化配置体系中，沪深300指数覆盖两市核心龙头资产，具备充沛的单票流动性与清晰的治理结构，长期承担机构底仓基准职能。然而，单纯持有市值加权宽基指数在回测区间（{dts['start']} 至 {dts['end']}，共 {dts['n_all']} 个交易日）内面临两项现实约束：一是市值加权机制在风格周期顶部容易对高估值板块赋予较高权重，期间沪深300价格指数累计变动 {fpct(hi['cum_return'])}\%，最大回撤达 {fpct(hi['max_drawdown'])}\%；二是若试图直接移植高频短周期量价公式进行周度选股，A 股特有的卖出印花税、交易佣金与盘口冲击成本将迅速侵蚀选股毛收益。
+在 A 股机构化配置体系中，沪深300指数覆盖两市核心龙头资产，具备充沛的单票流动性与清晰的治理结构，长期承担机构底仓基准职能。然而，单纯持有市值加权宽基指数在回测区间（{dts['start']} 至 {dts['end']}，共 {dts['n_all']} 个交易日）内面临两项现实约束：一是市值加权机制在风格周期顶部容易对高估值板块赋予较高权重，期间沪深300价格指数累计变动 {fpct(hi['cum_return'])}\%，最大回撤达 {fpct(hi['max_drawdown'])}\%；二是若试图直接移植高换手短窗量价公式进行周度选股，A 股特有的卖出印花税、交易佣金与盘口冲击成本将迅速侵蚀选股毛收益。
 
 围绕私募证券投资基金量化投研团队的角色定位，本研究旨在回答三个层面的工程与投资问题：第一，在严格消除幸存者偏差与时点前视偏差的前提下，经典短窗公式化量价因子与中低频基本面、低风险因子在大盘股与中盘股中各自表现如何；第二，当多因子研究涉及共同选股池交集、因子衍生比率与周度调仓摩擦时，如何通过控制变量实验识别收益来源与工程隐患；第三，在计入产品层管理费、托管费、年度高水位业绩报酬以及成交参与率上限后，策略在何种资金规模与执行假设下具备实际可落地性。
 
 \subsection{{1.2 价值低波四因子等权与排名缓冲带设计}}
 \addcontentsline{{toc}}{{subsection}}{{1.2 价值低波四因子等权与排名缓冲带设计}}
 
-针对大盘蓝筹股票池机构定价效率较高、高频反转信号半衰期较短的特征，本研究构建的主交付策略“沪深300价值低波精选（M4）”采用纯多头（Long-Only）、等权合成与排名缓冲降耗的投资框架，由三项核心机制组成：
+针对大盘蓝筹股票池机构定价效率较高、短窗反转信号半衰期较短的特征，本研究构建的主交付策略“沪深300价值低波精选（M4）”采用纯多头（Long-Only）、等权合成与排名缓冲降耗的投资框架，由三项核心机制组成：
 
 （1）\textbf{{价值双锚刻画安全边际与真实盈利回报。}}组合以账面市值比（$\text{{BP}} = 1/\text{{PB}}$）衡量净资产折价保护，同时引入盈利收益率（$\text{{EP}} = 1/\text{{PE}}$，当期亏损标的保留为空值而不做零值填补）过滤账面低估但持续亏损的标的。两项价值因子不做行业中性化处理，用保留跨行业估值比价的方式捕捉大盘低估值板块的配置收益，同时将由此产生的金融板块暴露纳入第四章专项风险审计。
 
@@ -1150,7 +1161,7 @@ def build_tex_source(D: dict) -> str:
 \subsection{{2.3 控制变量消融实验矩阵设定}}
 \addcontentsline{{toc}}{{subsection}}{{2.3 控制变量消融实验矩阵设定}}
 
-为避免同时变更选股池、打分公式、调仓周期与缓冲带导致绩效差异无法归因，本研究构建了从历史基线（M0a、M0b）到控制变量消融组（M1 至 M5）的八模型序列（见图表 5）。在共同池消融组（M1 至 M5）内部，所有模型统一采用每 5 个交易日调仓、目标持有前 50 只等权、上期目标持仓前 75 名保留缓冲带的组合构建规则，并在每个信号日共享同一共同有效股票集（得分并列时按证券代码升序稳定打破平局）。历史基线 M0a 与 M0b 则保留前期研究的无缓冲规则与原始基线入池口径，作为高换手成本损耗与规则演进的参照锚点。
+为避免同时变更选股池、打分公式、调仓周期与缓冲带导致绩效差异无法归因，本研究构建了从历史基线（M0a、M0b）到控制变量消融组（M1 至 M5）的八模型序列（见图表 5）。在共同池消融组内部，各模型统一采用每 5 个交易日调仓、目标持有前 50 只等权、上期目标持仓前 75 名保留缓冲带的组合构建规则（得分并列时按证券代码升序稳定打破平局）。需要当场说明两池的共同有效股票集例外：在沪深300池中，主消融面板在解除 Alpha015 覆盖约束后的干净共同池内比较 M1、M2、M3b、M4、M5，含 Alpha015 的 M3a 则在原含 Alpha015 的共同池内与原 M1 单独对照（详见 3.4 节）；在中证500池中，M1 至 M5 在同一共同有效股票集内比较。历史基线 M0a 与 M0b 则保留前期研究的无缓冲规则与原始基线入池口径，作为高换手短窗量价摩擦损耗与规则演进的参照锚点。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
@@ -1172,7 +1183,7 @@ def build_tex_source(D: dict) -> str:
   M5（五因子对照） & $(z_{{\text{{BP}}}} + z_{{\text{{EP}}}} + z_{{\text{{LowVol60}}}} + z_{{\text{{LowTurn20}}}} + z_{{\text{{EB}}}})/5$ & 同 M1 & 相对M4检验增补EP/BP派生比率因子是否带来稳健增量 \\
   \arrayrulecolor{{Primary}}\bottomrule[1.0pt]
 \end{{tabularx}}\\[3pt]
-\exhibitnote{{资料来源：列祖列宗量化投研部整理。注：$Z(\cdot)$ 表示对合成均值再做一次当日截面标准化，使 M3b 中纯价值底盘与改造动量因子处于同一标准差量纲。}}
+\exhibitnote{{资料来源：列祖列宗量化投研部整理。注：$Z(\cdot)$ 表示对合成均值再做一次当日截面标准化，使 M3b 中纯价值底盘与改造动量因子处于同一标准差量纲；沪深300池中 M3a 在含 Alpha015 原共同池内与原 M1 单独对照，其余主消融模型（M1、M2、M3b、M4、M5）在干净共同池比较。}}
 \end{{minipage}}
 \vspace{{4pt}}
 
@@ -1319,6 +1330,9 @@ def build_tex_source(D: dict) -> str:
 \end{{minipage}}
 \vspace{{5pt}}
 
+穿透审计表明：在首期建仓后的 {n_rebal_ex} 次常规调仓中，原含 Alpha015 共同池 M1 累计退出的 {tot_exits:,} 个持仓席位里，有 \textbf{{{only015_exits:,} 次（占比 {only015_ratio*100:.1f}\%）}}完全满足可交易及 M1 自身所需三因子（BP、EP、Small）非空条件，仅因当日缺失短窗因子 Alpha015 而丧失共同池资格、被迫清仓换股。解除该项不相关的入池交集约束后，调仓日共同池规模中位数由 {D['orig_common_med']} 只恢复至 {D['clean_common_med']} 只，同一 M1 公式的目标持仓替换率由 {fpct(D['orig_m1_rep'], signed=False)}\% 降至 {fpct(D['clean_m1_rep'], signed=False)}\%，账户实际平均单次单边换手由 {fpct(m1_full_net['mean_half_turn'], signed=False)}\% 降至 {fpct(m1_hs['mean_half_turn'], signed=False)}\%。
+
+\vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
 \setlength{{\parindent}}{{0pt}}
 \exhibitcap{{图表 12：沪深300同一 M1 评分公式在不同共同池约束下的净值走势与单次换手率对比}}
@@ -1328,8 +1342,6 @@ def build_tex_source(D: dict) -> str:
 \exhibitnote{{资料来源：Tushare 官方接口与账户回测调仓明细，列祖列宗量化投研部测算。}}
 \end{{minipage}}
 \vspace{{5pt}}
-
-穿透审计表明：在首期建仓后的 {n_rebal_ex} 次常规调仓中，原含 Alpha015 共同池 M1 累计退出的 {tot_exits:,} 个持仓席位里，有 {only015_exits:,} 次（占比 {only015_ratio*100:.1f}\%）完全满足可交易及 M1 自身所需三因子（BP、EP、Small）非空条件，仅因当日缺失短窗因子 Alpha015 而丧失共同池资格、被迫清仓换股。解除该项不相关的入池交集约束后，调仓日共同池规模中位数由 {D['orig_common_med']} 只恢复至 {D['clean_common_med']} 只，同一 M1 公式的目标持仓替换率由 {fpct(D['orig_m1_rep'], signed=False)}\% 降至 {fpct(D['clean_m1_rep'], signed=False)}\%，账户实际平均单次单边换手由 {fpct(m1_full_net['mean_half_turn'], signed=False)}\% 降至 {fpct(m1_hs['mean_half_turn'], signed=False)}\%。
 
 值得强调的是，解除覆盖约束后 M1 的无交易费毛收益同步由 {fpct(m1_full_gross['cum_return'])}\% 升至 {fpct(m1_hs_gross['cum_return'])}\%，扣费净收益由 {fpct(m1_full_net['cum_return'])}\% 升至 {fpct(m1_hs['cum_return'])}\%；而在原含 Alpha015 的同一共同池内，叠加 10\% 重筛 Alpha 的 M3a 较 M1 净收益仅相差 {fpct(diff_m3a_m1_full/100.0)} 个百分点。这说明低覆盖率因子进入多模型共同池交集会产生双重扭曲：一方面改变基准组合原本的持股集合导致毛收益变形，另一方面令前 75 名保留缓冲带形同虚设并引发高额换手摩擦。将干净共同池主消融（M1、M2、M3b、M4、M5）与含 Alpha015 同池对照（M3a 对照 M1）分列披露，能够准确剥离覆盖率约束效应与打分增量效应。
 
@@ -1342,9 +1354,9 @@ def build_tex_source(D: dict) -> str:
 \subsection{{4.1 隔夜盘中账本分解与滞后持仓横截面回归归因}}
 \addcontentsline{{toc}}{{subsection}}{{4.1 隔夜盘中账本分解与滞后持仓横截面回归归因}}
 
-在精确闭合的日频账户账本上，组合总净收益首先可按交易时段分解为隔夜收益（前收盘至当日开盘）、盘中收益（当日开盘至收盘）与交易成本三部分：在 {dts['n_all']} 个交易日内，沪深300 M4 累计盘中收益贡献为 {fpct(oi_hs_m4['cum_intraday'])}\%，隔夜收益变动为 {fpct(oi_hs_m4['cum_overnight'])}\%，交易成本直接消耗为 {fpct(oi_hs_m4['cum_cost'], signed=False)}\%（三项复利合成精确等于累计净收益 {fpct(oi_hs_m4['cum_total'])}\%）；中证500 M4 盘中贡献为 {fpct(oi_zz_m4['cum_intraday'])}\%，隔夜变动为 {fpct(oi_zz_m4['cum_overnight'])}\%，交易成本消耗为 {fpct(oi_zz_m4['cum_cost'], signed=False)}\%。需要指出，由于 A 股市场指数本身存在显著的隔夜负收益与盘中正收益日内结构特征，上述盘中累计贡献同时包含市场基准与行业整体的日内波动，不能直接等同于个股纯选股超额；账本分解的明确结论在于，排名缓冲机制将近四年全周期的直接交易摩擦损耗控制在了 2\% 至 4\% 区间。
+在精确闭合的日频账户账本上，组合总净收益首先可按交易时段分解为隔夜收益（前收盘至当日开盘）、盘中收益（当日开盘至收盘）与交易成本三部分，并将各日分项收益率乘以前一日累计净值后逐项累加（精确闭合误差 $< 10^{{-12}}$）：在 {dts['n_all']} 个交易日内，沪深300 M4 按前日净值加权累计，盘中贡献 {fpct(oi_hs_m4['cum_intraday'])} 个百分点、隔夜贡献 {fpct(oi_hs_m4['cum_overnight'])} 个百分点、交易成本拖累 {fpct(oi_hs_m4['cum_cost'], signed=False)} 个百分点，三项加总精确对应累计净收益 {fpct(oi_hs_m4['cum_total'])}\%；中证500 M4 按同一加权累计口径，盘中贡献 {fpct(oi_zz_m4['cum_intraday'])} 个百分点、隔夜贡献 {fpct(oi_zz_m4['cum_overnight'])} 个百分点、交易成本拖累 {fpct(oi_zz_m4['cum_cost'], signed=False)} 个百分点，加总对应累计净收益 {fpct(oi_zz_m4['cum_total'])}\%。需要指出，由于 A 股市场指数本身存在显著的隔夜负收益与盘中正收益日内结构特征，上述盘中累计贡献同时包含市场基准与行业整体的日内波动，不能直接等同于个股纯选股超额；账本分解的明确结论在于，排名缓冲机制将近四年全周期的直接交易摩擦损耗控制在了 2\% 至 4\% 区间。
 
-为进一步拆解组合持仓在不同系统性风格上的收益贡献，我们采用滞后实际持仓的 Fama-MacBeth（1973）横截面回归归因框架：在每个交易日 $t$，以成分股当日总收益对 $t-1$ 日收盘已知的 7 项标准化候选因子（含 BP、EP、60日低波、20日低换手、小市值代理、EP/BP 比率代理及无量纲成交额平滑改造012）执行带截距横截面回归，得到当日市场截距项与各因子纯收益率，再乘以组合当日开盘实际持仓权重向量，经日度加总折算为算术年化收益贡献（见图表 13 与图表 14，全部 10 项分项之和与账户实际算术年化净收益的闭合误差小于 $10^{{-10}}$）。
+为进一步拆解组合持仓在不同系统性风格上的收益贡献，我们采用滞后实际持仓的 Fama-MacBeth（1973）横截面回归归因框架：在每个交易日 $t$，以成分股当日总收益对 $t-1$ 日收盘已知的 7 项标准化候选因子（含 BP、EP、60日低波、20日低换手、小市值代理、EP/BP 比率代理及无量纲成交额平滑改造012）执行带截距横截面回归，得到当日市场截距项与各因子纯收益率，再乘以组合当日开盘实际持仓权重向量，经日度加总折算为算术年化收益贡献（见图表 13 与图表 14，全部 10 项分项之和与账户实际算术年化净收益的闭合误差小于 $10^{{-10}}$；须注意该算术年化口径如沪深300 M4 的 {fpct(fm_hs_net_arith, signed=False)}\% 与首页按净值复利计算的几何年化 {fpct(m4_hs['ann_geom'], signed=False)}\% 回答的问题不同）。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
@@ -1359,7 +1371,7 @@ def build_tex_source(D: dict) -> str:
     {fm_rows}
   \arrayrulecolor{{Primary}}\bottomrule[1.0pt]
 \end{{tabularx}}\\[3pt]
-\exhibitnote{{资料来源：组员2滞后标准化因子矩阵与组员3实际开盘持仓矩阵，列祖列宗量化投研部测算。注：即使某模型未在选股打分中使用某项因子，只要其持仓在该因子上存在非零横截面暴露，7因子多元回归仍会忠实记录对应暴露收益。}}
+\exhibitnote{{资料来源：组员2滞后标准化因子矩阵与组员3实际开盘持仓矩阵，列祖列宗量化投研部测算。注：1）表中各分项之和对应算术年化净收益（沪深300 M4 为 {fpct(fm_hs_net_arith, signed=False)}\%），与首页及图表 9 按净值复利计算的几何年化（{fpct(m4_hs['ann_geom'], signed=False)}\%）口径不同；2）即使某模型未在选股打分中使用某项因子，只要其持仓在该因子上存在非零横截面暴露，7因子多元回归仍会忠实记录对应暴露收益。}}
 \end{{minipage}}
 \vspace{{5pt}}
 
@@ -1415,7 +1427,7 @@ def build_tex_source(D: dict) -> str:
 \end{{minipage}}
 \vspace{{5pt}}
 
-行业核查显示两方面特征：一方面，与单纯去掉规模因子的纯价值组合 M2（金融板块全期均值 {fin_m2_mean:.1f}\%、期末 {fin_m2_end:.1f}\%）及历史基线 M0a（期末金融权重 60.0\%）相比，引入经行业中性化处理的低波动与低换手因子后，沪深300 M4 的金融板块权重回落至全期均值 {fin_m4_mean:.1f}\%、期末 {fin_m4_end:.1f}\%（其中银行股全期均值 {bank_m4_mean:.1f}\%、期末 {bank_m4_end:.1f}\%），其余仓位分散配置于交通运输、建筑装饰、公用事业与煤炭等现金流稳健板块；在中证500池内，M4 的金融持仓进一步降至全期均值 {fin_zz_m4_mean:.1f}\%、期末 {fin_zz_m4_end:.1f}\%，说明四因子框架在中盘池并不依赖金融行业贡献收益。另一方面，沪深300 M4 高达四至五成的金融板块权重在绝对水平上仍属偏高集中暴露，一旦市场切换至高弹性科技成长单边领涨、红利与大金融相对滞涨的阶段（如历史留后区间部分时段），组合相对宽基指数及均衡型策略会出现阶段性跑输。
+行业核查显示两方面特征：一方面，与单纯去掉规模因子的纯价值组合 M2（金融板块全期均值 {fin_m2_mean:.1f}\%、期末 {fin_m2_end:.1f}\%）及历史基线 M0a（期末金融权重 60.0\%）相比，引入经行业中性化处理的低波动与低换手因子后，沪深300 M4 的金融板块权重回落至全期均值 {fin_m4_mean:.1f}\%、期末 {fin_m4_end:.1f}\%（其中银行股全期均值 {bank_m4_mean:.1f}\%、期末 {bank_m4_end:.1f}\%），其余仓位分散配置于交通运输、建筑装饰、公用事业与煤炭等现金流稳健板块；在中证500池内，M4 的金融持仓进一步降至全期均值 {fin_zz_m4_mean:.1f}\%、期末 {fin_zz_m4_end:.1f}\%，金融持仓占比明显低于沪深300池（若需度量各行业对组合收益的贡献，仍须进一步拆分相应行业损益）。另一方面，沪深300 M4 高达四至五成的金融板块权重在绝对水平上仍属偏高集中暴露，一旦市场切换至高弹性科技成长单边领涨、红利与大金融相对滞涨的阶段（如历史留后区间部分时段），组合相对宽基指数及均衡型策略会出现阶段性跑输。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
@@ -1446,30 +1458,42 @@ def build_tex_source(D: dict) -> str:
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
 \setlength{{\parindent}}{{0pt}}\setlength{{\tabcolsep}}{{3.8pt}}
-\exhibitcap{{图表 18：市场主流大盘权益策略类型定位对比与本产品拟议份额要素表}}
+\exhibitcap{{图表 18（一）：本私募基金拟议份额分类、费率结构与目标合格投资者匹配表}}
 \fontsize{{7.6pt}}{{10.3pt}}\selectfont
 \begin{{tabularx}}{{\textwidth}}{{@{{}}l l l X@{{}}}}
   \arrayrulecolor{{Primary}}\toprule[1.0pt]
-  \multicolumn{{4}}{{@{{}}l}}{{\textbf{{\sffamily\textcolor{{Primary}}{{A. 市场主流沪深300权益产品类型与本策略机制特征定性对比}}}}}}\\[1pt]
-  \rowcolor{{TblHdr}}
-  \textbf{{\sffamily 策略/产品类型}} & \textbf{{\sffamily 收益来源与选股方式}} & \textbf{{\sffamily 换手与费率特征}} & \textbf{{\sffamily 核心优势与主要适用局限}} \\
-  \midrule[0.5pt]
-  被动沪深300指数ETF & 完全复制市值加权指数 & 换手极低；仅收低廉固定管理与托管费 & 费率透明容量大，但弱市需承担完整指数回撤 \\
-  中高频量价指增私募 & 多周期高频量价机器学习 & 换手显著偏高；固定管理费叠加业绩提成 & 超额弹性较强，但依赖算力且易受流动性与成本冲击 \\
-  主动价值红利公募 & 基金经理基本面深度选股 & 换手偏低；按固定管理与托管费计收 & 逻辑直观，但持仓风格受投研人员变更与主观判断影响 \\
-  \textbf{{\textcolor{{Primary}}{{本产品（价值低波M4）}}}} & \textbf{{四因子等权+前75缓冲}} & \textbf{{单次换手2.74\%；机构C档0.75\%+15\%}} & \textbf{{规则透明可复现、下行回撤较浅，强成长牛市弹性偏温和}} \\
-  \arrayrulecolor{{RuleMuted}}\midrule[0.4pt]
-  \multicolumn{{4}}{{@{{}}l}}{{\textbf{{\sffamily\textcolor{{Primary}}{{B. 本私募基金拟议份额分类、费率结构与目标合格投资者匹配表}}}}}}\\[1pt]
   \rowcolor{{TblHdr}}
   \textbf{{\sffamily 份额类别}} & \textbf{{\sffamily 目标合格投资者群体}} & \textbf{{\sffamily 拟议费率与计提方式}} & \textbf{{\sffamily 起投门槛、流动性安排与风控适用条款}} \\
-  \midrule[0.4pt]
+  \midrule[0.5pt]
   A 类标准份额 & 高净值个人客户（绝对收益导向） & 1.00\%管理+0.20\%托管+绝对收益高水位20\% & 100万元起投；月度开放、6个月锁定期；适用0.85预警/0.80止损拟议条款 \\
   B 类超额份额 & 家族办公室及权益配置型个人 & 1.00\%管理+0.20\%托管+相对指数超额20\% & 300万元起投；仅在跑赢沪深300价格指数且创超额新高时计提业绩报酬 \\
   \textbf{{\textcolor{{Primary}}{{C 类机构份额}}}} & \textbf{{FOF/MOM、信托及理财子专户}} & \textbf{{0.60\%管理+0.15\%托管+相对指数超额15\%}} & \textbf{{1,000万元起投；低固定费率与温和超额分润，可选配单行业 $\le 35\%$ 专户约束}} \\
   D 类纯管理费 & 费率透明型机构与长期配置资金 & 1.50\%管理+0.20\%托管，不计提业绩报酬 & 1,000万元起投；消除业绩报酬期权凸性干扰，净值波动路径与原策略一致 \\
   \arrayrulecolor{{Primary}}\bottomrule[1.0pt]
 \end{{tabularx}}\\[3pt]
-\exhibitnote{{资料来源：列祖列宗量化投研部依据国内公私募产品通行机制整理。注：面板 A 仅做客观策略机制比较，不引用未经统一回测核验的外部产品历史收益率；面板 B 中预警/止损及专户单行业上限条款未嵌入前期无约束历史回测。}}
+\exhibitnote{{资料来源：列祖列宗量化投研部整理。注：表中 0.85 预警线、0.80 止损线及定制专户单行业 $\le 35\%$ 上限均属拟议产品合同风控条款，未嵌入前期无约束历史回测。}}
+\end{{minipage}}
+\vspace{{5pt}}
+
+从产品机制定位看，图表 18（二）将本策略与国内市场三类主流大盘权益产品做定性比较，明确其在选股纪律、换手摩擦与收费模式上的差异化边界。
+
+\vspace{{4pt}}
+\noindent\begin{{minipage}}{{\textwidth}}
+\setlength{{\parindent}}{{0pt}}\setlength{{\tabcolsep}}{{3.8pt}}
+\exhibitcap{{图表 18（二）：市场主流沪深300权益产品类型与本策略机制特征定性对比表}}
+\fontsize{{7.6pt}}{{10.3pt}}\selectfont
+\begin{{tabularx}}{{\textwidth}}{{@{{}}l l l X@{{}}}}
+  \arrayrulecolor{{Primary}}\toprule[1.0pt]
+  \rowcolor{{TblHdr}}
+  \textbf{{\sffamily 策略/产品类型}} & \textbf{{\sffamily 收益来源与选股方式}} & \textbf{{\sffamily 换手与费率特征}} & \textbf{{\sffamily 核心优势与主要适用局限}} \\
+  \midrule[0.5pt]
+  被动沪深300指数ETF & 完全复制市值加权指数 & 换手极低；仅收低廉固定管理与托管费 & 费率透明容量大，但弱市需承担完整指数回撤 \\
+  高换手量价指增私募 & 多周期短窗量价统计模型 & 换手显著偏高；固定管理费叠加业绩提成 & 超额弹性较强，但依赖算力且易受流动性与成本冲击 \\
+  主动价值红利公募 & 基金经理基本面深度选股 & 换手偏低；按固定管理与托管费计收 & 逻辑直观，但持仓风格受投研人员变更与主观判断影响 \\
+  \textbf{{\textcolor{{Primary}}{{本产品（价值低波M4）}}}} & \textbf{{四因子等权+前75缓冲}} & \textbf{{单次换手2.74\%；机构C档0.75\%+15\%}} & \textbf{{规则透明可复现、下行回撤较浅，强成长牛市弹性偏温和}} \\
+  \arrayrulecolor{{Primary}}\bottomrule[1.0pt]
+\end{{tabularx}}\\[3pt]
+\exhibitnote{{资料来源：列祖列宗量化投研部依据国内公私募产品通行机制整理。注：本表仅作客观产品机制定性对比，不引用未经统一口径核验的外部产品具体费率或历史收益率。}}
 \end{{minipage}}
 \vspace{{5pt}}
 
@@ -1561,7 +1585,7 @@ def build_tex_source(D: dict) -> str:
 \end{{minipage}}
 \vspace{{5pt}}
 
-由于 P10 分位数指标在统计定义上仍允许 10\% 的尾部调仓期超出 5\% 参与率阈值，产品容量披露不宜简化为单一确定数字，而应按执行情景分层陈述：在 \textbf{{3.00 亿元情景}}下，沪深300 M4 单日集中调仓有 {int(cs_hs_3['breach_1d_5pct_cnt'])}/{int(cs_hs_3['n_reg_rebal'])} 期（{cs_hs_3['breach_1d_5pct_ratio']*100:.1f}\%）个别低流动性标的超过 5\% 参与率，假设拆分为 3 日均分执行或考察 5 日全部清仓则均为 \textbf{{0 期超限}}；在 \textbf{{5.00 亿元情景}}下，单日调仓有 \textbf{{{int(cs_hs_5['breach_1d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期（{cs_hs_5['breach_1d_5pct_ratio']*100:.1f}\%）}}超 5\% 参与率，假设拆为 3 日均分后仍有 \textbf{{{int(cs_hs_5['breach_3d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期（{cs_hs_5['breach_3d_5pct_ratio']*100:.1f}\%）}}超限，5 日清仓亦有 \textbf{{{int(cs_hs_5['breach_5d_liq_cnt'])}/{int(cs_hs_5['n_all_periods'])} 期}}轻微超限（最长需 \textbf{{{cs_hs_5['max_liq_days_5pct']:.3f} 天}}）；在 \textbf{{10.00 亿元情景}}下，假设 3 日均分拆单与 5 日清仓超限期数分别为 \textbf{{{int(cs_hs_10['breach_3d_5pct_cnt'])}/{int(cs_hs_10['n_reg_rebal'])} 期与 {int(cs_hs_10['breach_5d_liq_cnt'])}/{int(cs_hs_10['n_all_periods'])} 期}}；在 \textbf{{15.00 亿元情景}}下则分别进一步升至 \textbf{{{int(cs_hs_15['breach_3d_5pct_cnt'])}/{int(cs_hs_15['n_reg_rebal'])} 期与 {int(cs_hs_15['breach_5d_liq_cnt'])}/{int(cs_hs_15['n_all_periods'])} 期}}（最长需 {cs_hs_15['max_liq_days_5pct']:.3f} 天清仓）。此外必须指出执行口径差异：第三章主回测采用次日开盘集中撮合，而多日 TWAP/VWAP 拆单属于另一套独立交易执行情景，实盘若对超限尾部订单拉长执行窗口，还需额外承担拆单期间的价格漂移与信号衰减。综合对比已测试的四档规模：3.00 亿元情景下假设 3 日拆单与 5 日清仓均无超限，5.00 亿元情景下两项尾部超限控制在 {int(cs_hs_5['breach_3d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期与 {int(cs_hs_5['breach_5d_liq_cnt'])}/{int(cs_hs_5['n_all_periods'])} 期（临界 5.013 天），而 10.00 亿元与 15.00 亿元情景下 5 日清仓超限迅速升至 42.7\% 与 76.8\% 的截面。因此，沪深300 M4 首期募资宜对应已测的 3.00 至 5.00 亿元情景并配合尾部限速拆单，超过 5 亿元后尾部流动性压力逐步显现，10 亿元及 15 亿元规模仅作为需配套算法交易压测的扩张情景。
+由于 P10 分位数指标在统计定义上仍允许 10\% 的尾部调仓期超出 5\% 参与率阈值，产品容量披露不宜简化为单一确定数字，而应直接对比图表 21 中已测各档规模的超限结果：在 \textbf{{3.00 亿元情景}}下，沪深300 M4 单日集中调仓有 {int(cs_hs_3['breach_1d_5pct_cnt'])}/{int(cs_hs_3['n_reg_rebal'])} 期（{cs_hs_3['breach_1d_5pct_ratio']*100:.1f}\%）个别低流动性标的超限，假设拆分为 3 日均分执行或考察 5 日全部清仓均为 \textbf{{0 期超限}}；在 \textbf{{5.00 亿元情景}}下，单日调仓有 \textbf{{{int(cs_hs_5['breach_1d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期（{cs_hs_5['breach_1d_5pct_ratio']*100:.1f}\%）}}超限，假设三日均分后仍有 \textbf{{{int(cs_hs_5['breach_3d_5pct_cnt'])}/{int(cs_hs_5['n_reg_rebal'])} 期（{cs_hs_5['breach_3d_5pct_ratio']*100:.1f}\%）}}超限，五日清仓有 \textbf{{{int(cs_hs_5['breach_5d_liq_cnt'])}/{int(cs_hs_5['n_all_periods'])} 期}}轻微超限（最长 \textbf{{{cs_hs_5['max_liq_days_5pct']:.3f} 天}}）；升至 \textbf{{10.00 亿元与 15.00 亿元情景}}时，假设 3 日拆单超限增至 {int(cs_hs_10['breach_3d_5pct_cnt'])}/{int(cs_hs_10['n_reg_rebal'])} 期与 {int(cs_hs_15['breach_3d_5pct_cnt'])}/{int(cs_hs_15['n_reg_rebal'])} 期，5 日清仓超限迅速升至 {int(cs_hs_10['breach_5d_liq_cnt'])}/{int(cs_hs_10['n_all_periods'])} 期（42.7\%）与 {int(cs_hs_15['breach_5d_liq_cnt'])}/{int(cs_hs_15['n_all_periods'])} 期（76.8\%）。同时须明确执行口径边界：第三章主回测采用次日开盘集中撮合，而多日 TWAP/VWAP 拆单属独立执行情景，拉长窗口还需承担价格漂移与信号衰减。据此，若拟将首期募资置于已测的 3.00 至 5.00 亿元区间（五亿元下三日拆单仍存 4/184 期超限），须以配套尾部限速拆单为前提；10 亿元及以上则须按多日算法拆单情景单独压测。
 
 \subsection{{5.4 雪球公开组合跟踪偏差回测与归档运行记录}}
 \addcontentsline{{toc}}{{subsection}}{{5.4 雪球公开组合跟踪偏差回测与归档运行记录}}
@@ -1626,21 +1650,40 @@ def build_tex_source(D: dict) -> str:
 \end{{minipage}}
 \vspace{{5pt}}
 
-关于雪球公开组合 \textbf{{ZH3689205}} 的平台实际运行记录，依据本地归档脱敏截图人工核验记录（见图表 26）：该组合于 \textbf{{{ib_rec['rebalance_timestamp']}}} 按前期历史基线 M0a 的 30 股分层映射（前 {ib_rec['top_tier_count']} 只各 {ib_rec['top_tier_weight_pct']}\% 加后 {ib_rec['second_tier_count']} 只各 {ib_rec['second_tier_weight_pct']}\%，共 {ib_rec['n_holdings']} 只标的、目标权重合计 {ib_rec['total_target_weight_pct']:.0f}\%）完成首次建仓（前期 2026-11-23 归档截面净值为 0.9909、累计 -0.91\%）。随后，平台于 \textbf{{{xv['m4_switch_record']['rebalance_timestamp']}}} 记录了第 5 交易日调仓窗口由 M0a 基线切换至冻结主策略 M4（30 股分层、前 45 名保留缓冲代理）的模拟调仓；经逐只按股票代码核对确认，{ib_rec['rebalance_timestamp'][:10]} 建仓截图中的 30 只标的及 4\%/3\% 目标权重与 {l1125['signal_date']} 切换清单所采用的起始持仓完全一致，切换单边换手为 \textbf{{{l1125['zh3689205_one_way_turnover_pct']:.2f}\%}}（保留 {int(l1125['zh3689205_kept_count'])} 只、调出 {int(l1125['zh3689205_sell_count'])} 只、新调入 {int(l1125['zh3689205_buy_count'])} 只）。截至最新脱敏归档截图 \textbf{{{snap_rec['snapshot_date']}}}，平台组合单位净值为 \textbf{{{snap_rec['unit_nav']:.4f}}}，建仓以来累计收益为 \textbf{{{fpct(snap_rec['cum_return'])}\%}}（同期走势图显示沪深300变动 {fpct(snap_rec['benchmark_return'])}\%）。需要明确说明，该建仓以来累计收益（{fpct(snap_rec['cum_return'])}\%）包含 11 月 25 日切换前的 M0a 持仓阶段，且短短数个交易日的模拟运行不具统计显著性；若后续单独报告 M4 切换后收益，须另取切换时点的组合净值作为起点。
+关于雪球公开组合 \textbf{{ZH3689205}} 的平台实际运行记录，依据本地归档脱敏截图人工核验记录（见图表 26）：该组合于 \textbf{{{ib_rec['rebalance_timestamp']}}} 按前期历史基线 M0a 的 30 股分层映射（前 {ib_rec['top_tier_count']} 只各 {ib_rec['top_tier_weight_pct']}\% 加后 {ib_rec['second_tier_count']} 只各 {ib_rec['second_tier_weight_pct']}\%，共 {ib_rec['n_holdings']} 只标的、目标权重合计 {ib_rec['total_target_weight_pct']:.0f}\%）完成首次建仓（前期 2026-11-23 归档截面净值为 0.9909、累计 -0.91\%）。随后，平台于 \textbf{{{xv['m4_switch_record']['rebalance_timestamp']}}} 记录了第 5 交易日调仓窗口由 M0a 基线切换至冻结主策略 M4（30 股分层、前 45 名保留缓冲代理）的模拟调仓；经逐只按股票代码核对确认，{ib_rec['rebalance_timestamp'][:10]} 建仓截图中的 30 只标的及 4\%/3\% 目标权重与 {l1125['signal_date']} 切换清单所采用的起始持仓完全一致，\textbf{{按两份目标权重清单估算，单边换手约 16\%}}（目标清单精确估算值 {l1125['zh3689205_one_way_turnover_pct']:.2f}\%，保留 {int(l1125['zh3689205_kept_count'])} 只、调出 {int(l1125['zh3689205_sell_count'])} 只、新调入 {int(l1125['zh3689205_buy_count'])} 只；若需核算实际成交换手，仍须补充调仓前漂移权重及对应成交依据）。截至最新脱敏归档截图 \textbf{{{snap_rec['snapshot_date']}}}，平台组合单位净值为 \textbf{{{snap_rec['unit_nav']:.4f}}}，建仓以来累计收益为 \textbf{{{fpct(snap_rec['cum_return'])}\%}}（同期走势图显示沪深300变动 {fpct(snap_rec['benchmark_return'])}\%）。需要明确说明，该建仓以来累计收益（{fpct(snap_rec['cum_return'])}\%）包含 11 月 25 日切换前的 M0a 持仓阶段，且短短数个交易日的模拟运行不具统计显著性；若后续单独报告 M4 切换后收益，须另取切换时点的组合净值作为起点。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
 \setlength{{\parindent}}{{0pt}}
 \exhibitcap{{图表 26：雪球公开模拟组合 ZH3689205 脱敏运行概览（截至 {snap_rec['snapshot_date']}，含 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 切换记录）与首次建仓截图}}
-{{\color{{Primary}}\rule{{\textwidth}}{{0.8pt}}}}\\[3pt]
-\begin{{tabularx}}{{\textwidth}}{{@{{}}>{{\centering\arraybackslash}}X >{{\centering\arraybackslash}}X@{{}}}}
-  \fcolorbox{{RuleMuted}}{{white}}{{\includegraphics[width=0.47\textwidth,height=4.9cm,keepaspectratio]{{{s_ov}}}}} &
-  \fcolorbox{{RuleMuted}}{{white}}{{\includegraphics[width=0.47\textwidth,height=4.9cm,keepaspectratio]{{{s_reb}}}}} \\[2pt]
-  {{\fontsize{{7.3pt}}{{9.5pt}}\selectfont\textcolor{{SubInk}}{{（a）{snap_rec['snapshot_date']} 脱敏概览与 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 切换 M4 记录截图}}}} &
-  {{\fontsize{{7.3pt}}{{9.5pt}}\selectfont\textcolor{{SubInk}}{{（b）{ib_rec['rebalance_timestamp']} 首次 30 股分层建仓明细截图}}}}
-\end{{tabularx}}\\[2pt]
+{{\color{{Primary}}\rule{{\textwidth}}{{0.8pt}}}}\\[4pt]
+\noindent
+\begin{{minipage}}[c]{{0.57\textwidth}}
+  \centering
+  \fcolorbox{{RuleMuted}}{{white}}{{\includegraphics[width=0.96\linewidth,height=7.3cm,keepaspectratio]{{{s_ov}}}}}\\[2pt]
+  {{\fontsize{{7.3pt}}{{9.5pt}}\selectfont\textcolor{{SubInk}}{{（a）{snap_rec['snapshot_date']} 脱敏概览与 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 切换 M4 记录全图}}}}
+\end{{minipage}}\hfill
+\begin{{minipage}}[c]{{0.405\textwidth}}
+  \begin{{tcolorbox}}[enhanced, colback=KpiBg, colframe=RuleMuted, boxrule=0.4pt, borderline north={{1.2pt}}{{0pt}}{{Primary}}, arc=0pt, left=7pt, right=7pt, top=6pt, bottom=6pt]
+  \fontsize{{8.2pt}}{{12.4pt}}\selectfont
+  \textbf{{\sffamily\textcolor{{Primary}}{{平台运行关键凭证摘录}}}}\\[3pt]
+  \textbf{{公开组合代号：}} {xv['portfolio_code']}\\
+  \textbf{{最新截图日期：}} {snap_rec['snapshot_date']}\\
+  \textbf{{平台单位净值：}} \textbf{{\textcolor{{Primary}}{{{snap_rec['unit_nav']:.4f}}}}}\\
+  \textbf{{建仓以来累计：}} \textbf{{{fpct(snap_rec['cum_return'])}\%}}（同期沪深300 {fpct(snap_rec['benchmark_return'])}\%）\\
+  \textbf{{首次建仓记录：}} {ib_rec['rebalance_timestamp']}（M0a 30股分层）\\
+  \textbf{{平台切换记录：}} {xv['m4_switch_record']['rebalance_timestamp']}（切至 M4 30股前45缓冲代理）\\
+  \textbf{{估算切换换手：}} 按两份目标清单估算单边约 16\%（保留 26 只、调换 4 只）\\[2pt]
+  {{\fontsize{{7.2pt}}{{10.2pt}}\selectfont\textcolor{{GrayNote}}{{口径说明：建仓以来累计 {fpct(snap_rec['cum_return'])}\% 包含 11-25 切换前的 M0a 阶段；若单独报告 M4 切换后收益，须另取切换时点净值作起点。}}}}
+  \end{{tcolorbox}}
+\end{{minipage}}\\[8pt]
+\begin{{center}}
+  \fcolorbox{{RuleMuted}}{{white}}{{\includegraphics[width=0.76\textwidth,height=7.6cm,keepaspectratio]{{{s_reb}}}}}\\[2pt]
+  {{\fontsize{{7.3pt}}{{9.5pt}}\selectfont\textcolor{{SubInk}}{{（b）{ib_rec['rebalance_timestamp']} 首次 30 股分层建仓明细全图}}}}
+\end{{center}}
+\vspace{{-4pt}}
 {{\color{{Primary}}\rule{{\textwidth}}{{0.6pt}}}}\\[2pt]
-\exhibitnote{{资料来源：雪球平台公开组合页面（\url{{https://www.xueqiu.com/P/ZH3689205}}）本地归档截图，相关数值经人工逐项核验录入元数据文件统一引用。}}
+\exhibitnote{{资料来源：雪球平台公开组合页面（\url{{https://www.xueqiu.com/P/ZH3689205}}）本地归档脱敏截图，相关数值经人工逐项核验录入元数据文件统一引用。}}
 \end{{minipage}}
 \vspace{{4pt}}
 
