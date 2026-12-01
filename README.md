@@ -73,7 +73,7 @@ csi300-quant-strategy/
 ### 0. 安装环境（Python 3.12）
 
 ```bash
-git clone https://github.com/z2823253773-p/csi300-quant-strategy.git
+git clone https://github.com/byhenryz/csi300-quant-strategy.git
 cd csi300-quant-strategy
 python3 -m venv .venv
 source .venv/bin/activate          # Windows PowerShell: .\.venv\Scripts\Activate.ps1

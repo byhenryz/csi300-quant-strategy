@@ -975,7 +975,7 @@ def build_tex_source(D: dict) -> str:
   \textbf{{\sffamily\textcolor{{Primary}}{{研究团队与分工：}}}} &
   李钰鹏（2024104286，双池时点数据治理） \textperiodcentered\ 刘宇睿（2024101054，因子重筛与消融建模） \textperiodcentered\ 张沐（2024101056，无前视回测与归因） \textperiodcentered\ 张恒瑞（2024101062，容量费率测算与总报告整合） \\
   \textbf{{\sffamily\textcolor{{Primary}}{{代码开源仓库：}}}} &
-  \url{{https://github.com/z2823253773-p/csi300-quant-strategy}} \\
+  \url{{https://github.com/byhenryz/csi300-quant-strategy}} \\
   \textbf{{\sffamily\textcolor{{Primary}}{{雪球公开模拟盘：}}}} &
   \url{{https://www.xueqiu.com/P/ZH3689205}}（组合名称：{xv['portfolio_name']}，公开组合代号：{xv['portfolio_code']}）
 \end{{tabularx}}\par}}
@@ -1745,7 +1745,7 @@ def build_tex_source(D: dict) -> str:
 
 \section{{附录 A：可复现工程架构与报告术语—代码字段映射表}}
 
-遵循课程书面研究报告正文不插入程序代码片段的规范，本研究全部数据处理、因子重筛、账户回测、容量费率测算及本报告的动态矢量图与 XeLaTeX 编译脚本均已托管至开源仓库（\url{{https://github.com/z2823253773-p/csi300-quant-strategy}}）。为便于审阅人核对仓库源码与结果表，图表 27 汇总了四阶段工程模块、底层数据来源属性以及报告正文规范金融术语与仓库代码字段的一一对应关系。
+遵循课程书面研究报告正文不插入程序代码片段的规范，本研究全部数据处理、因子重筛、账户回测、容量费率测算及本报告的动态矢量图与 XeLaTeX 编译脚本均已托管至开源仓库（\url{{https://github.com/byhenryz/csi300-quant-strategy}}）。为便于审阅人核对仓库源码与结果表，图表 27 汇总了四阶段工程模块、底层数据来源属性以及报告正文规范金融术语与仓库代码字段的一一对应关系。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
