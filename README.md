@@ -2,7 +2,7 @@
 
 **《量化交易技术理论与实践》期末大作业**  
 **角色定位**：私募证券投资基金量化投研团队 ｜ **指导教师**：肖亮海  
-**公开模拟组合（雪球）**：[ZH3689205](https://www.xueqiu.com/P/ZH3689205) ｜ **版本**：`v3.3`（全组提交终版）
+**公开模拟组合（雪球）**：[ZH3689205](https://www.xueqiu.com/P/ZH3689205) ｜ **版本**：`v3.5`（30 页终版报告含持仓配权扩展对照）
 
 ---
 
@@ -13,7 +13,7 @@
 | 组员 1 | 李钰鹏 | 2024104286 | 双股票池数据工程（Tushare 个股行情/估值/复权/ST + 既有动态成分/申万行业/指数）、时效清洗与 SHA-256 校验 | [`member1_data/`](member1_data/) |
 | 组员 2 | 刘宇睿 | 2024101054 | Alpha101 101 编号本地实现全量重筛、Holm 多重校正、`new012_amt_ema10` 改造、M0a–M5 消融信号与 Alpha015 覆盖诊断 | [`member2_signals/`](member2_signals/) |
 | 组员 3 | 张沐 | 2024101056 | 3.0 开盘无前视账户回测（63 组账户、残差 0.0）、双印花税情景、行业暴露与 7 因子滞后持仓 FM 归因 | [`member3_backtest/`](member3_backtest/) |
-| 组员 4 | 张恒瑞 | 2024101062 | 双池容量执行情景与压测、四档 HWM 产品费率、雪球 30 只前 45 缓冲映射回测、29 页 XeLaTeX 终版报告/15+5 页 PPT 与仓库整合 | [`member4_product/`](member4_product/) |
+| 组员 4 | 张恒瑞 | 2024101062 | 双池容量执行情景与压测、四档 HWM 产品费率、雪球 30 只前 45 缓冲映射回测、持仓配权扩展复核、30 页 XeLaTeX 终版报告/15+5 页 PPT 与仓库整合 | [`member4_product/`](member4_product/) |
 
 ---
 
@@ -29,6 +29,9 @@
 - **产品化容量执行情景与历史模拟费后表现**：
   - 5% 日均成交参与率上限下，沪深 300 M4 的单日调仓、假设 3 日拆单与 5 日清仓 P10 容量指标为 **`3.33 / 9.99 / 6.63` 亿元**（约为中证 500 M4 `1.09 / 3.27 / 2.64` 亿元的 3 倍）。对比已测试的四档规模（详见 `member4_product/results/capacity_stress_v3.csv`）：`3.00` 亿元情景下假设 3 日拆单与 5 日清仓均 `0` 期超限（单日调仓 `15/184` 期超限）；`5.00` 亿元情景下单日调仓 `38/184` 期、假设 3 日拆单 `4/184` 期、5 日清仓 `1/185` 期（最长 `5.013` 天）超限；`10.00` 亿元与 `15.00` 亿元情景下假设 3 日拆单超限升至 `18/184` 与 `38/184` 期、5 日清仓超限升至 `79/185` 与 `142/185` 期。主回测采用次日开盘集中撮合，多日拆单属独立执行情景，首期募资宜对应已测的 `3–5` 亿元情景并配合尾部拆单。
   - 机构 C 档费率（`0.60%` 管理费 + `0.15%` 托管费，相对沪深 300 价格指数超额收益按年度高水位计提 `15%`）下，扣除产品费用后的历史模拟累计收益为 **`+43.51%`**、几何年化 **`+10.39%`**、日频算术 IR **`0.730`**，产品层年化总费率拖累为 **`2.66` 个百分点**。
+- **组合持仓配权扩展对照（第 5.5 节，路线 A：保留冻结等权主交付不变）**：
+  - 在严格锁定四因子等权（各 25%）选股名单与撮合规则的前提下，于沪深 300 干净池开展两组同成分持仓配权扩展对照：（1）**M4 30 股前 45 缓冲**（分层 `17.02%` / 等权 `17.46%` / IV 逆波动率 `18.64%` / 有约束 GMVP `19.28%` / 有约束最大分散化 `18.40%`，其中 1%–7% 限仓 IV 与原 IV 重合，独立复算最大误差 `< 1e-15`）；（2）**M5 50 股**（EW `13.88%` vs IV `15.78%`，增量集中在 2023–2024 验证期，留后期反微落 `0.32` 个百分点）。
+  - 尽管有约束 GMVP 录得最高扣费年化与最低回撤（`-13.63%`），其单次换手跳升至 `10.05%`（毛/净相对 IV 优势由 `2.02` 缩至 `0.65` 个百分点）、有效持股数由 `28.5` 降至 `18.1`、单日 5% 参与率 P10 容量由 `2.57` 缩至 `1.18` 亿元，且 5 阶 Newey–West 配对检验显示 M4-30 中 `IV vs 等权`（`p=0.092`）与 `GMVP vs IV`（`p=0.722`）95% 区间均跨零。综合已查看历史样本边界，研究维持现行 50 股等权主交付与雪球 30 股分层基线不变，将 IV 与有约束 GMVP 登记为后续并行模拟候选。
 
 ---
 
@@ -40,27 +43,28 @@ csi300-quant-strategy/
 ├── requirements.txt                           # Python 3.12 统一依赖
 ├── docs/
 │   ├── PRD_模型3.0规格书与跨组接口契约.md      # 全组接口契约与红线规范
-│   ├── 终版定稿说明_v3.2.md                    # 29 页 XeLaTeX 报告与 15+5 页路演定稿说明
+│   ├── 终版定稿说明_v3.2.md                    # 30 页 XeLaTeX 报告（v3.5 含配权扩展）与路演定稿说明
 │   └── 联审修订回执_v3.1.md                    # 历史阶段联审回执留档（已被 v3.2 替代）
 ├── member1_data/                              # 阶段 1：数据拉取与清洗脚本 + 2.25 MB 历史 seed
 │   ├── fetch_tushare.py                       # Tushare 双池主拉取入口
 │   ├── src/                                   # 清洗、复权、时效与导出模块
 │   ├── seed/                                  # 94 期双池历史成分快照 + 申万行业历史 + 双指数原始输入
 │   └── metadata/                              # hs300 & zz500 RUN_METADATA.json
-├── member2_signals/                           # 阶段 2：101 重筛、改造 012 与 M0a-M5 信号代码 + 检验结果 CSV
+├── member2_signals/                           # 阶段 2：101 重筛、改造 012、M0a-M5 信号与持仓配权扩展归档
 │   ├── code/                                  # run_pool.py, models.py, operators.py, check_015.py 等
 │   ├── hs300/{results,clean_015}/             # 沪深 300 全套 IC / 覆盖 / 015 退出审计表
-│   └── zz500/results/                         # 中证 500 全套 IC / 覆盖表
+│   ├── zz500/results/                         # 中证 500 全套 IC / 覆盖表
+│   └── weighting_extension/                   # 沪深 300 M4-30 五法与 M5-50 IV 配权对照脚本、报告与归档 CSV
 ├── member3_backtest/                          # 阶段 3：3.0 账户撮合、行业暴露与 7 因子 FM 归因
 │   ├── code/run_backtest_v3.py                # 本文唯一净值源修订版回测引擎
 │   ├── code/member3_official_ref/             # 组员 3 随包参考实现（留档交叉复算差异）
 │   └── results/                               # metrics_v3.csv, decomp_v3.csv, daily_nav_*.csv 等
-└── member4_product/                           # 阶段 4：双池容量/压测、四档费率、雪球映射、报告与 PPT
-    ├── code/                                  # product_analysis_v3.py, xueqiu_export_v3.py, make_figures_report_tex.py, build_report_tex_v3.py, make_figures_v3_brand.py, build_deck_v3.py
-    ├── results/                               # 费率、容量、压测、汇总 JSON/CSV
+└── member4_product/                           # 阶段 4：双池容量/压测、四档费率、雪球映射、配权复核、报告与 PPT
+    ├── code/                                  # product_analysis_v3.py, product_analysis_v4_iv.py, xueqiu_export_v3.py, make_figures_report_tex.py, build_report_tex_v3.py, make_figures_v3_brand.py, build_deck_v3.py
+    ├── results/                               # 费率、容量、压测、汇总 JSON/CSV 及 v4_iv/ 配权复核与 Newey-West 检验
     ├── xueqiu/                                # 历史末期持仓、近8期调仓、30只映射回测、2026-11-25切换M4清单与11-27脱敏截图核验记录
-    ├── figures/{report_tex,slide_v3_brand}/   # 11 张矢量 PDF 研报图 + 12 张 300 DPI 暖白路演图
-    ├── report/                                # REPORT_V3_FINAL.{tex,pdf}（29 页券商研报级 XeLaTeX 终版技术报告）
+    ├── figures/{report_tex,slide_v3_brand}/   # 12 张矢量 PDF 研报图 + 12 张 300 DPI 暖白路演图
+    ├── report/                                # REPORT_V3_FINAL.{tex,pdf}（30 页券商研报级 XeLaTeX 终版技术报告）
     └── deck/                                  # 路演_v3.{pptx,pdf}（15 页主路演）、技术备查_v3.{pptx,pdf}（5 页备查）与逐页讲稿_v3.md
 ```
 
@@ -82,7 +86,7 @@ pip install -r requirements.txt
 
 ### 方式 A：无需 Tushare Token —— 直接基于已提交的阶段 2–4 CSV/JSON 验证图表、报告与 PPT
 
-克隆后即可在任意干净目录直接重跑全部矢量研报图表、动态生成并编译 29 页 XeLaTeX 终版 PDF 技术报告（内置页数、行距、全类型 `Overfull \hbox` 与 7 因子 FM 归因闭合 `< 1e-10` 自动断言，需本机已安装 TeX Live `xelatex`）及 15 页路演 PPT（导出 PDF 需安装 LibreOffice `soffice`）：
+克隆后即可在任意干净目录直接重跑全部 12 张矢量研报图表、动态生成并编译 30 页 XeLaTeX 终版 PDF 技术报告（内置页数、行距、全类型 `Overfull \hbox`、7 因子 FM 归因闭合 `< 1e-10` 与持仓配权复算 `< 1e-12` 自动断言，需本机已安装 TeX Live `xelatex`）及 15 页路演 PPT（导出 PDF 需安装 LibreOffice `soffice`）：
 
 ```bash
 python member4_product/code/make_figures_report_tex.py

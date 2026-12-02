@@ -32,7 +32,9 @@ M2_HS = P.resolve_member2_tushare_pool("hs300")
 M2_ZZ = P.resolve_member2_tushare_pool("zz500")
 M3_RES = P.resolve_member3_dir("v3") / "results"
 M4_RES = P.MEMBER4_DIR / "results"
+M4_V4 = M4_RES / "v4_iv"
 M4_XQ = P.MEMBER4_DIR / "xueqiu"
+WGT_PKG = P.resolve_weighting_pkg_dir()
 OUT_DIR = P.MEMBER4_DIR / "figures" / "report_tex"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -126,6 +128,9 @@ def load_data() -> dict:
         "xq_bt": pd.read_csv(M4_XQ / "xueqiu_30_tracking_backtest.csv"),
         "xq_nav": pd.read_csv(M4_XQ / "xueqiu_30_tracking_nav.csv", parse_dates=["date"]).set_index("date"),
         "prod": json.loads((M4_RES / "product_summary_v3.json").read_text(encoding="utf-8")),
+        "wgt_m4_perf": pd.read_csv(WGT_PKG / "归档结果" / "M4扩展" / "分期绩效.csv"),
+        "wgt_m4_nav": pd.read_csv(WGT_PKG / "归档结果" / "M4扩展" / "逐日净值.csv", index_col=0, parse_dates=True),
+        "wgt_paired": pd.read_csv(M4_V4 / "m4_iv_paired_tests.csv"),
     }
 
 
@@ -636,6 +641,105 @@ def fig11_xueqiu_tracking(D: dict) -> None:
     save_pdf(fig, "fig11_xueqiu_tracking.pdf", pad=0.14)
 
 
+def fig12_weighting_extension(D: dict) -> None:
+    """第五章 5.5：M4 30股五种持仓配权净值走势及 5 阶 Newey-West 配对检验 95% 置信区间"""
+    set_rc()
+    wn = D["wgt_m4_nav"].sort_index()
+    wp = D["wgt_m4_perf"]
+    pt = D["wgt_paired"]
+
+    p_all = wp[(wp["费用"] == "net_10bp") & (wp["期间"] == "全期")].set_index("配权")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.30, 2.26), gridspec_kw={"width_ratios": [1.34, 1.06]})
+
+    # (a) 左图：M4 30股（前45缓冲）五种持仓配权净值曲线
+    split_dt = pd.Timestamp("2025-01-02")
+    ax1.axvspan(split_dt, wn.index.max(), color=LIGHT_FILL, alpha=0.85, zorder=0)
+    ax1.axvline(split_dt, color=WARM_GRAY, ls="--", lw=0.75, zorder=1)
+
+    curves = [
+        ("GMVP", "有约束 GMVP", BURGUNDY, 1.85, "-"),
+        ("IV", "IV 逆波动率", PINE, 1.65, "--"),
+        ("最大分散化", "最大分散化", SLATE_BLUE, 1.25, "-."),
+        ("等权", "30股等权", BRONZE, 1.25, (0, (3, 1, 1, 1))),
+        ("分层", "30股分层基线", CHARCOAL, 1.15, ":"),
+    ]
+    for key, name, col, lw, ls in curves:
+        ann = p_all.loc[key, "年化收益"] * 100.0
+        trn = p_all.loc[key, "平均单边换手"] * 100.0
+        ax1.plot(
+            wn.index,
+            wn[f"{key}_net_10bp"],
+            color=col,
+            lw=lw,
+            ls=ls,
+            label=f"{name} ({ann:.2f}% / 换手{trn:.2f}%)",
+        )
+
+    ax1.set_xlim(wn.index.min(), wn.index.max())
+    ax1.set_xticks([
+        pd.Timestamp("2023-01-09"),
+        pd.Timestamp("2024-01-02"),
+        pd.Timestamp("2025-01-02"),
+        pd.Timestamp("2026-01-05"),
+        pd.Timestamp("2026-10-30"),
+    ])
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%Y-%m"))
+    ax1.set_ylim(0.92, 2.28)
+    bbox_kw = dict(boxstyle="square,pad=0.10", facecolor="#FFFFFF", edgecolor="none", alpha=0.85)
+    ax1.text(pd.Timestamp("2024-12-08"), 0.96, "← 验证期", ha="right", fontsize=6.3, color="#555555", bbox=bbox_kw, zorder=4)
+    ax1.text(pd.Timestamp("2025-01-22"), 0.96, "历史留后区间 →", ha="left", fontsize=6.3, color="#555555", bbox=bbox_kw, zorder=4)
+    ax1.set_ylabel("累计单位净值", fontsize=7.6)
+    ax1.set_title("（a）M4 30股同池五种持仓配权净值走势（主费率）", fontsize=7.8, fontweight="bold", loc="left", pad=5)
+    style_ax(ax1, "y")
+    ax1.legend(loc="upper left", frameon=True, facecolor="#FFFFFF", edgecolor="none", framealpha=0.92, fontsize=5.7, handlelength=2.0, labelspacing=0.28)
+
+    # (b) 右图：5阶 Newey-West 逐日净对数收益差 95% 置信区间（年化百分点）
+    pairs = [
+        ("M5-50", "M5_IV", "M5_EW", "M5-50: IV vs 等权"),
+        ("M4-30", "GMVP", "分层", "M4-30: GMVP vs 分层"),
+        ("M4-30", "GMVP", "IV", "M4-30: GMVP vs IV"),
+        ("M4-30", "IV", "等权", "M4-30: IV vs 等权"),
+        ("M4-30", "IV", "分层", "M4-30: IV vs 分层"),
+    ]
+    ys = np.arange(len(pairs))
+    ax2.axvline(0.0, color=MUTED_RED, ls="--", lw=0.9, zorder=1)
+    txt_bbox = dict(boxstyle="square,pad=0.06", facecolor="#FFFFFF", edgecolor="none", alpha=0.90)
+
+    for yi, (grp, exp, ctrl, lbl) in enumerate(pairs):
+        row = pt[(pt["group"] == grp) & (pt["exp"] == exp) & (pt["ctrl"] == ctrl)].iloc[0]
+        est = float(row["ann_log_diff"]) * 100.0
+        lo = float(row["ci95_low"]) * 100.0
+        hi = float(row["ci95_high"]) * 100.0
+        pval = float(row["p_value"])
+        crosses_zero = (lo <= 0.0 <= hi)
+        col = BURGUNDY if not crosses_zero else SLATE_BLUE
+        marker = "s" if not crosses_zero else "o"
+        ax2.errorbar(
+            est, yi,
+            xerr=[[est - lo], [hi - est]],
+            fmt=marker,
+            color=col,
+            ecolor=col,
+            elinewidth=1.45,
+            capsize=3.0,
+            markersize=4.4,
+            zorder=3,
+        )
+        txt = f"{est:+.2f} [{lo:+.2f}, {hi:+.2f}] (p={pval:.3f})"
+        ax2.text(est, yi + 0.22, txt, ha="center", va="bottom", fontsize=5.75, color=INK, bbox=txt_bbox, zorder=4)
+
+    ax2.set_yticks(ys)
+    ax2.set_yticklabels([p[3] for p in pairs], fontsize=6.5)
+    ax2.set_xlim(-3.2, 6.2)
+    ax2.set_ylim(-0.55, len(pairs) - 0.12)
+    ax2.set_xlabel("年化平均对数收益差及 95% 区间（百分点）", fontsize=7.0)
+    ax2.set_title("（b）配对检验 95% 置信区间（未校正多重比较）", fontsize=7.8, fontweight="bold", loc="left", pad=5)
+    style_ax(ax2, "x")
+
+    save_pdf(fig, "fig12_weighting_extension.pdf", pad=0.14)
+
+
 def main() -> None:
     D = load_data()
     builders = [
@@ -650,6 +754,7 @@ def main() -> None:
         fig09_fee_hwm_nav,
         fig10_capacity_impact,
         fig11_xueqiu_tracking,
+        fig12_weighting_extension,
     ]
     for fn in builders:
         fn(D)

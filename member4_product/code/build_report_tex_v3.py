@@ -27,7 +27,9 @@ M2_HS = P.resolve_member2_tushare_pool("hs300")
 M2_ZZ = P.resolve_member2_tushare_pool("zz500")
 M3_RES = P.resolve_member3_dir("v3") / "results"
 M4_RES = P.MEMBER4_DIR / "results"
+M4_V4 = M4_RES / "v4_iv"
 M4_XQ = P.MEMBER4_DIR / "xueqiu"
+WGT_PKG = P.resolve_weighting_pkg_dir()
 FIG_DIR = P.MEMBER4_DIR / "figures" / "report_tex"
 REP_DIR = P.MEMBER4_DIR / "report"
 REP_DIR.mkdir(parents=True, exist_ok=True)
@@ -120,6 +122,22 @@ def load_all_canonical() -> dict:
     live_1125 = json.loads((M4_XQ / "live_m4_20261125_audit.json").read_text(encoding="utf-8"))
     xq_ver = json.loads((M4_XQ / "xueqiu_screenshot_verified.json").read_text(encoding="utf-8"))
 
+    # 读取组合持仓配权扩展对照数据（组员2/3交接包只读归档 + 组员4 v4_iv 机精复核结果）
+    wgt_m4_perf = pd.read_csv(WGT_PKG / "归档结果" / "M4扩展" / "分期绩效.csv")
+    wgt_m4_diag = pd.read_csv(WGT_PKG / "归档结果" / "M4扩展" / "逐期诊断.csv")
+    wgt_m5_perf = pd.read_csv(WGT_PKG / "归档结果" / "M5" / "metrics_iv_compare.csv")
+    wgt_m5_stats = pd.read_csv(WGT_PKG / "归档结果" / "M5" / "iv_target_weight_stats.csv")
+    wgt_paired = pd.read_csv(M4_V4 / "m4_iv_paired_tests.csv")
+    wgt_summary = json.loads((M4_V4 / "m4_iv_summary.json").read_text(encoding="utf-8"))
+    wgt_fee = pd.read_csv(M4_V4 / "m4_iv_fee_analysis.csv")
+    wgt_cap_s = pd.read_csv(M4_V4 / "m4_iv_capacity_stress.csv")
+
+    max_wgt_err = max(float(v) for v in wgt_summary["replay_verification_max_abs_err"].values())
+    assert max_wgt_err < 1e-12, f"Weighting replay reconciliation error too large: {max_wgt_err}"
+    iv_ann_chk = float(wgt_m4_perf[(wgt_m4_perf["配权"] == "IV") & (wgt_m4_perf["费用"] == "net_10bp") & (wgt_m4_perf["期间"] == "全期")]["年化收益"].iloc[0])
+    lim_iv_ann_chk = float(wgt_m4_perf[(wgt_m4_perf["配权"] == "限仓IV") & (wgt_m4_perf["费用"] == "net_10bp") & (wgt_m4_perf["期间"] == "全期")]["年化收益"].iloc[0])
+    assert abs(iv_ann_chk - lim_iv_ann_chk) < 1e-10, f"Bounded IV mismatch: {iv_ann_chk} vs {lim_iv_ann_chk}"
+
     # 校验 7 因子 Fama-MacBeth 归因精确闭合（< 1e-10）
     fm_comps = [
         "market_intercept", "factor_bp", "factor_ep", "factor_lowvol_60", "factor_lowturn_20",
@@ -199,6 +217,14 @@ def load_all_canonical() -> dict:
         "rebal_8": rebal_8,
         "live_1125": live_1125,
         "xq_ver": xq_ver,
+        "wgt_m4_perf": wgt_m4_perf,
+        "wgt_m4_diag": wgt_m4_diag,
+        "wgt_m5_perf": wgt_m5_perf,
+        "wgt_m5_stats": wgt_m5_stats,
+        "wgt_paired": wgt_paired,
+        "wgt_summary": wgt_summary,
+        "wgt_fee": wgt_fee,
+        "wgt_cap_s": wgt_cap_s,
         "cryst_a": st_plan_a["crystallization_events"],
         "cryst_b": st_plan_b["crystallization_events"],
         "hs300_idx": compute_index_stats(nav_hs_clean["hs300_intraday"]),
@@ -583,6 +609,63 @@ def build_rebal8_rows(D: dict) -> str:
     return "\n    ".join(rows)
 
 
+def build_weighting_rows(D: dict) -> str:
+    wp = D["wgt_m4_perf"]
+    w5 = D["wgt_m5_perf"]
+    wsum = D["wgt_summary"]
+    wdiag = wsum["weight_diagnostics"]
+    wind = wsum["industry_summary"]
+    w5_max_w = float(D["wgt_m5_stats"]["iv_max"].max()) * 100.0
+
+    def r4(scheme: str, stage: str, fee: str = "net_10bp") -> pd.Series:
+        return wp[(wp["配权"] == scheme) & (wp["费用"] == fee) & (wp["期间"] == stage)].iloc[0]
+
+    def r5(rule: str, stage: str, fee: str = "net_10bp") -> pd.Series:
+        return w5[(w5["weight_rule"] == rule) & (w5["fee_scenario"] == fee) & (w5["stage"] == stage)].iloc[0]
+
+    rows = [
+        r"\multicolumn{9}{@{}l}{\textbf{\sffamily\textcolor{Primary}{A. M4 30股同成分（前45名缓冲，统一执行引擎；1\%--7\%限仓IV与原IV历史结果完全重合）}}}\\[1pt]",
+    ]
+    m4_specs = [
+        ("分层", "M4-30 分层（雪球基线）", ""),
+        ("等权", "M4-30 等权（各3.33\\%）", ""),
+        ("IV", "M4-30 IV 逆波动率", r"\rowcolor{KpiBg}"),
+        ("GMVP", "M4-30 有约束 GMVP", r"\rowcolor{BoxBg}"),
+        ("最大分散化", "M4-30 有约束最大分散化", ""),
+    ]
+    for key, label, rowbg in m4_specs:
+        a = r4(key, "全期")
+        v = r4(key, "前段")
+        s = r4(key, "后段")
+        eff_n = float(wdiag[key]["eff_n_mean"])
+        fin_m = float(wind[key]["finance_full_mean"]) * 100.0
+        bold = key in ("IV", "GMVP")
+        c_lbl = f"\\textbf{{{label}}}" if bold else label
+        c_ann = f"\\textbf{{\\textcolor{{Primary}}{{{fpct(a['年化收益'])}}}}}" if key == "GMVP" else (f"\\textbf{{{fpct(a['年化收益'])}}}" if bold else fpct(a["年化收益"]))
+        c_trn = f"\\textbf{{{fpct(a['平均单边换手'], signed=False)}}}" if bold else fpct(a["平均单边换手"], signed=False)
+        rows.append(
+            f"{rowbg}{c_lbl} & {fpct(v['年化收益'])} & {fpct(s['年化收益'])} & {c_ann} & "
+            f"{fpct(a['年化波动'], signed=False)} & {fnum(a['夏普'], 2)} & {fpct(a['最大回撤'])} & "
+            f"{c_trn} & {eff_n:.1f} / {fin_m:.1f}\\% \\\\"
+        )
+
+    rows.append(r"\arrayrulecolor{RuleMuted}\midrule[0.4pt]")
+    rows.append(r"\multicolumn{9}{@{}l}{\textbf{\sffamily\textcolor{Primary}{B. M5 50股同成分（前75名缓冲，主回测引擎 engine\_v3；仅比较同一模型内配权差异）}}}\\[1pt]")
+    for rule, label, eff_str in [
+        ("EW", "M5-50 等权（各2.00\\%）", "50.0 / 最高2.0\\%"),
+        ("IV", "M5-50 IV 逆波动率", f"— / 最高{w5_max_w:.1f}\\%"),
+    ]:
+        a = r5(rule, "all")
+        v = r5(rule, "validation")
+        s = r5(rule, "seen")
+        rows.append(
+            f"{label} & {fpct(v['ann_geom'])} & {fpct(s['ann_geom'])} & {fpct(a['ann_geom'])} & "
+            f"{fpct(a['ann_vol'], signed=False)} & {fnum(a['sharpe_arith_rf0'], 2)} & {fpct(a['max_drawdown'])} & "
+            f"{fpct(a['mean_half_turn'], signed=False)} & {eff_str} \\\\"
+        )
+    return "\n    ".join(rows)
+
+
 def build_tex_source(D: dict) -> str:
     m = D["metrics"]
     dc = D["decomp"]
@@ -734,8 +817,69 @@ def build_tex_source(D: dict) -> str:
     f_fee = "../figures/report_tex/fig09_fee_hwm_nav.pdf"
     f_cap = "../figures/report_tex/fig10_capacity_impact.pdf"
     f_xq = "../figures/report_tex/fig11_xueqiu_tracking.pdf"
+    f_wgt = "../figures/report_tex/fig12_weighting_extension.pdf"
     s_ov = f"../xueqiu/{snap_rec['overview_screenshot_relpath']}"
     s_reb = f"../xueqiu/{ib_rec['screenshot_relpath']}"
+
+    # 组合持仓配权扩展对照关键指标（全部动态读取，零硬编码）
+    wp = D["wgt_m4_perf"]
+    w5 = D["wgt_m5_perf"]
+    wpt = D["wgt_paired"]
+    wsum = D["wgt_summary"]
+    wfee = D["wgt_fee"]
+    wcap_s = D["wgt_cap_s"]
+    w5_stats = D["wgt_m5_stats"]
+
+    def gw4(scheme: str, stage: str = "全期", fee: str = "net_10bp") -> pd.Series:
+        return wp[(wp["配权"] == scheme) & (wp["费用"] == fee) & (wp["期间"] == stage)].iloc[0]
+
+    def gw5(rule: str, stage: str = "all", fee: str = "net_10bp") -> pd.Series:
+        return w5[(w5["weight_rule"] == rule) & (w5["fee_scenario"] == fee) & (w5["stage"] == stage)].iloc[0]
+
+    def gpair(grp: str, exp: str, ctrl: str) -> pd.Series:
+        return wpt[(wpt["group"] == grp) & (wpt["exp"] == exp) & (wpt["ctrl"] == ctrl)].iloc[0]
+
+    w4_tier = gw4("分层")
+    w4_ew = gw4("等权")
+    w4_iv = gw4("IV")
+    w4_gmvp = gw4("GMVP")
+    w4_iv_gross = gw4("IV", "全期", "gross")
+    w4_gmvp_gross = gw4("GMVP", "全期", "gross")
+    w4_iv_val = gw4("IV", "前段")
+    w4_iv_seen = gw4("IV", "后段")
+    w4_gmvp_val = gw4("GMVP", "前段")
+    w4_gmvp_seen = gw4("GMVP", "后段")
+    w5_ew = gw5("EW")
+    w5_iv = gw5("IV")
+    w5_ew_val = gw5("EW", "validation")
+    w5_iv_val = gw5("IV", "validation")
+    w5_ew_seen = gw5("EW", "seen")
+    w5_iv_seen = gw5("IV", "seen")
+
+    pt_iv_tier = gpair("M4-30", "IV", "分层")
+    pt_iv_ew = gpair("M4-30", "IV", "等权")
+    pt_gmvp_iv = gpair("M4-30", "GMVP", "IV")
+    pt_m5_iv = gpair("M5-50", "M5_IV", "M5_EW")
+
+    w4_gmvp_gross_gap = (float(w4_gmvp_gross["年化收益"]) - float(w4_iv_gross["年化收益"])) * 100.0
+    w4_gmvp_net_gap = (float(w4_gmvp["年化收益"]) - float(w4_iv["年化收益"])) * 100.0
+    w4_gmvp_val_gap = (float(w4_iv_val["年化收益"]) - float(w4_gmvp_val["年化收益"])) * 100.0
+    w5_iv_all_gap = (float(w5_iv["ann_geom"]) - float(w5_ew["ann_geom"])) * 100.0
+    w5_iv_seen_gap = (float(w5_ew_seen["ann_geom"]) - float(w5_iv_seen["ann_geom"])) * 100.0
+    w5_min_pct = float(w5_stats["iv_min"].min()) * 100.0
+    w5_max_pct = float(w5_stats["iv_max"].max()) * 100.0
+    w4_iv_max_pct = float(wsum["weight_diagnostics"]["IV"]["max_single_weight_max"]) * 100.0
+    w4_iv_effn = float(wsum["weight_diagnostics"]["IV"]["eff_n_mean"])
+    w4_gmvp_effn = float(wsum["weight_diagnostics"]["GMVP"]["eff_n_mean"])
+    w4_gmvp_hit7 = float(wsum["weight_diagnostics"]["GMVP"]["hit_cap7_mean"])
+    w4_iv_fin = float(wsum["industry_summary"]["IV"]["finance_full_mean"]) * 100.0
+    w4_gmvp_fin = float(wsum["industry_summary"]["GMVP"]["finance_full_mean"]) * 100.0
+    w4_iv_p10_1d = float(wsum["capacity_highlights"]["m4_30_iv"]["p10_1d_5pct_yi"])
+    w4_gmvp_p10_1d = float(wsum["capacity_highlights"]["m4_30_gmvp"]["p10_1d_5pct_yi"])
+    wcap_iv_5 = wcap_s[(wcap_s["model"] == "m4_30_iv") & (wcap_s["aum_yi"] == 5.0)].iloc[0]
+    wcap_gmvp_5 = wcap_s[(wcap_s["model"] == "m4_30_gmvp") & (wcap_s["aum_yi"] == 5.0)].iloc[0]
+    wfee_iv_c = wfee[(wfee["series"] == "m4_30_iv_net10bp") & (wfee["plan_id"] == "C")].iloc[0]
+    wfee_gmvp_c = wfee[(wfee["series"] == "m4_30_gmvp_net10bp") & (wfee["plan_id"] == "C")].iloc[0]
 
     alpha_rescreen_rows = build_alpha_rescreen_rows(D)
     factor_ic_rows = build_factor_ic_rows(D)
@@ -746,6 +890,7 @@ def build_tex_source(D: dict) -> str:
     cap_stress_rows = build_capacity_stress_rows(D)
     xq_rows = build_xueqiu_rows(D)
     rebal8_rows = build_rebal8_rows(D)
+    weighting_rows = build_weighting_rows(D)
 
     tex = rf"""\documentclass[12pt,a4paper]{{article}}
 \usepackage[a4paper,top=2.55cm,bottom=2.55cm,left=2.55cm,right=2.55cm]{{geometry}}
@@ -852,8 +997,8 @@ def build_tex_source(D: dict) -> str:
 \renewcommand{{\subsection}}[1]{{\needspace{{4\baselineskip}}\origsubsection{{#1}}}}
 
 % 目录引导格式
-\titlecontents{{section}}[0em]{{\vspace{{4pt}}\sffamily\bfseries\fontsize{{11pt}}{{15.5pt}}\selectfont\color{{Ink}}}}{{}}{{}}{{\titlerule*[0.5pc]{{.}}\contentspage}}
-\titlecontents{{subsection}}[1.8em]{{\fontsize{{10.5pt}}{{14.8pt}}\selectfont\color{{SubInk}}}}{{}}{{}}{{\titlerule*[0.5pc]{{.}}\contentspage}}
+\titlecontents{{section}}[0em]{{\vspace{{2.5pt}}\sffamily\bfseries\fontsize{{10.6pt}}{{14.2pt}}\selectfont\color{{Ink}}}}{{}}{{}}{{\titlerule*[0.5pc]{{.}}\contentspage}}
+\titlecontents{{subsection}}[1.8em]{{\fontsize{{10.1pt}}{{13.6pt}}\selectfont\color{{SubInk}}}}{{}}{{}}{{\titlerule*[0.5pc]{{.}}\contentspage}}
 
 \setlength{{\parindent}}{{2em}}
 \setlength{{\parskip}}{{2pt}}
@@ -951,7 +1096,7 @@ def build_tex_source(D: dict) -> str:
 \fontsize{{8.4}}{{12.0}}\selectfont
 \sqbullet\textbf{{交易成本约束下的选股思路与主回测结果：}}在 {dts['start']} 至 {dts['end']} 实盘约束回测（已扣佣金、滑点与固定千1印花税，未扣产品费）中，高换手短窗量价对照 M0b 单次单边换手达 {fpct(m0b_hs_net['mean_half_turn'], signed=False)}\%，毛收益 {fpct(m0b_hs_gross['cum_return'])}\% 扣费后转为 {fpct(m0b_hs_net['cum_return'])}\%。M4 以 BP、EP 与行业市值中性化 60 日低波、20 日低换手四因子等权叠加前 75 名保留缓冲带，将单次单边换手压降至 {fpct(m4_hs['mean_half_turn'], signed=False)}\%，累计净收益达 {fpct(m4_hs['cum_return'])}\%（几何年化 {fpct(m4_hs['ann_geom'])}\%；组合后复权含分红，对比基准沪深300价格指数不含分红）。\\[3pt]
 \sqbullet\textbf{{双股票池反例呈现与 M4 选型依据：}}沪深300同池内五因子 M5 的收益、夏普与回撤优于 M4，且 M4 在已参与方案讨论的历史留后区间收益（{fpct(m4_hs_seen['cum_return'])}\%）低于基准 M1（{fpct(m1_hs_seen['cum_return'])}\%）。但在中证500同规格对照中，M4 在全期净收益（{fpct(m4_zz['cum_return'])}\%）、夏普（{fnum(m4_zz['sharpe_arith_rf0'], 3)}）与最大回撤（{fpct(m4_zz['max_drawdown'])}\%）上全面优于 M5 并居全池首位，团队综合跨池一致性与减少派生因子的简洁性选定 M4。\\[3pt]
-\sqbullet\textbf{{产品费后模拟、容量压测与平台跟踪进度：}}机构 C 档费率（0.60\%管理+0.15\%托管、相对价格指数超额按年度高水位计提 15\%）下扣除产品费后的历史模拟几何年化为 {fpct(fee_c['ann_geom'])}\%，多档资金规模的成交参与率超限压测详列于第五章。雪球公开组合 ZH3689205 于 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 记录向 M4 30股代理切换，截至 {snap_rec['snapshot_date']} 归档净值 {snap_rec['unit_nav']:.4f}、建仓以来累计 {fpct(snap_rec['cum_return'])}\%（含切换前 M0a 阶段），与历史回测严格分列。\par
+\sqbullet\textbf{{产品费后模拟、容量压测与平台跟踪进度：}}机构 C 档费率（0.60\%管理+0.15\%托管、相对价格指数超额按年度高水位计提 15\%）下扣除产品费后的历史模拟几何年化为 {fpct(fee_c['ann_geom'])}\%，多档资金规模的成交参与率超限压测详列于第五章。雪球公开组合 ZH3689205 于 {xv['m4_switch_record']['rebalance_timestamp'][:10]} 记录向 M4 30股代理切换，截至 {snap_rec['snapshot_date']} 归档净值 {snap_rec['unit_nav']:.4f}、建仓以来累计 {fpct(snap_rec['cum_return'])}\%（含切换前 M0a 阶段），与历史回测严格分列；同成分持仓配权扩展对照（IV 与有约束 GMVP）作为后续并行模拟候选评估单列于 5.5 节，主交付仍严守冻结等权口径。\par
 \end{{tcolorbox}}
 
 \vspace{{3pt}}
@@ -998,11 +1143,11 @@ def build_tex_source(D: dict) -> str:
 """.replace(r"\@starttoc{toc}", r"{\makeatletter\@starttoc{toc}\makeatother}")
 
     body_tex = rf"""
-\vspace{{10pt}}
+\vspace{{6pt}}
 {{\setlength{{\parindent}}{{0pt}}
-{{\sffamily\bfseries\fontsize{{11pt}}{{15pt}}\selectfont\textcolor{{Primary}}{{核心图表与实证模块导览}}}}\\[2pt]
-{{\color{{RuleMuted}}\rule{{\textwidth}}{{0.5pt}}}}\\[4pt]
-{{\fontsize{{8.2pt}}{{11.5pt}}\selectfont\color{{SubInk}}
+{{\sffamily\bfseries\fontsize{{10.6pt}}{{14pt}}\selectfont\textcolor{{Primary}}{{核心图表与实证模块导览}}}}\\[2pt]
+{{\color{{RuleMuted}}\rule{{\textwidth}}{{0.5pt}}}}\\[3pt]
+{{\fontsize{{8.0pt}}{{10.6pt}}\selectfont\color{{SubInk}}
 \begin{{tabularx}}{{\textwidth}}{{@{{}}l X@{{}}}}
   \textbf{{图表 1--2}} & 首页沪深300核心消融净值走势、四阶段量化投研与产品化流水线架构图 \\
   \textbf{{图表 3--5}} & 双股票池底层面板规模与防前视时效参数、候选因子数学定义、M0a--M5 控制变量消融矩阵 \\
@@ -1010,7 +1155,8 @@ def build_tex_source(D: dict) -> str:
   \textbf{{图表 9--12}} & 双股票池回测绩效与选型主表、中证500净值与双池夏普对比、Alpha015 低覆盖约束传导诊断 \\
   \textbf{{图表 13--17}} & 滞后实际持仓 7 因子 Fama-MacBeth 归因表与分解图、申万一级行业集中度表与水下回撤曲线 \\
   \textbf{{图表 18--22}} & 私募产品要素与客户分层表、四档高水位费后模拟表与净值图、双池流动性与容量情景压测 \\
-  \textbf{{图表 23--27}} & 雪球 30 股历史映射与实盘归档分列表、近 8 期调仓明细、平台截图凭证及可复现工程字段映射表 \\
+  \textbf{{图表 23--26}} & 雪球 30 股历史映射与实盘归档分列表、近 8 期调仓明细及 2026-11-27 平台截图凭证 \\
+  \textbf{{图表 27--29}} & M4/M5 同成分持仓配权扩展对照表、配权净值与 Newey-West 区间图及可复现工程字段映射表 \\
 \end{{tabularx}}\par}}
 }}
 
@@ -1687,13 +1833,59 @@ def build_tex_source(D: dict) -> str:
 \end{{minipage}}
 \vspace{{4pt}}
 
+\subsection{{5.5 组合持仓配权扩展对照与并行模拟评估}}
+\addcontentsline{{toc}}{{subsection}}{{5.5 组合持仓配权扩展对照与并行模拟评估}}
+
+在锁定四因子等权（各 25\%）选股规则、每期入选股票名单与撮合引擎的前提下，团队在沪深300干净池（2023-01-09 至 2026-10-30，185 期调仓、921 交易日）开展了两组“同成分、仅改持仓股票配权”的扩展对照：其一面向雪球代理口径的 \textbf{{M4 30 股（前 45 名缓冲）}}（复算净值最大误差 $<10^{{-15}}$），对比 4\%/3\% 分层基线、30 股等权、\textbf{{IV 逆波动率}}（以信号日及以前 60 交易日后复权收益标准差倒数归一化，单股峰值 {w4_iv_max_pct:.2f}\%，与 1\%--7\% 限仓 IV 完全重合）、\textbf{{有约束 GMVP}}（60 日共同收益配 Ledoit--Wolf 收缩协方差最小方差，单股 1\%--7\%）及\textbf{{有约束最大分散化}}（最大化加权波动与组合波动比，同约束）；其二面向 50 股 \textbf{{M5 组合}}（沿用 \texttt{{engine\_v3}}）对比等权与 60 日 IV（单股 {w5_min_pct:.2f}\%--{w5_max_pct:.2f}\%，全程零填补）。60 日窗口与 1\%--7\% 边界均于回测前一次性设定，未作网格寻优。
+
+\vspace{{3pt}}
+\noindent\begin{{minipage}}{{\textwidth}}
+\setlength{{\parindent}}{{0pt}}\setlength{{\tabcolsep}}{{2.4pt}}
+\exhibitcap{{图表 27：沪深300干净池 M4 30股与 M5 50股同成分持仓配权扩展对照绩效表（2023-01-09 至 2026-10-30）}}
+\fontsize{{7.15pt}}{{9.6pt}}\selectfont
+\begin{{tabularx}}{{\textwidth}}{{@{{}}l r r r r r r r r@{{}}}}
+  \arrayrulecolor{{Primary}}\toprule[1.0pt]
+  \rowcolor{{TblHdr}}
+  \textbf{{\sffamily 组合与持仓配权方案}} & \textbf{{\sffamily 验证期}} & \textbf{{\sffamily 留后期}} & \textbf{{\sffamily 全期年化}} & \textbf{{\sffamily 年化波动}} & \textbf{{\sffamily 夏普}} & \textbf{{\sffamily 最大回撤}} & \textbf{{\sffamily 单次换手}} & \textbf{{\sffamily 有效股数/集中度}} \\
+  \rowcolor{{TblHdr}}
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{（固定同成分，主费率 net\_10bp）}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(23--24,\%)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(25--26,\%)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(\%)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(\%)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{($r_f=0$)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(\%)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(\%/次)}}}} &
+  {{\fontsize{{6.1}}{{7.4}}\selectfont\textcolor{{GrayNote}}{{(只 / 金融均或峰值)}}}} \\
+  \midrule[0.5pt]
+    {weighting_rows}
+  \arrayrulecolor{{Primary}}\bottomrule[1.0pt]
+\end{{tabularx}}\\[2.5pt]
+\exhibitnote{{资料来源：配权对照归档表及独立复核账本（\texttt{{m4\_iv\_summary.json}}）。注：配权比较仅在同一模型、同一股票数与同一执行引擎内进行；主费率为双边万3佣金+千1滑点+卖出千1印花税，历史减半印花税情景方向一致；有效股数定义为 $(\sum w_i^2)^{{-1}}$，面板 A 末列给出均值有效股数与全期申万金融平均占比，面板 B 末列给出单股权重峰值。}}
+\end{{minipage}}
+\vspace{{4pt}}
+
+\noindent\begin{{minipage}}{{\textwidth}}
+\setlength{{\parindent}}{{0pt}}
+\exhibitcap{{图表 28：M4 30股同成分五种持仓配权净值走势与 5 阶 Newey-West 配对检验 95\% 置信区间}}
+{{\color{{Primary}}\rule{{\textwidth}}{{0.8pt}}}}\\[1.5pt]
+\includegraphics[width=\textwidth]{{{f_wgt}}}\\[-2pt]
+{{\color{{Primary}}\rule{{\textwidth}}{{0.6pt}}}}\\[1.5pt]
+\exhibitnote{{资料来源：配权归档逐日净值及配对检验账本（\texttt{{m4\_iv\_paired\_tests.csv}}）。注：图（b）为 921 个交易日逐日净对数收益差经 5 阶 Newey-West 标准误估计的年化均差与双侧 95\% 置信区间（未校正多重比较），深酒红方点表示未校正 $p<0.05$，钢蓝圆点表示区间跨越零点。}}
+\end{{minipage}}
+\vspace{{4pt}}
+
+图表 27 与图表 28 显示配权优化存在收益—摩擦—容量权衡：第一，\textbf{{成本侵蚀与集中度/容量代价}}。在 M4-30 中，有约束 GMVP 取得最高扣费全期年化（\textbf{{{fpct(w4_gmvp['年化收益'])}\%}}）、最低波动（{fpct(w4_gmvp['年化波动'], signed=False)}\%）与最浅回撤（{fpct(w4_gmvp['最大回撤'])}\%），但单次换手由等权 {fpct(w4_ew['平均单边换手'], signed=False)}\%、分层 {fpct(w4_tier['平均单边换手'], signed=False)}\% 与 IV {fpct(w4_iv['平均单边换手'], signed=False)}\% 升至 \textbf{{{fpct(w4_gmvp['平均单边换手'], signed=False)}\%}}，毛收益领先 IV 的 {w4_gmvp_gross_gap:.2f} 个百分点（{fpct(w4_gmvp_gross['年化收益'], signed=False)}\% 对 {fpct(w4_iv_gross['年化收益'], signed=False)}\%）扣主费率后缩至 \textbf{{{w4_gmvp_net_gap:.2f} 个百分点}}。GMVP 均值 {w4_gmvp_hit7:.1f} 只触及 7\% 上限，有效持股由 IV 的 {w4_iv_effn:.1f} 只降至 {w4_gmvp_effn:.1f} 只，单日 5\% 参与率 P10 容量由 IV 的 {w4_iv_p10_1d:.2f} 亿元降至 {w4_gmvp_p10_1d:.2f} 亿元（5 亿元单日超限 {int(wcap_gmvp_5['breach_1d_5pct_cnt'])}/{int(wcap_gmvp_5['n_reg_rebal'])} 期，高于 IV 的 {int(wcap_iv_5['breach_1d_5pct_cnt'])}/{int(wcap_iv_5['n_reg_rebal'])} 期），仅因协方差分散使金融均占比由 {w4_iv_fin:.1f}\% 降至 {w4_gmvp_fin:.1f}\%；机构 C 档下 M4-30 IV 与 GMVP 费后年化为 {fpct(wfee_iv_c['ann_geom'])}\% 与 {fpct(wfee_gmvp_c['ann_geom'])}\%。
+
+第二，\textbf{{分段依赖、统计不确定性与审慎定案}}。M4-30 中 GMVP 领先集中在后段（{fpct(w4_gmvp_seen['年化收益'])}\% 对 IV {fpct(w4_iv_seen['年化收益'])}\%），前段反落后 {w4_gmvp_val_gap:.2f} 个百分点；M5-50 中 IV 领先等权的 {w5_iv_all_gap:.2f} 个百分点全部来自 2023--2024 验证期，留后期反微落 {w5_iv_seen_gap:.2f} 个百分点（{fpct(w5_iv_seen['ann_geom'])}\% 对 {fpct(w5_ew_seen['ann_geom'])}\%），属温和低波风格倾斜。5 阶 Newey--West 配对检验（未校正多重比较）显示，M4-30 中 IV 相对等权（{fpct(pt_iv_ew['ann_log_diff'])} 百分点，95\% 区间 [{fpct(pt_iv_ew['ci95_low'])}, {fpct(pt_iv_ew['ci95_high'])}]，$p={pt_iv_ew['p_value']:.3f}$）与 GMVP 相对 IV（{fpct(pt_gmvp_iv['ann_log_diff'])}，[{fpct(pt_gmvp_iv['ci95_low'])}, {fpct(pt_gmvp_iv['ci95_high'])}]，$p={pt_gmvp_iv['p_value']:.3f}$）均跨越零点，仅 IV 相对分层录得未校正 $p={pt_iv_tier['p_value']:.3f}$（{fpct(pt_iv_tier['ann_log_diff'])}，[{fpct(pt_iv_tier['ci95_low'])}, {fpct(pt_iv_tier['ci95_high'])}]）。鉴于对照均在已查看历史数据上完成、尚未覆盖中证500复验且未模拟雪球整数权重取整摩擦，团队\textbf{{维持 50 股等权主交付模型与雪球 30 股分层基线不变}}，将 M4-30 IV 与有约束 GMVP 登记为\textbf{{后续并行模拟候选}}，待后续事前登记调仓累积真实样本外净值与执行成本后再决策升级。
+
 % =========================================================================
 % 六、关键方法学讨论、模型局限与风险提示
 % =========================================================================
-\section{{六、关键方法学讨论、模型局限与风险提示}}
+\Needspace{{8\baselineskip}}\origsection{{六、关键方法学讨论、模型局限与风险提示}}
 \addcontentsline{{toc}}{{section}}{{六、关键方法学讨论、模型局限与风险提示}}
 
-\subsection{{6.1 样本期切分边界、分红口径差异与选型权衡复盘}}
+\origsubsection{{6.1 样本期切分边界、分红口径差异与选型权衡复盘}}
 \addcontentsline{{toc}}{{subsection}}{{6.1 样本期切分边界、分红口径差异与选型权衡复盘}}
 
 为保障研究结论经得起投委会与学术同行审视，本节对三项关键方法学边界作集中说明：
@@ -1704,15 +1896,15 @@ def build_tex_source(D: dict) -> str:
 
 第三，\textbf{{选定 M4 的证据边界复盘。}}本报告并不宣称 M4 在单一股票池的每一项指标或每一个子区间均占优：在沪深300池内，M4 的历史留后区间收益低于 M1、最大回撤略深于 M1，且全期收益与夏普低于五因子 M5。选定 M4 的依据严格停留在双池对照与归因证据能够支持的位置：其一，减少一个由 EP/BP 直接派生的比率因子，避免了该比率在中证500池产生的显著负向暴露拖累（{fpct(fm_zz_m5_eb)} 个百分点/年）；其二，完全同一套四因子等权与缓冲参数在沪深300与中证500上分别取得 {fpct(m4_hs['cum_return'])}\% 与 {fpct(m4_zz['cum_return'])}\% 的扣费累计净收益及 {fnum(m4_hs['sharpe_arith_rf0'], 3)} 与 {fnum(m4_zz['sharpe_arith_rf0'], 3)} 的算术夏普，展现出较好的跨市值层级一致性。
 
-\subsection{{6.2 数据与执行假设局限及后续改进方向}}
+\Needspace{{5\baselineskip}}\origsubsection{{6.2 数据与执行假设局限及后续改进方向}}
 \addcontentsline{{toc}}{{subsection}}{{6.2 数据与执行假设局限及后续改进方向}}
 
-当前研究与工程实现仍存在四项客观局限，构成下一阶段迭代的具体方向：（1）\textbf{{财务质量因子的时点数据条件}}，现有数据底座虽对日频估值施加了 90 天龄期上限，但尚未接入带精确首次披露与更正时间戳的季度财务报表 Point-in-Time 数据库，因此暂未纳入真实现金流质量、毛利率变动或标准化预期外盈利（SUE）等基本面成长因子；（2）\textbf{{撮合粒度与大单算法执行差距}}，回测采用次日开盘价叠加固定千 1 滑点的集中成交假设，尚未利用日内分钟线或逐笔委托簿还原开盘集合竞价可成交量上限，对于 5 亿元以上规模出现的参与率超限调仓期，需进一步构建嵌入多日拆单路径的回测器；（3）\textbf{{组合构建尚采用启发式等权与排名缓冲}}，在面向机构定制专户落地单行业 $\le 35\%$ 上限及个股跟踪误差预算时，宜升级为显式包含线性行业约束、个股流动性权重上限与换手率线性惩罚项的均值—方差或二次规划（QP）组合优化器；（4）\textbf{{股息再投资摩擦}}，后复权价格隐含税前分红即时再投资，实盘私募基金需按持股期限适用差异化股息红利个人所得税代扣规则（或机构税盾规则）并承担现金分红到账滞后。
+当前研究与工程实现仍存在四项客观局限，构成下一阶段迭代的具体方向：（1）\textbf{{财务质量因子的时点数据条件}}，现有数据底座虽对日频估值施加了 90 天龄期上限，但尚未接入带精确首次披露与更正时间戳的季度财务报表 Point-in-Time 数据库，因此暂未纳入真实现金流质量、毛利率变动或标准化预期外盈利（SUE）等基本面成长因子；（2）\textbf{{撮合粒度与大单算法执行差距}}，回测采用次日开盘价叠加固定千 1 滑点的集中成交假设，尚未利用日内分钟线或逐笔委托簿还原开盘集合竞价可成交量上限，对于 5 亿元以上规模出现的参与率超限调仓期，需进一步构建嵌入多日拆单路径的回测器；（3）\textbf{{组合构建尚采用启发式等权与排名缓冲}}，虽已在 5.5 节对同成分逆波动率与有约束 GMVP/最大分散化开展初步对照，但面向机构定制专户落地单行业 $\le 35\%$ 上限及个股跟踪误差预算时，仍宜升级为显式包含线性行业约束、个股流动性权重上限与换手率线性惩罚项的均值—方差或二次规划（QP）组合优化器；（4）\textbf{{股息再投资摩擦}}，后复权价格隐含税前分红即时再投资，实盘私募基金需按持股期限适用差异化股息红利个人所得税代扣规则（或机构税盾规则）并承担现金分红到账滞后。
 
-\subsection{{6.3 风险提示与合规声明}}
+\Needspace{{5\baselineskip}}\origsubsection{{6.3 风险提示与合规声明}}
 \addcontentsline{{toc}}{{subsection}}{{6.3 风险提示与合规声明}}
 
-\begin{{enumerate}}[leftmargin=2.2em, itemsep=2pt, topsep=3pt]
+\begin{{enumerate}}[leftmargin=2.2em, itemsep=1pt, topsep=2pt]
   \item \textbf{{模型失效与市场风格切换风险：}}本策略基于历史统计规律构建，核心收益依赖大盘价值估值修复与低波动、低换手防御因子的长期风险溢价。当宏观流动性宽松或产业周期驱动市场进入高估值成长股、高换手主题股单边领涨阶段时，组合可能出现持续数月跑输宽基基准的相对回撤。
   \item \textbf{{金融行业持仓集中度风险：}}在无行业硬上限约束的基准设定下，沪深300 M4 对申万一级银行及非银金融板块的全期平均持仓达 {fin_m4_mean:.1f}\%、期末达 {fin_m4_end:.1f}\%。宏观利率环境、银行业净息差政策或金融监管政策变动可能对组合净值造成集中波动冲击。
   \item \textbf{{流动性冲击与容量超限风险：}}历史压测表明，在 5.00 亿元及以上资产规模下，部分调仓期存在单日成交参与率超过 5\% 的低流动性成分股；若遇极端市场恐慌导致全市场成交萎缩或连续跌停，实际变现滑点与清仓周期可能超出历史正常行情估算值。
@@ -1730,6 +1922,7 @@ def build_tex_source(D: dict) -> str:
 \begin{{enumerate}}[leftmargin=2.1em, itemsep=3.5pt, topsep=0pt, label={{[\arabic*]}}]
   \item Ang, A., Hodrick, R. J., Xing, Y., \& Zhang, X. (2006). The cross-section of volatility and expected returns. \textit{{The Journal of Finance}}, 61(1), 259--299.
   \item Almgren, R., Thum, C., Hauptmann, E., \& Li, H. (2005). Direct estimation of equity market impact. \textit{{Risk}}, 18(7), 58--62.
+  \item Choueifaty, Y., \& Coignard, Y. (2008). Toward maximum diversification. \textit{{The Journal of Portfolio Management}}, 35(1), 40--51.
   \item Datar, V. T., Naik, N. Y., \& Radcliffe, R. (1998). Liquidity and stock returns: An alternative test. \textit{{Journal of Financial Markets}}, 1(2), 203--219.
   \item Fama, E. F., \& French, K. R. (1993). Common risk factors in the returns on stocks and bonds. \textit{{Journal of Financial Economics}}, 33(1), 3--56.
   \item Fama, E. F., \& MacBeth, J. D. (1973). Risk, return, and equilibrium: Empirical tests. \textit{{Journal of Political Economy}}, 81(3), 607--636.
@@ -1737,6 +1930,7 @@ def build_tex_source(D: dict) -> str:
   \item Grinold, R. C., \& Kahn, R. N. (2000). \textit{{Active Portfolio Management: A Quantitative Approach for Producing Superior Returns and Controlling Risk}} (2nd ed.). McGraw-Hill.
   \item Holm, S. (1979). A simple sequentially rejective multiple test procedure. \textit{{Scandinavian Journal of Statistics}}, 6(2), 65--70.
   \item Kakushadze, Z. (2016). 101 Formulaic Alphas. \textit{{Wilmott}}, 2016(84), 72--81.
+  \item Ledoit, O., \& Wolf, M. (2004). Honey, I shrunk the sample covariance matrix. \textit{{The Journal of Portfolio Management}}, 30(4), 110--119.
   \item Newey, W. K., \& West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \textit{{Econometrica}}, 55(3), 703--708.
   \item 中华人民共和国财政部、国家税务总局. 关于减半征收证券交易印花税的公告（财政部 税务总局公告 2023 年第 39 号，自 2023 年 8 月 28 日起实施）[EB/OL]. 2023-08-27.
 \end{{enumerate}}\par}}
@@ -1745,12 +1939,12 @@ def build_tex_source(D: dict) -> str:
 
 \section{{附录 A：可复现工程架构与报告术语—代码字段映射表}}
 
-遵循课程书面研究报告正文不插入程序代码片段的规范，本研究全部数据处理、因子重筛、账户回测、容量费率测算及本报告的动态矢量图与 XeLaTeX 编译脚本均已托管至开源仓库（\url{{https://github.com/byhenryz/csi300-quant-strategy}}）。为便于审阅人核对仓库源码与结果表，图表 27 汇总了四阶段工程模块、底层数据来源属性以及报告正文规范金融术语与仓库代码字段的一一对应关系。
+遵循课程书面研究报告正文不插入程序代码片段的规范，本研究全部数据处理、因子重筛、账户回测、容量费率测算及本报告的动态矢量图与 XeLaTeX 编译脚本均已托管至开源仓库（\url{{https://github.com/byhenryz/csi300-quant-strategy}}）。为便于审阅人核对仓库源码与结果表，图表 29 汇总了四阶段工程模块、底层数据来源属性以及报告正文规范金融术语与仓库代码字段的一一对应关系。
 
 \vspace{{4pt}}
 \noindent\begin{{minipage}}{{\textwidth}}
 \setlength{{\parindent}}{{0pt}}\setlength{{\tabcolsep}}{{3.6pt}}
-\exhibitcap{{图表 27：全链路可复现工程模块、数据来源属性与报告术语—代码字段映射表}}
+\exhibitcap{{图表 29：全链路可复现工程模块、数据来源属性与报告术语—代码字段映射表}}
 \fontsize{{7.5pt}}{{10.2pt}}\selectfont
 \begin{{tabularx}}{{\textwidth}}{{@{{}}l l l X@{{}}}}
   \arrayrulecolor{{Primary}}\toprule[1.0pt]
@@ -1760,7 +1954,8 @@ def build_tex_source(D: dict) -> str:
   阶段1：双池数据治理 & \texttt{{member1\_data/}} & \texttt{{fetch\_tushare.py}} & 个股行情/估值/复权/ST取自Tushare；成分/行业/指数取自 \texttt{{seed/}} \\
   阶段2：因子重筛与信号 & \texttt{{member2\_signals/}} & \texttt{{run\_pool.py, check\_015.py}} & 生成 101 重筛表、M0a--M5 目标权重与 Alpha015 退出审计 CSV \\
   阶段3：无前视回测归因 & \texttt{{member3\_backtest/}} & \texttt{{run\_backtest\_v3.py}} & 生成 63 组日净值、绩效主表、行业暴露与 7 因子 FM 归因 CSV \\
-  阶段4：产品与动态排版 & \texttt{{member4\_product/}} & \texttt{{build\_report\_tex\_v3.py}} & 动态读取上游 CSV/JSON 编译 11 张矢量图与本 PDF 技术报告 \\
+  阶段4：产品与动态排版 & \texttt{{member4\_product/}} & \texttt{{build\_report\_tex\_v3.py}} & 动态读取上游 CSV/JSON 编译 12 张矢量图与本 PDF 技术报告 \\
+  扩展：持仓配权对照 & \texttt{{weighting\_extension/}} & \texttt{{product\_analysis\_v4\_iv.py}} & M4-30 五法与 M5-50 IV 同成分对照、Newey-West 配对检验与容量审计 \\
   \arrayrulecolor{{RuleMuted}}\midrule[0.35pt]
   干净共同池 / 含015池 & \texttt{{metrics\_v3.csv}} & \texttt{{hs300\_clean / hs300\_full}} & 区分解除 Alpha015 覆盖约束主消融池与原总交集专题对照池 \\
   固定千1 / 历史减半税率 & \texttt{{metrics\_v3.csv}} & \texttt{{net\_10bp / net\_histtax}} & 分别对应全期固定卖出10bp印花税与2023-08-28起减半至5bp情景 \\
@@ -1882,7 +2077,7 @@ def compile_and_audit(tex_src: str) -> None:
 
 def main() -> None:
     # 若矢量图表尚未生成，自动先行生成
-    if not (FIG_DIR / "fig01_cover_nav.pdf").exists():
+    if not (FIG_DIR / "fig01_cover_nav.pdf").exists() or not (FIG_DIR / "fig12_weighting_extension.pdf").exists():
         import make_figures_report_tex as MF
         MF.main()
     D = load_all_canonical()

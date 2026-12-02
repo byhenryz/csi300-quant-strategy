@@ -109,6 +109,18 @@ def resolve_alpha101_rescreen_dir(override: Optional[str | Path] = None) -> Path
     return _first_existing(cands, cands[0])
 
 
+def resolve_weighting_pkg_dir(override: Optional[str | Path] = None) -> Path:
+    """解析组员 2/3 联合交付的沪深 300 M4 与 M5 配权对照组长交接包目录。"""
+    if override is not None:
+        return Path(override).expanduser().resolve()
+    cands = [
+        WORKSPACE_ROOT / "member2_signals" / "weighting_extension",
+        UPSTREAM_ROOT / "组员2_因子与信号" / "沪深300_M4与M5配权对照_组长交接包",
+        WORKSPACE_ROOT / "沪深300_M4与M5配权对照_组长交接包",
+    ]
+    return _first_existing(cands, cands[0])
+
+
 def resolve_member3_dir(version: str = "v2", override: Optional[str | Path] = None) -> Path:
     if override is not None:
         return Path(override).expanduser().resolve()
