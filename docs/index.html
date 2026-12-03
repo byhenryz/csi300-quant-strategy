@@ -163,7 +163,7 @@ body[data-depth="road"] [data-deep]{display:none!important}
 #monthTable th,#monthTable td {padding:0;text-align:center;white-space:nowrap;border-bottom:1px solid #e7e0d5;border-right:1px solid var(--paper)}
 #monthTable thead th {padding:8px 6px;background:#efeadf;line-height:1.3;font-weight:600}
 #monthTable thead th small {display:block;color:#6d6357;font-size:10px}
-#monthTable tr>*:first-child {position:sticky;left:0;z-index:1;background:#f0ebe1;min-width:125px;text-align:left;border-right:2px solid #e1dacc}
+#monthTable tr>*:first-child {position:sticky;left:0;z-index:1;background:#f0ebe1;min-width:125px;text-align:left;box-shadow:2px 0 #e1dacc}
 #monthTable tbody td {color:#342a21;font:500 11px var(--mono)}
 #monthTable .mo-cell,#monthTable .mo-year {display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;min-width:55px;padding:5px 4px}
 #monthTable .mo-year {display:block;padding:7px 9px;color:#302820;text-align:left;font:700 14px var(--sans)}
@@ -243,9 +243,7 @@ body[data-depth="road"] [data-deep]{display:none!important}
 .range-sliders[data-same="true"] #rangeStartSlider::-moz-range-thumb{transform:translateY(-7px)}
 .range-sliders[data-same="true"] #rangeEndSlider::-moz-range-thumb{transform:translateY(7px)}
 
-header{contain:layout style}
-.hx-art,.fx-panel,.plotbox,.wb-pulsebox,.wv-panel,.month-board,.range-card,.xr-shell,#impact-curve{contain:layout style}
-.progress{height:2px;background:#D97757;pointer-events:none;will-change:transform}
+.progress{height:2px;background:#D97757;pointer-events:none}
 .navlinks{gap:11px}
 .navlinks a{white-space:nowrap}
 .navlinks a[aria-current="location"]{color:#a34e33}
@@ -260,13 +258,13 @@ header{contain:layout style}
 }
 @media(max-width:730px){.navlinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){
-  .hero .float-in{animation:research-hero-in 520ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms) backwards}
-  .will-float{opacity:0;transform:translate3d(0,12px,0)}
-  .will-float.float-ready{transition:opacity 480ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms),transform 480ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms)}
+  .hero .float-in{animation:research-hero-in 620ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms) backwards}
+  .will-float{opacity:0;transform:translate3d(0,16px,0);will-change:opacity,transform}
+  .will-float.float-ready{transition:opacity 620ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms),transform 620ms cubic-bezier(0.22,1,0.36,1) var(--float-delay,0ms)}
   .will-float.float-visible{opacity:1;transform:translate3d(0,0,0)}
 }
 @keyframes research-hero-in{
-  from{opacity:0;transform:translate3d(0,12px,0)}
+  from{opacity:0;transform:translate3d(0,16px,0)}
   to{opacity:1;transform:translate3d(0,0,0)}
 }
 
@@ -579,7 +577,7 @@ header{contain:layout style}
   </div></div>
 </div></section>
 
-<section class="sct evidence" id="evidence"><div class="wrap"><div class="eyebrow">06 / FIELD NOTES</div><h2>从历史账户，走到模拟盘。</h2><div class="archivegrid"><div><button class="thumb" id="enlarge" aria-label="放大雪球归档脱敏截图"><img id="preview" loading="lazy" decoding="async" alt="雪球公开组合脱敏概览与最新调仓记录"></button><div class="between micro"><span id="proofCaption"></span><span>点击放大 ↗</span></div><div id="history"></div></div><div><div class="boundary"><h3>事后配权探索与统计边界</h3><p id="seen"></p></div><div class="boundary"><h3>后复权与价格指数的股息差</h3><p id="ivDividend"></p></div><div class="boundary"><h3>雪球取整与专户约束</h3><p>雪球现行组合继续以 4% / 3% 整数分层作基线。下一次登记后的调仓拟事前并行记录 IV 和 GMVP 的连续权重，评估平台整数取整损耗。机构专户拟实施单一申万一级行业 ≤35% 的硬上限，再检验收益、换手与容量。</p></div></div></div></div></section>
+<section class="sct evidence" id="evidence"><div class="wrap"><div class="eyebrow">06 / FIELD NOTES</div><h2>从历史账户，走到模拟盘。</h2><div class="archivegrid"><div><button class="thumb" id="enlarge" aria-label="放大雪球归档脱敏截图"><img id="preview" loading="lazy" alt="雪球公开组合脱敏概览与最新调仓记录"></button><div class="between micro"><span id="proofCaption"></span><span>点击放大 ↗</span></div><div id="history"></div></div><div><div class="boundary"><h3>事后配权探索与统计边界</h3><p id="seen"></p></div><div class="boundary"><h3>后复权与价格指数的股息差</h3><p id="ivDividend"></p></div><div class="boundary"><h3>雪球取整与专户约束</h3><p>雪球现行组合继续以 4% / 3% 整数分层作基线。下一次登记后的调仓拟事前并行记录 IV 和 GMVP 的连续权重，评估平台整数取整损耗。机构专户拟实施单一申万一级行业 ≤35% 的硬上限，再检验收益、换手与容量。</p></div></div></div></div></section>
 
 </main>
 <footer><div class="wrap"><div class="foot"><b>M4 价值低波精选</b><div class="row"><a href="https://github.com/byhenryz/csi300-quant-strategy" target="_blank" rel="noopener">研究代码 ↗</a><a href="https://www.xueqiu.com/P/ZH3689205" target="_blank" rel="noopener">雪球组合 ↗</a><a href="#main">回到顶部 ↑</a></div></div><details class="sources"><summary>数据来源与计算口径</summary><p id="sources"></p></details><p class="micro">课程模拟产品研究 · 历史回测与模拟表现仅供研究参考。</p></div></footer>
@@ -599,17 +597,6 @@ const motion=matchMedia('(prefers-reduced-motion: reduce)'), dates=data.dates, l
 const pct=(v,signed=false)=>(signed&&v>0?'+':'')+(100*v).toFixed(2).replace('-','−')+'%';
 const number=(v,n=0)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
 const clamp=(v,l,h)=>Math.min(h,Math.max(l,v));
-let __m4IsScrolling = false, __m4ScrollTimer = 0;
-window.__m4Scrolling = () => __m4IsScrolling;
-window.__m4OnSize = (node, fn) => {
-  let w = node.clientWidth, h = node.clientHeight;
-  new ResizeObserver(() => {
-    const nw = node.clientWidth, nh = node.clientHeight;
-    if (nw === w && nh === h) return;
-    w = nw; h = nh;
-    fn();
-  }).observe(node);
-};
 function svgNode(tag,attrs={},text){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
 function seg(id,choices,start,change){const holder=$(id);holder.setAttribute('role','group');for(const [v,t] of choices){const b=document.createElement('button');b.value=v;b.textContent=t;holder.append(b)}
  function select(v){for(const b of holder.children)b.setAttribute('aria-pressed',String(b.value===v));change(v)}
@@ -642,7 +629,7 @@ function rankAt(e){const b=matrix.getBoundingClientRect();rank=1+clamp(Math.floo
 matrix.addEventListener('pointerdown',e=>{matrix.setPointerCapture(e.pointerId);matrix.focus({preventScroll:true});rankAt(e)});matrix.addEventListener('pointermove',e=>{if(matrix.hasPointerCapture(e.pointerId))rankAt(e)});
 matrix.addEventListener('keydown',e=>{const next={ArrowLeft:rank-1,ArrowRight:rank+1,ArrowUp:rank-10,ArrowDown:rank+10,Home:1,End:100}[e.key];if(next!==undefined){e.preventDefault();rank=clamp(next,1,100);renderRank()}});
 $('#perturb').onclick=()=>{const kicks=[12,12,1,-24,-7,14];let next=rank+kicks[sim++%kicks.length];if(next>100)next=200-next;if(next<1)next=2-next;rank=next;renderRank()};
-window.__m4OnSize(matrix,renderRank);
+new ResizeObserver(renderRank).observe(matrix);
 $('#turnNote').textContent='含首期建仓的平均单边换手：M4 '+pct(data.turn[0])+'，M0b 高换手短窗量价对照 '+pct(data.turn[1])+'。仅计常规调仓分别为 '+pct(data.regularTurn[0])+'、'+pct(data.regularTurn[1])+'。两模型的评分也不同。';
 function stage(i){phase=i;$$('.step').forEach((e,n)=>e.classList.toggle('active',n===i));$('#stage').textContent=['四因子评分','排名缓冲','开盘执行'][i];$('#stageText').textContent=['按当期截面得分从左至右、逐行排序。100 个格点用于演示前 100 名。','拖动、点选格点或使用方向键。无缓冲方案下，第 51 名的合格老持仓即换出。','示意中的换出决定生成目标订单。历史换手由真实账户成交记录计算。'][i];matrix.dataset.phase=i}
 stage(0);
@@ -688,70 +675,39 @@ for (const section of readingSections) {
   if (link) nav.append(link);
 }
 const chapterSections = readingSections.filter(section => navAnchors.has(section.id));
-let scrollFrame = 0, measureFrame = 0, currentChapter = null, lastProgress = -1;
-let cachedTotal = 1, cachedReadOffset = 180, cachedStepOffset = 420;
-let cachedChapters = [], cachedStepTops = [];
-function measureScrollLayout() {
-  measureFrame = 0;
-  const y = scrollY;
-  cachedTotal = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-  cachedReadOffset = $('.nav').offsetHeight + Math.min(innerHeight * .16, 124);
-  cachedStepOffset = innerHeight * .52;
-  cachedChapters = [];
-  for (const section of chapterSections) {
-    if (section.offsetHeight) {
-      cachedChapters.push({ top: section.getBoundingClientRect().top + y, anchor: navAnchors.get(section.id) || null });
-    }
-  }
-  cachedStepTops = steps.map(step => step.getBoundingClientRect().top + y);
-  scrollState();
-}
-function queueMeasure() {
-  if (!measureFrame) measureFrame = requestAnimationFrame(measureScrollLayout);
-}
-window.__m4Remeasure = queueMeasure;
+let scrollFrame = 0, currentChapter = null, lastProgress = -1;
 function scrollState() {
   scrollFrame = 0;
-  const y = scrollY;
-  const ratio = cachedTotal > 0 ? clamp(y / cachedTotal, 0, 1) : 0;
-  if (Math.abs(ratio - lastProgress) > 1e-4) {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  const ratio = total > 0 ? clamp(scrollY / total, 0, 1) : 0;
+  if (ratio !== lastProgress) {
     progress.style.transform = 'scaleX(' + ratio + ')';
     lastProgress = ratio;
   }
-  const readingY = y + cachedReadOffset;
+  const readingLine = $('.nav').offsetHeight + Math.min(innerHeight * .16, 124);
   let current = null;
-  for (let i = 0; i < cachedChapters.length; i++) {
-    if (cachedChapters[i].top <= readingY) current = cachedChapters[i].anchor;
-    else break;
+  for (const section of chapterSections) {
+    if (section.offsetHeight && section.getBoundingClientRect().top <= readingLine) {
+      current = navAnchors.get(section.id) || null;
+    }
   }
   if (current !== currentChapter) {
     currentChapter?.removeAttribute('aria-current');
     current?.setAttribute('aria-current','location');
     currentChapter = current;
   }
-  const stepY = y + cachedStepOffset;
   let active = 0;
-  for (let i = 0; i < cachedStepTops.length; i++) {
-    if (cachedStepTops[i] < stepY) active = i;
-  }
+  steps.forEach((step, i) => { if (step.getBoundingClientRect().top < innerHeight * .52) active = i; });
   if (active !== phase) stage(active);
 }
 function queueScroll() {
   if (!scrollFrame) scrollFrame = requestAnimationFrame(scrollState);
 }
-addEventListener('scroll', () => {
-  __m4IsScrolling = true;
-  clearTimeout(__m4ScrollTimer);
-  __m4ScrollTimer = setTimeout(() => {
-    __m4IsScrolling = false;
-    window.__m4OnScrollIdle?.();
-  }, 130);
-  queueScroll();
-}, {passive:true});
-addEventListener('resize', queueMeasure);
-addEventListener('hashchange', queueMeasure);
-new ResizeObserver(queueMeasure).observe($('#main'));
-measureScrollLayout();
+addEventListener('scroll',queueScroll,{passive:true});
+addEventListener('resize',queueScroll);
+addEventListener('hashchange',queueScroll);
+new ResizeObserver(queueScroll).observe($('#main'));
+queueScroll();
 
 ;(() => {
   const data = window.M4EX.factor;
@@ -819,7 +775,7 @@ measureScrollLayout();
     el('fx-screen-note').textContent=(101-missing)+' 个有效点。另有 '+missing+' 个训练期 IC 缺失，可在编号框查看。';
     detail(pick);
   }
-  function selectFromPointer(e){if(e.type==='pointerover' && window.__m4Scrolling())return;const i=Number(e.target.dataset.index);if(i)detail(i)}
+  function selectFromPointer(e){const i=Number(e.target.dataset.index);if(i)detail(i)}
   el('fx-scatter').addEventListener('pointerover',selectFromPointer);
   el('fx-scatter').addEventListener('click',selectFromPointer);
   for(let i=1;i<=101;i++)el('fx-alpha').add(new Option(alpha(i),String(i)));
@@ -840,7 +796,7 @@ measureScrollLayout();
     for(let j=0;j<8;j++){
       const b=document.createElement('button');b.type='button'; cells.push(b);matrix.append(b);
       const id=i*8+j;
-      for(const event of ['pointerenter','click','focus'])b.addEventListener(event,()=>{if(event==='pointerenter' && window.__m4Scrolling())return;activeCell(id)});
+      for(const event of ['pointerenter','click','focus'])b.addEventListener(event,()=>activeCell(id));
       b.addEventListener('keydown',e=>{
         const step={ArrowRight:1,ArrowLeft:-1,ArrowUp:-8,ArrowDown:8}[e.key];
         if(step){e.preventDefault();cells[Math.max(0,Math.min(63,id+step))].focus()}
@@ -867,7 +823,7 @@ measureScrollLayout();
   }
   group('fx-pool',pools,pool,key=>{pool=key;scatter();factors()});
   group('fx-stage',stages,stage,key=>{stage=key;factors()});
-  window.__m4OnSize(el('fx-scatter').parentElement, scatter);
+  new ResizeObserver(scatter).observe(el('fx-scatter').parentElement);
   scatter();factors();
   window.m4FocusAlpha=i=>{if(Number(i)>=1 && Number(i)<=101)detail(Number(i));el('fx-alpha').focus({preventScroll:true});el('factor-lab').scrollIntoView({block:'start'})};
   function waterfall(){
@@ -1096,7 +1052,7 @@ measureScrollLayout();
         targetYaw=drag.yaw+dx*.012;targetTilt=clamp(drag.tilt+dy*.008,-1.18,1.18);
         hovered=-1;requestScene();
       }
-    } else if(!drag && e.pointerType!=='touch' && !window.__m4Scrolling()){
+    } else if(!drag && e.pointerType!=='touch'){
       const i=hit(e);if(i!==hovered){hovered=i;requestScene();}
     }
   });
@@ -1114,7 +1070,7 @@ measureScrollLayout();
     else hovered=hovered<0?0:(hovered+(e.key==='ArrowLeft'?-1:1)+cloud.length)%cloud.length;
     requestScene();
   });
-  window.__m4OnSize(canvas,requestScene);
+  new ResizeObserver(requestScene).observe(canvas);
   reduce.addEventListener('change',requestScene);
   requestScene();
 
@@ -1249,7 +1205,7 @@ measureScrollLayout();
   }
   function scheduleTrack(){if(!navFrame)navFrame=requestAnimationFrame(()=>{navFrame=0;drawTracking();});}
   function atDay(e){
-    if(!navX || (e.type==='pointermove' && !e.buttons && window.__m4Scrolling()))return;
+    if(!navX)return;
     const b=navCanvas.getBoundingClientRect();
     day=clamp(Math.round((e.clientX-b.left-navX.l)/(navX.r-navX.l)*end),0,end);scheduleTrack();
   }
@@ -1258,7 +1214,7 @@ measureScrollLayout();
     const n={ArrowRight:day+1,ArrowLeft:day-1,Home:0,End:end,PageUp:day+20,PageDown:day-20}[e.key];
     if(n===undefined)return;e.preventDefault();day=clamp(n,0,end);scheduleTrack();
   });
-  window.__m4OnSize(navCanvas,scheduleTrack);
+  new ResizeObserver(scheduleTrack).observe(navCanvas);
 })();
 
 
@@ -1487,7 +1443,7 @@ measureScrollLayout();
     tip.style.top=clamp(ty-24,3,Math.max(3,frame.clientHeight-tip.offsetHeight-3))+'px';
   }
   function pointer(e,onPulse){
-    if(!extent || (e.type==='pointermove' && !e.buttons && window.__m4Scrolling()))return;
+    if(!extent)return;
     const box=e.currentTarget.getBoundingClientRect(),{l,r}=extent;
     const day=clamp(Math.round(start+(e.clientX-box.left-l)*(stop-start)/(box.width-l-r)),start,stop);
     cursor=onPulse?eventDays.reduce((near,a)=>Math.abs(a.day-day)<Math.abs(near.day-day)?a:near).day:day;
@@ -1521,7 +1477,7 @@ measureScrollLayout();
   setControls('wbFees','fee',[['gross','毛收益'],['net_5bp','万五'],['net_10bp','千一'],['net_histtax','历史税率']]);
   setControls('wbStages','stage',[['all','全期 23–26.10'],['validation','验证期 23–24'],['seen','留后 25–26.10']]);
   refresh(true);
-  window.__m4OnSize(plot,paint);
+  new ResizeObserver(paint).observe(plot);
 })();
 
 ;(() => {
@@ -1563,7 +1519,7 @@ measureScrollLayout();
     $('#roadMode').setAttribute('aria-pressed',String(!deep));
     $('#entryResearch').href=deep?'#weightingCompare':'#selection';
     $('#entryResearch').textContent=deep?'比较持仓配权　↓':'体验选股规则　↓';
-    queueMeasure();
+    queueScroll();
   }
   $('#labMode').onclick=()=>setDepth(true);$('#roadMode').onclick=()=>setDepth(false);
   [['factor-lab'],['attribution'],['holdings']].forEach(([id])=>document.getElementById(id).setAttribute('data-deep',''));
@@ -1775,7 +1731,7 @@ measureScrollLayout();
     }
     [...plot].reverse().forEach(({key,values:line}) => {
       const path = line.map((v,i) => (i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
-      const attrs = {d:path,fill:'none',stroke:strokeOf(key),'stroke-width':key==='IV'?2.8:1.4};
+      const attrs = {d:path,fill:'none',stroke:strokeOf(key),'stroke-width':key==='IV'?2.8:1.4,'stroke-linejoin':'round','stroke-linecap':'round'};
       if (scheme[key].dash) attrs['stroke-dasharray'] = scheme[key].dash;
       chart.append(svgNode('path',attrs));
     });
@@ -1824,7 +1780,7 @@ measureScrollLayout();
     scrubNav(event);
   });
   chart.addEventListener('pointermove',event => {
-    if (chart.hasPointerCapture(event.pointerId) || (event.pointerType === 'mouse' && !window.__m4Scrolling())) scrubNav(event);
+    if (event.pointerType === 'mouse' || chart.hasPointerCapture(event.pointerId)) scrubNav(event);
   });
   chart.addEventListener('keydown',event => {
     const [start,end] = stageRanges[stage];
@@ -1836,7 +1792,7 @@ measureScrollLayout();
   });
   seg('#wvFees',feeOptions,fee,value => {fee=value;renderPeriod()});
   seg('#wvPeriods',periods,stage,value => {stage=value;cursor=stageRanges[stage][1];renderPeriod()});
-  window.__m4OnSize(chart,drawNav);
+  new ResizeObserver(drawNav).observe(chart);
 
   const ivDraw = dd.IV, indexDraw = dd.hs300_intraday;
   $('#wvDrawdown').textContent = '全期固定千一 · IV 最大回撤 '+pct(ivDraw.max_drawdown)+'，'+ivDraw.peak_date+'（'+ivDraw.peak_nav.toFixed(4)+'）至 '+ivDraw.trough_date+'（'+ivDraw.trough_nav.toFixed(4)+'）。'
@@ -1872,7 +1828,7 @@ measureScrollLayout();
       dot.append(svgNode('text',{x:nx+(labelLeft?-12:12),y:ny+3,'text-anchor':labelLeft?'end':'start',style:'fill:'+strokeOf(key)},label));
       dot.append(svgNode('circle',{cx:nx,cy:ny,r:Math.sqrt(diag[key].eff_n_mean)*1.65,fill:strokeOf(key),'fill-opacity':key==='IV'?.8:.48,stroke:strokeOf(key),'stroke-width':1.3}));
       dot.addEventListener('focus',() => selectBubble(key));
-      dot.addEventListener('pointerenter',() => { if (!window.__m4Scrolling()) selectBubble(key); });
+      dot.addEventListener('pointerenter',() => selectBubble(key));
       dot.addEventListener('click',() => selectBubble(key));
       dot.addEventListener('keydown',event => {
         if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -1883,8 +1839,7 @@ measureScrollLayout();
     });
   }
   selectBubble('IV');
-  drawBubbles();
-  window.__m4OnSize(bubbleChart,drawBubbles);
+  new ResizeObserver(drawBubbles).observe(bubbleChart);
 
   const ivTiered = cmpTest('M4-30','IV','分层');
   const ivEW = cmpTest('M4-30','IV','等权');
@@ -2202,7 +2157,7 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
     renderFee();
   });
   $('#amount').addEventListener('input', feeCash);
-  window.__m4OnSize(feeChart, feeLines);
+  new ResizeObserver(feeLines).observe(feeChart);
 
   // Industry concentration
   const exposureChoices = [
@@ -2440,7 +2395,7 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
     coef = value;
     draw();
   });
-  window.__m4OnSize(chart, draw);
+  new ResizeObserver(draw).observe(chart);
 })();
 
 ;(() => {
@@ -2667,7 +2622,6 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
   }
   const monthButton = event => event.target.closest('button[data-period]');
   function inspect(event) {
-    if (event.type === 'pointerover' && window.__m4Scrolling()) return;
     const button = monthButton(event);
     if (button) showTip(button);
   }
@@ -2930,7 +2884,7 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
   }
 
   function scrubChart(event){
-    if(!chartFrame || pending || (event.type==='pointermove' && !event.buttons && window.__m4Scrolling()))return;
+    if(!chartFrame || pending)return;
     const frame=navChart.getBoundingClientRect();
     const offset=event.clientX-frame.left-chartFrame.left;
     const day=Math.round(offset/chartFrame.usable*chartFrame.n)-1;
@@ -2993,10 +2947,10 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
       drawStats();
     });
   }
+  new ResizeObserver(drawBrush).observe(brush);
+  new ResizeObserver(drawChart).observe(navChart);
   drawBrush();
   selectRange(0,finalDay);
-  window.__m4OnSize(brush, drawBrush);
-  window.__m4OnSize(navChart, drawChart);
 })();
 
 
@@ -3006,12 +2960,12 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
   const delays = new Map();
   const heading = '.eyebrow,h1,h2,.linehead,.workhead,.allochead';
   const graph = 'svg,canvas,table,.matrix,.plotbox,.xr-shell,.line-nodes';
-  const graphWrapper = '.plotbox,.workbench,.wv-trajectory,.fx-screen,.xr-shell';
+  const graphWrapper = '.plotbox,.workbench,.wv-trajectory,.fx-screen,.narrative,.xr-shell';
   const hero = $('.hero');
   const heroStages = [
     ['.pop>.eyebrow,.pop>h1,.pop>.edition',0],
-    ['.hx-art,.statstrip',50],
-    ['.pop>.intro,.pop>.actions,.iv-base-strip',100]
+    ['.hx-art,.statstrip',80],
+    ['.pop>.intro,.pop>.actions,.iv-base-strip',160]
   ];
   for (const [query,delay] of heroStages) {
     for (const element of hero.querySelectorAll(query)) delays.set(element,delay);
@@ -3021,17 +2975,17 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
     if (section === hero) continue;
     const container = section.querySelector(':scope>.wrap') || section;
     const blocks = Array.from(container.children).filter(node =>
-      !node.matches('section,[hidden],.narrative') && !node.querySelector('.reveal')
+      !node.matches('section,[hidden]') && !node.querySelector('.reveal')
     );
     for (const node of blocks) {
       const isHeading = node.matches(heading) || !!node.querySelector('h2');
       const isGraph = node.matches(graphWrapper) || !!node.querySelector(graph);
-      delays.set(node,isHeading ? 0 : isGraph ? 45 : 90);
+      delays.set(node,isHeading ? 0 : isGraph ? 80 : 160);
     }
   }
   for (const node of $$('.reveal')) {
     const mainChartOrTable = node.querySelector(graph) && !node.matches('.range-table-card');
-    delays.set(node,mainChartOrTable ? 45 : 90);
+    delays.set(node,mainChartOrTable ? 80 : 160);
   }
 
   function finishFloat(node) {
@@ -3056,74 +3010,61 @@ if($('#wvIVWeights'))$('#wvIVWeights').textContent='逆波动率按 1/σ 归一�
     if (!node.classList.contains('will-float')) return;
     node.style.setProperty('--float-delay',delays.get(node) + 'ms');
     node.classList.add('float-visible');
-    const clear = () => { node.removeEventListener('transitionend', onEnd); finishFloat(node); };
-    const onEnd = event => { if (event.target === node) clear(); };
-    node.addEventListener('transitionend', onEnd);
-    setTimeout(clear, 750 + (delays.get(node) || 0));
+    const clear = () => finishFloat(node);
+    node.addEventListener('transitionend', event => { if (event.target === node) clear(); }, {once:true});
+    setTimeout(clear, 950 + (delays.get(node) || 0));
+  }
+  function armBelowFold(node) {
+    if (motion.matches || hero.contains(node) || node.dataset.floatSeen) return;
+    const rect = node.getBoundingClientRect();
+    if (rect.top > innerHeight * 0.96) {
+      node.style.setProperty('--float-delay',(delays.get(node) || 0) + 'ms');
+      node.classList.add('will-float');
+    } else {
+      node.dataset.floatSeen = 'true';
+    }
   }
   if ('IntersectionObserver' in window) {
-    const pendingReveal = new Set();
-    const belowFold = [];
-    const cutoff = innerHeight * 0.96;
-    for (const [element] of delays) {
-      if (hero.contains(element)) continue;
-      if (motion.matches || element.dataset.floatSeen) continue;
-      if (element.getBoundingClientRect().top > cutoff) belowFold.push(element);
-      else element.dataset.floatSeen = 'true';
-    }
     for (const [element] of delays) {
       if (hero.contains(element)) enter(element);
-    }
-    for (const element of belowFold) {
-      element.style.setProperty('--float-delay',(delays.get(element) || 0) + 'ms');
-      element.classList.add('will-float');
-      pendingReveal.add(element);
+      else armBelowFold(element);
     }
     requestAnimationFrame(() => {
-      for (const element of pendingReveal) {
-        element.classList.add('float-ready');
+      for (const [element] of delays) {
+        if (element.classList.contains('will-float')) element.classList.add('float-ready');
       }
     });
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting && entry.boundingClientRect.top > innerHeight) continue;
         enter(entry.target);
-        pendingReveal.delete(entry.target);
         observer.unobserve(entry.target);
       }
-      if (!pendingReveal.size) window.__m4OnScrollIdle = null;
-    }, {threshold: 0.01, rootMargin: "0px 0px 40px 0px"});
-    for (const element of pendingReveal) observer.observe(element);
-    function revealPassed() {
-      if (!pendingReveal.size) {
-        window.__m4OnScrollIdle = null;
-        return;
-      }
-      const limit = innerHeight * 1.02;
-      const ready = [];
-      for (const element of pendingReveal) {
-        if (element.getBoundingClientRect().top <= limit) ready.push(element);
-      }
-      for (const element of ready) {
-        enter(element);
-        pendingReveal.delete(element);
-        observer.unobserve(element);
-      }
-      if (!pendingReveal.size) window.__m4OnScrollIdle = null;
+    }, {threshold: 0.04, rootMargin: "0px 0px -3% 0px"});
+    for (const [element] of delays) {
+      if (element.classList.contains('will-float')) observer.observe(element);
     }
-    if (pendingReveal.size) window.__m4OnScrollIdle = revealPassed;
+    function revealPassed() {
+      for (const [element] of delays) {
+        if (element.classList.contains('will-float') && !element.classList.contains('float-visible')) {
+          if (element.getBoundingClientRect().top <= innerHeight * 0.96) {
+            enter(element);
+            observer.unobserve(element);
+          }
+        }
+      }
+    }
+    addEventListener('scroll', () => requestAnimationFrame(revealPassed), {passive:true});
     addEventListener('hashchange', () => setTimeout(revealPassed, 120));
     document.addEventListener('focusin',event => {
       let node = event.target;
       while (node && node !== document.body) {
-        if (pendingReveal.has(node)) {
+        if (delays.has(node)) {
           enter(node, true);
-          pendingReveal.delete(node);
           observer.unobserve(node);
         }
         node = node.parentElement;
       }
-      if (!pendingReveal.size) window.__m4OnScrollIdle = null;
     });
   } else {
     for (const [element] of delays) if (hero.contains(element)) enter(element);
