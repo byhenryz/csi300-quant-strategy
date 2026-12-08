@@ -17,7 +17,7 @@
 
 | 组员 | 姓名 | 学号 | 核心模块与职责 | 仓库目录 |
 |---|---|---|---|---|
-| 组员 1 | 李钰鹏 | 2024104286 | 双股票池动态成分治理（520 / 1,107 股、94 期月度快照、Tushare 日线/估值/复权/逐日 ST、SHA-256 锁定） | [`member1_data/`](member1_data/) |
+| 组员 1 | 李钰鹏 ([@archettolee-404](https://github.com/archettolee-404)) | 2024104286 | 双股票池动态成分治理（520 / 1,107 股、94 期月度快照、Tushare 日线/估值/复权/逐日 ST、SHA-256 锁定） | [`member1_data/`](member1_data/) |
 | 组员 2 | 刘宇睿 | 2024101054 | Alpha101 全量重筛与 Holm 校正、`new012_amt_ema10` 改造、M0a–M5 消融、Alpha015 退出审计及 M4-30 五配权扩展 | [`member2_signals/`](member2_signals/) |
 | 组员 3 | 张沐 | 2024101056 | 次日开盘无前视账户撮合（63 组账本残差 0.0）、双印花税、行业暴露、7 因子 FM 归因及 M5-50 IV 复核 | [`member3_backtest/`](member3_backtest/) |
 | 组员 4 | 张恒瑞 | 2024101062 | 同口径产品化复算（误差 ≤ `8.88e-16`）、多档容量与四档 HWM 费率、雪球跟踪、30 页报告、17+7 路演与交互终端整合 | [`member4_product/`](member4_product/) |
