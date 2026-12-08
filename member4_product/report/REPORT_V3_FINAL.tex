@@ -82,8 +82,8 @@
 \renewcommand{\footrulewidth}{0.4pt}
 \renewcommand{\headrule}{\hbox to\headwidth{\color{RuleMuted}\leaders\hrule height \headrulewidth\hfill}}
 \renewcommand{\footrule}{\hbox to\headwidth{\color{RuleMuted}\leaders\hrule height \footrulewidth\hfill}}
-\fancyhead[L]{\fontsize{9}{11}\selectfont\textcolor{SubInk}{列祖列宗量化 \textbar\ 金融工程与量化策略研究}}
-\fancyhead[R]{\fontsize{9}{11}\selectfont\textcolor{SubInk}{沪深300价值低波多因子策略研究与私募产品化方案（M4）}}
+\fancyhead[L]{\fontsize{8.2}{10.2}\selectfont\textcolor{SubInk}{EnTech \textperiodcentered\ Enlightenment Quant \textbar\ 金融工程与量化策略研究}}
+\fancyhead[R]{\fontsize{8.2}{10.2}\selectfont\textcolor{SubInk}{沪深300价值低波多因子策略研究与私募产品化方案（M4）}}
 \fancyfoot[L]{\fontsize{8.5}{10}\selectfont\textcolor{GrayNote}{《量化交易技术理论与实践》课程研究报告 \textbar\ 历史回测与模拟表现不构成投资建议}}
 \fancyfoot[R]{\fontsize{9}{11}\selectfont\textcolor{SubInk}{第 \thepage\ 页}}
 
@@ -126,9 +126,9 @@
 {\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
 
 % 1. 机构眉题（Masthead）
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-  {\sffamily\bfseries\fontsize{12}{13.5}\selectfont\textcolor{Primary}{列祖列宗量化}\hspace{0.45em}\textcolor{RuleMuted}{|}\hspace{0.45em}\fontsize{9.2}{11}\selectfont\textcolor{SubInk}{金融工程与量化策略研究}} &
-  {\sffamily\fontsize{8.6}{10.5}\selectfont\textcolor{Primary}{\bfseries 课程模拟证券研究报告 · 深度专题}\hspace{0.5em}\textcolor{SubInk}{2026年12月}}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedleft\arraybackslash}X@{}}
+  {\sffamily\bfseries\fontsize{10.0}{12}\selectfont\textcolor{Primary}{EnTech \textperiodcentered\ Enlightenment Quant}\hspace{0.35em}\textcolor{RuleMuted}{|}\hspace{0.35em}\fontsize{8.3}{10.5}\selectfont\textcolor{SubInk}{金融工程与量化策略研究}} &
+  {\sffamily\fontsize{8.2}{10.2}\selectfont\textcolor{Primary}{\bfseries 课程模拟证券研究报告 · 深度专题}\hspace{0.4em}\textcolor{SubInk}{2026年12月}}
 \end{tabularx}
 \vspace{1.5pt}
 {\color{Primary}\rule{\textwidth}{1.5pt}}\\[-8.5pt]
@@ -202,7 +202,7 @@
 \fontsize{8.4}{12.0}\selectfont
 \sqbullet\textbf{交易成本约束下的选股思路与主回测结果：}在 2023-01-09 至 2026-10-30 实盘约束回测（已扣佣金、滑点与固定千1印花税，未扣产品费）中，高换手短窗量价对照 M0b 单次单边换手达 51.70\%，毛收益 +28.54\% 扣费后转为 -8.88\%。M4 以 BP、EP 与行业市值中性化 60 日低波、20 日低换手四因子等权叠加前 75 名保留缓冲带，将单次单边换手压降至 2.74\%，累计净收益达 +56.58\%（几何年化 +13.05\%；组合后复权含分红，对比基准沪深300价格指数不含分红）。\\[3pt]
 \sqbullet\textbf{双股票池反例呈现与 M4 选型依据：}沪深300同池内五因子 M5 的收益、夏普与回撤优于 M4，且 M4 在已参与方案讨论的历史留后区间收益（+12.21\%）低于基准 M1（+14.07\%）。但在中证500同规格对照中，M4 在全期净收益（+57.73\%）、夏普（0.816）与最大回撤（-16.46\%）上全面优于 M5 并居全池首位，团队综合跨池一致性与减少派生因子的简洁性选定 M4。\\[3pt]
-\sqbullet\textbf{产品费后模拟、容量压测与平台跟踪进度：}机构 C 档费率（0.60\%管理+0.15\%托管、相对价格指数超额按年度高水位计提 15\%）下扣除产品费后的历史模拟几何年化为 +10.39\%，多档资金规模的成交参与率超限压测详列于第五章。雪球公开组合 ZH3689205 于 2026-11-25 记录向 M4 30股代理切换，截至 2026-11-27 归档净值 0.9855、建仓以来累计 -1.45\%（含切换前 M0a 阶段），与历史回测严格分列；同成分持仓配权扩展对照（IV 与有约束 GMVP）作为后续并行模拟候选评估单列于 5.5 节，主交付仍严守冻结等权口径。\par
+\sqbullet\textbf{产品落地、双层定位与平台跟踪进度：}机构 C 档费率下 50 股等权底盘（大资金高容量基准）的费后模拟几何年化为 +10.39\%，多规模参与率压测详列于第五章；在此基础上，5.5 节对冻结选股进一步验证的 M4-30 IV 逆波动率升级方案（年化 +18.64\%、夏普 1.25、单次换手 3.85\%）定位为精选专户最优升级版（亦为课堂路演主展示方案）并进入并行跟踪。雪球组合 ZH3689205 于 2026-11-25 切至 M4 30股代理，截至 2026-12-07 归档净值 0.9779、建仓以来累计 -2.21\%（含切换前 M0a 阶段），与历史回测分列。\par
 \end{tcolorbox}
 
 \vspace{3pt}
@@ -212,7 +212,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[1pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig01_cover_nav.pdf}\\[-3pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[1.5pt]
-{\fontsize{6.8}{8.6}\selectfont\color{GrayNote}资料来源：个股后复权日行情源自 Tushare 官方接口，沪深300价格指数（000300.SH）源自随包历史行情表，列祖列宗量化投研部测算。注：组合净值已扣双边万3佣金、千1滑点与固定卖出千1印花税（未扣产品费），含分红再投资；价格指数不含分红，首日按2023-01-09开盘对齐为1.00；2025-01-02至2026-10-30为已参与方案讨论的历史留后区间。\par}
+{\fontsize{6.8}{8.6}\selectfont\color{GrayNote}资料来源：个股后复权日行情源自 Tushare 官方接口，沪深300价格指数（000300.SH）源自随包历史行情表，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：组合净值已扣双边万3佣金、千1滑点与固定卖出千1印花税（未扣产品费），含分红再投资；价格指数不含分红，首日按2023-01-09开盘对齐为1.00；2025-01-02至2026-10-30为已参与方案讨论的历史留后区间。\par}
 
 \vfill
 
@@ -232,7 +232,7 @@
 \end{tabularx}\par}
 \vspace{1.5pt}
 {\color{RuleMuted}\rule{\textwidth}{0.4pt}}\\[1pt]
-{\fontsize{6.7}{8.2}\selectfont\color{GrayNote}声明：本报告由“列祖列宗量化”课程团队独立完成，仅供课程考核与模拟投委会评审使用，历史回测与模拟表现不构成投资建议。\hfill 第 1 页\par}
+{\fontsize{6.7}{8.2}\selectfont\color{GrayNote}声明：本报告由 EnTech \textperiodcentered\ Enlightenment Quant 课程团队独立完成，仅供课程考核与模拟投委会评审使用，历史回测与模拟表现不构成投资建议。\hfill 第 1 页\par}
 }
 
 \newpage
@@ -259,7 +259,7 @@
   \textbf{图表 9--12} & 双股票池回测绩效与选型主表、中证500净值与双池夏普对比、Alpha015 低覆盖约束传导诊断 \\
   \textbf{图表 13--17} & 滞后实际持仓 7 因子 Fama-MacBeth 归因表与分解图、申万一级行业集中度表与水下回撤曲线 \\
   \textbf{图表 18--22} & 私募产品要素与客户分层表、四档高水位费后模拟表与净值图、双池流动性与容量情景压测 \\
-  \textbf{图表 23--26} & 雪球 30 股历史映射与实盘归档分列表、近 8 期调仓明细及 2026-11-27 平台截图凭证 \\
+  \textbf{图表 23--26} & 雪球 30 股历史映射与实盘归档分列表、近 8 期调仓明细及 2026-12-07 平台截图凭证 \\
   \textbf{图表 27--29} & M4/M5 同成分持仓配权扩展对照表、配权净值与 Newey-West 区间图及可复现工程字段映射表 \\
 \end{tabularx}\par}
 }
@@ -281,9 +281,9 @@
 
 针对大盘蓝筹股票池机构定价效率较高、短窗反转信号半衰期较短的特征，本研究构建的主交付策略“沪深300价值低波精选（M4）”采用纯多头（Long-Only）、等权合成与排名缓冲降耗的投资框架，由三项核心机制组成：
 
-（1）\textbf{价值双锚刻画安全边际与真实盈利回报。}组合以账面市值比（$\text{BP} = 1/\text{PB}$）衡量净资产折价保护，同时引入盈利收益率（$\text{EP} = 1/\text{PE}$，当期亏损标的保留为空值而不做零值填补）过滤账面低估但持续亏损的标的。两项价值因子不做行业中性化处理，用保留跨行业估值比价的方式捕捉大盘低估值板块的配置收益，同时将由此产生的金融板块暴露纳入第四章专项风险审计。
+（1）\textbf{价值双锚刻画安全边际与真实盈利回报。}组合以账面市值比（$\text{BP} = 1/\text{PB}$；Fama \& French, 1993）衡量净资产折价保护，同时引入盈利收益率（$\text{EP} = 1/\text{PE}$，当期亏损标的保留为空值而不做零值填补）过滤账面低估但持续亏损的标的。两项价值因子不做行业中性化处理，用保留跨行业估值比价的方式捕捉大盘低估值板块的配置收益，同时将由此产生的金融板块暴露纳入第四章专项风险审计。
 
-（2）\textbf{行业市值中性化低风险双因子提供防御互补。}受个人投资者高波动偏好与杠杆约束影响（Frazzini \& Pedersen, 2014），A 股高波动、高换手标的在截面上长期呈现负向风险调整后溢价。本研究引入经申万一级行业与对数流通市值代理横截面正交化后的60日低波动因子与20日低换手因子，在不额外叠加银行股行业权重的前提下筛选筹码结构稳定、特质波动温和的成分股。
+（2）\textbf{行业市值中性化低风险双因子提供防御互补。}受个人投资者高波动偏好与杠杆约束影响（Ang et al., 2006; Frazzini \& Pedersen, 2014），A 股高波动、高换手标的在截面上长期呈现负向风险调整后溢价（Datar et al., 1998）。本研究引入经申万一级行业与对数流通市值代理横截面正交化后的60日低波动因子与20日低换手因子，在不额外叠加银行股行业权重的前提下筛选筹码结构稳定、特质波动温和的成分股。
 
 （3）\textbf{四因子直接等权与前75名保留缓冲带控制换手。}为降低样本内参数寻优带来的过拟合风险，组合对四项截面标准化因子赋予固定等权重（各 25\%），每 5 个交易日生成一次信号，目标持有 50 只等权标的（单只目标权重 2.00\%）。调仓引入“前 75 名保留缓冲带”规则：上期目标持仓若当期综合得分仍居共同选股池前 75 名则予以保留，空缺席位再由未持仓高分标的按序递补。该机制将沪深300 M4 常规调仓的平均单次单边换手压降至 2.74\%。
 
@@ -294,7 +294,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig02_framework_flow.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部绘制。注：四个阶段之间通过只读标准化数据表与文件哈希校验衔接，任一阶段不回调修改上游原始输入。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部绘制。注：四个阶段之间通过只读标准化数据表与文件哈希校验衔接，任一阶段不回调修改上游原始输入。}
 \end{minipage}
 \vspace{5pt}
 
@@ -334,7 +334,7 @@
   对齐宽表与输入哈希锁定文件数 & 18 张 / 21 项 & 18 张 / 21 项 & 宽表行列严格对齐，SHA-256 指纹自动核验 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：Tushare 官方接口与随包历史成分及申万行业种子表，列祖列宗量化投研部整理。}
+\exhibitnote{资料来源：Tushare 官方接口与随包历史成分及申万行业种子表，EnTech \textperiodcentered\ Enlightenment Quant 投研部整理。}
 \end{minipage}
 \vspace{5pt}
 
@@ -397,7 +397,7 @@
   全量重筛 Alpha101 & Kakushadze（2016）附录公式 & 是 & 双股票池各自在训练期经 101 次检验 Holm 校正筛选前3席 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：列祖列宗量化投研部整理。注：所有因子均严格遵循有效观测掩码前置公理，杜绝停牌前填伪造低波或低换手信号。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部整理。注：所有因子均严格遵循有效观测掩码前置公理，杜绝停牌前填伪造低波或低换手信号。}
 \end{minipage}
 \vspace{5pt}
 
@@ -425,7 +425,7 @@
   M5（五因子对照） & $(z_{\text{BP}} + z_{\text{EP}} + z_{\text{LowVol60}} + z_{\text{LowTurn20}} + z_{\text{EB}})/5$ & 同 M1 & 相对M4检验增补EP/BP派生比率因子是否带来稳健增量 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：列祖列宗量化投研部整理。注：$Z(\cdot)$ 表示对合成均值再做一次当日截面标准化，使 M3b 中纯价值底盘与改造动量因子处于同一标准差量纲；沪深300池中 M3a 在含 Alpha015 原共同池内与原 M1 单独对照，其余主消融模型（M1、M2、M3b、M4、M5）在干净共同池比较。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部整理。注：$Z(\cdot)$ 表示对合成均值再做一次当日截面标准化，使 M3b 中纯价值底盘与改造动量因子处于同一标准差量纲；沪深300池中 M3a 在含 Alpha015 原共同池内与原 M1 单独对照，其余主消融模型（M1、M2、M3b、M4、M5）在干净共同池比较。}
 \end{minipage}
 \vspace{4pt}
 
@@ -457,13 +457,13 @@
     中证500 & Alpha044 & +0.0244 & 7.40 & 1.36e-11 & +0.0102 & +0.0264 & 99.1 / 99.5 / 99.5 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：Tushare 后复权日线行情，列祖列宗量化投研部测算。注：训练期为 2019–2022 年，验证期为 2023–2024 年，历史留后区间为 2025–2026 年 10 月；覆盖率定义为对应区间内有效因子观测数除以合格股票观测数（按观测数汇总，与重筛脚本口径一致）。}
+\exhibitnote{资料来源：Tushare 后复权日线行情，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：训练期为 2019–2022 年，验证期为 2023–2024 年，历史留后区间为 2025–2026 年 10 月；覆盖率定义为对应区间内有效因子观测数除以合格股票观测数（按观测数汇总，与重筛脚本口径一致）。}
 \end{minipage}
 \vspace{5pt}
 
 图表 6 揭示了两项直接影响组合构建的实证事实。其一，\textbf{Alpha040 在两个股票池中均居重筛首位}，训练期、验证期与历史留后区间的 5 日平均 Rank IC 在沪深300与中证500上持续保持在 $+0.020$ 至 $+0.030$ 区间，且覆盖率接近 99\% 至 100\%。其二，\textbf{沪深300第三席 Alpha015 存在明显的覆盖率衰减隐患}：该因子在训练期以 $+0.0162$ 的平均 IC 微弱高于第四名 Alpha016（$+0.0160$）并通过 60\% 覆盖率门槛（训练期覆盖率 61.6\%），但在 2023–2024 年验证期其平均覆盖率降至 52.4\%，5 日自相关系数仅约 0.04。当后续实验把全部候选模型的选股范围取交集时，这一低覆盖短窗因子对组合换手造成了严重干扰（详见 3.4 节诊断）。
 
-在此基础上，图表 7 与图表 8 汇总了双股票池全部核心基本面、低风险、衍生比率及改造动量因子在三个阶段的 5 日截面 Rank IC 均值。
+在此基础上，图表 7 与图表 8 汇总了双股票池全部核心基本面、低风险、衍生比率及改造动量因子在三个阶段的 5 日截面 Rank IC 均值（Grinold \& Kahn, 2000）。
 
 \vspace{4pt}
 \noindent\begin{minipage}{\textwidth}
@@ -485,7 +485,7 @@
     隐含账面盈利率代理（EP/BP） & 是 & +0.0109 & -0.0187 & +0.0240 & +0.0148 & -0.0085 & +0.0094 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：Tushare 官方接口与随包申万行业历史表，列祖列宗量化投研部测算。注：“训 / 验 / 后”分别对应训练期（2019–2022）、验证期（2023–2024）与历史留后区间（2025–2026.10）。}
+\exhibitnote{资料来源：Tushare 官方接口与随包申万行业历史表，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：“训 / 验 / 后”分别对应训练期（2019–2022）、验证期（2023–2024）与历史留后区间（2025–2026.10）。}
 \end{minipage}
 \vspace{5pt}
 
@@ -495,7 +495,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig03_factor_ic_dual_pool.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：Tushare 官方接口与随包申万行业历史表，列祖列宗量化投研部测算。注：纵轴为截面 5 日 Spearman 秩相关系数（Rank IC）日均值乘以 100。}
+\exhibitnote{资料来源：Tushare 官方接口与随包申万行业历史表，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：纵轴为截面 5 日 Spearman 秩相关系数（Rank IC）日均值乘以 100。}
 \end{minipage}
 \vspace{5pt}
 
@@ -503,7 +503,7 @@
 
 \subsection{3.2 次日开盘无前视账户引擎与交叉复算校验}
 
-为使组合回测严格反映真实交易时序，账户引擎在信号日 $t$ 收盘生成目标权重后，统一于下一交易日 $t+1$ 开盘集合竞价后按已知信息执行撮合，并遵守五项制度约束：第一，\textbf{开盘成交许可过滤}，买入标的须同时满足当日正常交易、开盘报价有效且大于零、当日未被实施风险警示（逐日 ST 判定），且开盘相对前收盘涨跌幅未触及板块限价阈值（科创板与创业板 $\pm 19.5\%$、当日 ST 股 $\pm 4.5\%$、其他主板标的 $\pm 9.5\%$）；已调出池或变为 ST 的存量持仓允许在非开盘跌停日正常卖出变现。第二，\textbf{双印花税费率情景并列}，全篇默认主报固定卖出千 1 印花税基准情景（买侧万 3 佣金加千 1 滑点共 13 bp，卖侧千 1 印花税加万 3 佣金加千 1 滑点共 23 bp，双边等额换仓往返成本约 36 bp），同时附列自 2023 年 8 月 28 日起按财政部、税务总局公告将卖出印花税减半至 5 bp 的历史税率情景。第三，\textbf{现金非负与账本零残差闭合}，调仓先执行卖出回笼资金再按可用现金比例执行买入，全部 63 组回测账户逐日现金余额全程非负，每日“股票持仓市值 $+$ 期末现金 $-$ 账户总资产”最大绝对残差精确为 0.0。第四，\textbf{价格指数首日开盘对齐}，对比基准沪深300与中证500价格指数在首日（2023-01-09）同样按开盘价至收盘价计算首日收益（沪深300首日 $+0.36\%$），避免策略按开盘建仓而基准按前收盘起算的起点错位。第五，\textbf{双实现独立复算校验}，两套独立编写的账户代码对 14 项核心策略净值完成逐日交叉核对，累计收益最大偏差为 0.0000 个百分点；唯一存在细微差异的是中证500历史基线 M0b（主净值源为 $-10.96\%$，随包早期参考脚本因保留全期任一时点 ST 过滤而为 $-10.84\%$，相差 0.12 个百分点），在此予以透明备查。
+为使组合回测严格反映真实交易时序，账户引擎在信号日 $t$ 收盘生成目标权重后，统一于下一交易日 $t+1$ 开盘集合竞价后按已知信息执行撮合，并遵守五项制度约束：第一，\textbf{开盘成交许可过滤}，买入标的须同时满足当日正常交易、开盘报价有效且大于零、当日未被实施风险警示（逐日 ST 判定），且开盘相对前收盘涨跌幅未触及板块限价阈值（科创板与创业板 $\pm 19.5\%$、当日 ST 股 $\pm 4.5\%$、其他主板标的 $\pm 9.5\%$）；已调出池或变为 ST 的存量持仓允许在非开盘跌停日正常卖出变现。第二，\textbf{双印花税费率情景并列}，全篇默认主报固定卖出千 1 印花税基准情景（买侧万 3 佣金加千 1 滑点共 13 bp，卖侧千 1 印花税加万 3 佣金加千 1 滑点共 23 bp，双边等额换仓往返成本约 36 bp），同时附列自 2023 年 8 月 28 日起按财政部、税务总局 2023 年第 39 号公告将卖出印花税减半至 5 bp 的历史税率情景。第三，\textbf{现金非负与账本零残差闭合}，调仓先执行卖出回笼资金再按可用现金比例执行买入，全部 63 组回测账户逐日现金余额全程非负，每日“股票持仓市值 $+$ 期末现金 $-$ 账户总资产”最大绝对残差精确为 0.0。第四，\textbf{价格指数首日开盘对齐}，对比基准沪深300与中证500价格指数在首日（2023-01-09）同样按开盘价至收盘价计算首日收益（沪深300首日 $+0.36\%$），避免策略按开盘建仓而基准按前收盘起算的起点错位。第五，\textbf{双实现独立复算校验}，两套独立编写的账户代码对 14 项核心策略净值完成逐日交叉核对，累计收益最大偏差为 0.0000 个百分点；唯一存在细微差异的是中证500历史基线 M0b（主净值源为 $-10.96\%$，随包早期参考脚本因保留全期任一时点 ST 过滤而为 $-10.84\%$，相差 0.12 个百分点），在此予以透明备查。
 
 \subsection{3.3 双股票池回测与 M4 选型}
 
@@ -552,7 +552,7 @@
     中证500价格指数（000905.SH） & +3.94 & +3.94 & +1.06 & 23.43 & -5.02 & +9.44 & 0.162 & -31.15 & — \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：个股行情、估值、换手率、复权因子与逐日ST源自 Tushare 官方接口；94期月度历史成分、申万一级行业与双价格指数（000300.SH、000905.SH）源自随包历史输入；列祖列宗量化投研部测算。注：1）沪深300原含 Alpha015 共同池（中位数 152 股）内 M1 与 M3a 扣费净收益分别为 -3.44\% 与 -1.83\%，详见 3.4 节；2）组合净值基于后复权价计算（含现金分红），两项对比指数均为价格指数（不含现金分红）；各模型行业持仓集中度详见第四章图表 15。}
+\exhibitnote{资料来源：个股行情、估值、换手率、复权因子与逐日ST源自 Tushare 官方接口；94期月度历史成分、申万一级行业与双价格指数（000300.SH、000905.SH）源自随包历史输入；EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：1）沪深300原含 Alpha015 共同池（中位数 152 股）内 M1 与 M3a 扣费净收益分别为 -3.44\% 与 -1.83\%，详见 3.4 节；2）组合净值基于后复权价计算（含现金分红），两项对比指数均为价格指数（不含现金分红）；各模型行业持仓集中度详见第四章图表 15。}
 \end{minipage}
 \vspace{5pt}
 
@@ -562,7 +562,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig04_dual_pool_nav_and_bars.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：Tushare 官方接口与随包历史输入，列祖列宗量化投研部测算。注：左图为中证500池固定千1印花税情景净值走势（沪深300净值走势见首页图表 1），右图为双股票池各模型日频算术年化夏普比率（$r_f=0$）对比。}
+\exhibitnote{资料来源：Tushare 官方接口与随包历史输入，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：左图为中证500池固定千1印花税情景净值走势（沪深300净值走势见首页图表 1），右图为双股票池各模型日频算术年化夏普比率（$r_f=0$）对比。}
 \end{minipage}
 \vspace{5pt}
 
@@ -595,22 +595,22 @@
   \textbf{\textcolor{Primary}{解除 Alpha015 约束干净池 M1}} & \textbf{284 股} & \textbf{1.03\%} & \textbf{+53.41\%} & \textbf{\textcolor{Primary}{+51.11\%}} & \textbf{0.796} & \textbf{2.35\%} & \textbf{1.87\%} \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：覆盖率退出审计表与统一账户回测账本，列祖列宗量化投研部测算。注：M1 本身完全不使用 Alpha015 打分；同池内 M3a（90\% M1 得分 + 10\% 入选三项 Alpha）相对含 015 池 M1 净收益差为 +1.62 个百分点。}
+\exhibitnote{资料来源：覆盖率退出审计表与统一账户回测账本，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：M1 不含 Alpha015；同池 M3a（90\% M1+10\% 三项 Alpha）较 M1 净收益差 +1.62 pct。}
 \end{minipage}
-\vspace{5pt}
+\vspace{3.5pt}
 
 穿透审计表明：在首期建仓后的 184 次常规调仓中，原含 Alpha015 共同池 M1 累计退出的 3,789 个持仓席位里，有 \textbf{3,605 次（占比 95.1\%）}完全满足可交易及 M1 自身所需三因子（BP、EP、Small）非空条件，仅因当日缺失短窗因子 Alpha015 而丧失共同池资格、被迫清仓换股。解除该项不相关的入池交集约束后，调仓日共同池规模中位数由 152 只恢复至 284 只，同一 M1 公式的目标持仓替换率由 41.18\% 降至 1.03\%，账户实际平均单次单边换手由 41.91\% 降至 2.35\%。
 
-\vspace{4pt}
+\vspace{3pt}
 \noindent\begin{minipage}{\textwidth}
 \setlength{\parindent}{0pt}
 \exhibitcap{图表 12：沪深300同一 M1 评分公式在不同共同池约束下的净值走势与单次换手率对比}
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig05_alpha015_coverage_diag.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：Tushare 官方接口与账户回测调仓明细，列祖列宗量化投研部测算。}
+\exhibitnote{资料来源：Tushare 官方接口与账户回测调仓明细，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。}
 \end{minipage}
-\vspace{5pt}
+\vspace{3.5pt}
 
 值得强调的是，解除覆盖约束后 M1 的无交易费毛收益同步由 +27.58\% 升至 +53.41\%，扣费净收益由 -3.44\% 升至 +51.11\%；而在原含 Alpha015 的同一共同池内，叠加 10\% 重筛 Alpha 的 M3a 较 M1 净收益仅相差 +1.62 个百分点。这说明低覆盖率因子进入多模型共同池交集会产生双重扭曲：一方面改变基准组合原本的持股集合导致毛收益变形，另一方面令前 75 名保留缓冲带形同虚设并引发高额换手摩擦。将干净共同池主消融（M1、M2、M3b、M4、M5）与含 Alpha015 同池对照（M3a 对照 M1）分列披露，能够准确剥离覆盖率约束效应与打分增量效应。
 
@@ -649,7 +649,7 @@
     \textbf{账户实际算术年化净收益（闭合对账）} & +12.54 & \textbf{\textcolor{Primary}{+13.36}} & +14.08 & +10.28 & \textbf{\textcolor{Primary}{+13.92}} & +13.45 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：滞后标准化因子矩阵与实际开盘持仓矩阵，列祖列宗量化投研部测算。注：1）表中各分项之和对应算术年化净收益（沪深300 M4 为 13.36\%），与首页及图表 9 按净值复利计算的几何年化（13.05\%）口径不同；2）即使某模型未在选股打分中使用某项因子，只要其持仓在该因子上存在非零横截面暴露，7因子多元回归仍会忠实记录对应暴露收益。}
+\exhibitnote{资料来源：滞后标准化因子矩阵与实际开盘持仓矩阵，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：1）表中各分项之和对应算术年化净收益（沪深300 M4 为 13.36\%），与首页及图表 9 按净值复利计算的几何年化（13.05\%）口径不同；2）即使某模型未在选股打分中使用某项因子，只要其持仓在该因子上存在非零横截面暴露，7因子多元回归仍会忠实记录对应暴露收益。}
 \end{minipage}
 \vspace{5pt}
 
@@ -659,11 +659,11 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig06_fm_attribution_dual_pool.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。注：横轴为固定千1印花税基准情景下各归因分项的算术年化贡献（百分点/年）。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：横轴为固定千1印花税基准情景下各归因分项的算术年化贡献（百分点/年）。}
 \end{minipage}
 \vspace{5pt}
 
-横截面归因表提供了两项核心经验证据：第一，在该 7 因子横截面回归设定下，沪深300 M4 中 60 日低波动与 20 日低换手两项防御暴露合计贡献 +2.49 个百分点/年（其中低波 +1.62\%、低换手 +0.87\%），较同池基准 M1 高出 $+1.28$ 个百分点/年；在中证500 M4 中，两项低风险因子合计贡献 +3.01 个百分点/年（低波 +2.17\%、低换手 +0.84\%）。同时，M4 在沪深300与中证500上的特异残差与择时项年化均值分别为 +0.32\% 与 +0.01\%，说明历史期间组合收益主要可由模型显式纳入的价值与低风险截面暴露予以解释（但需注意，残差全期均值较小不代表其逐日波动可忽略，也不构成未来收益稳定性的保证）。第二，对比 M5 与 M4 可见，新增的 EP/BP 比率代理在沪深300 M5 中直接暴露贡献仅为 +0.14 个百分点/年，M5 高出 M4 的部分较多体现于特异残差项（+1.23\%）；而在中证500 M5 中，该比率代理暴露直接带来 -2.90 个百分点/年的负贡献。这一归因结构从收益来源层面佐证了 3.3 节放弃该派生比率、选定四因子 M4 的合理性。
+横截面归因表提供了两项核心经验证据：第一，在该 7 因子横截面回归设定下，沪深300 M4 中 60 日低波动与 20 日低换手两项防御暴露合计贡献 +2.49 个百分点/年（其中低波 +1.62\%、低换手 +0.87\%），较同池基准 M1 高出 $+1.28$ 个百分点/年；在中证500 M4 中，两项低风险因子合计贡献 +3.01 个百分点/年（低波 +2.17\%、低换手 +0.84\%）。同时，M4 在沪深300与中证500上的特异残差与择时项年化均值分别为 +0.32\% 与 +0.01\%，说明历史期间组合收益主要可由模型显式纳入的价值与低风险截面暴露予以解释（但需注意，残差全期均值较小不代表其逐日波动可忽略，也不构成未来收益稳定性的保证）。第二，对比 M5 与 M4 可见，新增的 EP/BP 比率代理在沪深300 M5 中直接暴露贡献仅为 +0.14 个百分点/年，M5 高出 M4 的部分较多体现于特异残差项（+1.23\%）；而在中证500 M5 中，该比率代理暴露直接带来 -2.90 个百分点/年的负贡献。这一归因结构从收益来源层面佐证了 3.3 节放弃该派生比率、选定四因子 M4 的合理性。方法学上须进一步限定：该 7 因子横截面回归未纳入申万一级行业哑变量，因此未做行业中性化的 BP 暴露贡献（沪深300为 +4.03 个百分点/年）客观上包含了低估值大金融与银行板块的跨行业配置效应；而经行业市值中性化的 60 日低波与 20 日低换手纯风格暴露仍合计贡献 +2.49 个百分点/年，且在金融权重仅 22.3\% 的中证500池内，策略主要依托 EP（+5.96\%）与 60 日低波（+2.17\%）位居全池首位，佐证策略收益来源并非单一依赖银行板块。
 
 \subsection{4.2 申万一级行业暴露结构与水下回撤分析}
 
@@ -696,7 +696,7 @@
     中证500 M4（跨池同规格对照） & 16.5 / 10.0 & 5.8 / 8.0 & 22.3 / 18.0 & 6.1 & 3.6 & 6.4 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：逐日开盘实际持仓矩阵与随包申万一级行业映射表，列祖列宗量化投研部测算。注：“金融合计”定义为申万一级“银行”与“非银金融”两行业持仓权重之和；期末指回测截止日 2026-10-30。}
+\exhibitnote{资料来源：逐日开盘实际持仓矩阵与随包申万一级行业映射表，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：“金融合计”定义为申万一级“银行”与“非银金融”两行业持仓权重之和；期末指回测截止日 2026-10-30。}
 \end{minipage}
 \vspace{5pt}
 
@@ -706,7 +706,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig07_industry_exposure.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。}
 \end{minipage}
 \vspace{5pt}
 
@@ -719,7 +719,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig08_underwater_drawdown.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。注：水下回撤按当日累计单位净值相对此前历史最高单位净值（不低于初始值 1.0000）的跌幅计算。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：水下回撤按当日累计单位净值相对此前历史最高单位净值（不低于初始值 1.0000）的跌幅计算。}
 \end{minipage}
 \vspace{5pt}
 
@@ -752,7 +752,7 @@
   D 类纯管理费 & 费率透明型机构与长期配置资金 & 1.50\%管理+0.20\%托管，不计提业绩报酬 & 1,000万元起投；消除业绩报酬期权凸性干扰，净值波动路径与原策略一致 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：列祖列宗量化投研部整理。注：表中 0.85 预警线、0.80 止损线及定制专户单行业 $\le 35\%$ 上限均属拟议产品合同风控条款，未嵌入前期无约束历史回测。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部整理。注：表中 0.85 预警线、0.80 止损线及定制专户单行业 $\le 35\%$ 上限均属拟议产品合同风控条款，未嵌入前期无约束历史回测。}
 \end{minipage}
 \vspace{5pt}
 
@@ -774,7 +774,7 @@
   \textbf{\textcolor{Primary}{本产品（价值低波M4）}} & \textbf{四因子等权+前75缓冲} & \textbf{单次换手2.74\%；机构C档0.75\%+15\%} & \textbf{规则透明可复现、下行回撤较浅，强成长牛市弹性偏温和} \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：列祖列宗量化投研部依据国内公私募产品通行机制整理。注：本表仅作客观产品机制定性对比，不引用未经统一口径核验的外部产品具体费率或历史收益率。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部依据国内公私募产品通行机制整理。注：本表仅作客观产品机制定性对比，不引用未经统一口径核验的外部产品具体费率或历史收益率。}
 \end{minipage}
 \vspace{5pt}
 
@@ -810,7 +810,7 @@
     方案 D（纯管理费） & 1.50+0.20 & 无业绩报酬 & 1.4714 & +47.14 & +11.15 & 0.790 & -16.73 & 0.750 & 1.91 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：四档高水位法产品费率测算账本，列祖列宗量化投研部测算。注：方案 B 与方案 C 的超额业绩报酬计提对比基准均为首日开盘对齐的沪深300价格指数（000300.SH，不含分红）；“年化拖累”指未扣产品费几何年化（13.05\%）与扣除产品费后几何年化之差（单位：百分点/年）。}
+\exhibitnote{资料来源：四档高水位法产品费率测算账本，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：方案 B 与方案 C 的超额业绩报酬计提对比基准均为首日开盘对齐的沪深300价格指数（000300.SH，不含分红）；“年化拖累”指未扣产品费几何年化（13.05\%）与扣除产品费后几何年化之差（单位：百分点/年）。}
 \end{minipage}
 \vspace{5pt}
 
@@ -820,7 +820,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig09_fee_hwm_nav.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。注：图中竖向细虚线标示自然年末业绩报酬高水位结晶扣减时点（2023-12-29、2024-12-31、2025-12-31）。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：图中竖向细虚线标示自然年末业绩报酬高水位结晶扣减时点（2023-12-29、2024-12-31、2025-12-31）。}
 \end{minipage}
 \vspace{5pt}
 
@@ -830,7 +830,7 @@
 
 \subsection{5.3 底层流动性画像与多规模容量执行情景压测}
 
-低换手率本身并不足以直接等同于大资金容量，组合的实际承载规模取决于最难成交的尾部低流动性持仓、单日成交参与率上限以及大额订单的市场冲击成本。我们严格采用调仓日前 20 个交易日无前视日均成交额（$\text{ADV20}_i$）与日收益波动率（$\sigma_{20,i}$），从底层流动性分布、5\% 成交参与率逐期压力测试与平方根市场冲击模型（$\Delta p_i / p_i = Y \cdot \sigma_{20,i} \sqrt{Q_i / \text{ADV20}_i}$，考察 $Y \in \{0.5, 0.8, 1.0\}$）三个维度评估双股票池 M4 的容量边界（见图表 21 与图表 22）。
+低换手率本身并不足以直接等同于大资金容量，组合的实际承载规模取决于最难成交的尾部低流动性持仓、单日成交参与率上限以及大额订单的市场冲击成本。我们严格采用调仓日前 20 个交易日无前视日均成交额（$\text{ADV20}_i$）与日收益波动率（$\sigma_{20,i}$），从底层流动性分布、5\% 成交参与率逐期压力测试与平方根市场冲击模型（Almgren et al., 2005；$\Delta p_i / p_i = Y \cdot \sigma_{20,i} \sqrt{Q_i / \text{ADV20}_i}$，考察 $Y \in \{0.5, 0.8, 1.0\}$）三个维度评估双股票池 M4 的容量边界（见图表 21 与图表 22）。
 
 在底层个股流动性与 P10 容量分位数上，沪深300 M4 全部 185 期持仓标的的 $\text{ADV20}$ 第 10 分位数（P10）与中位数分别为 \textbf{1.59 亿元与 4.64 亿元}，在 5\% 日均成交参与率上限下，单日完成调仓、假设 3 日均分拆单与 5 日变现全部持仓的 P10 容量指标分别为 \textbf{3.33 亿元、9.99 亿元与 6.63 亿元}（中位数分别为 17.96、53.88 与 10.93 亿元）；同规格中证500 M4 持仓标的 $\text{ADV20}$ 的 P10 与中位数仅为 0.59 亿元与 1.45 亿元，对应三项 5\% 参与率 P10 容量分别为 \textbf{1.09 亿元、3.27 亿元与 2.64 亿元}，约为沪深300池的三分之一。在平方根市场冲击模型下，取主参数 $Y=0.8$ 时沪深300 M4 与中证500 M4 的超额年化收益半衰理论规模分别为 881.05 亿元（$Y=0.5/1.0$ 时为 2255.49/563.87 亿元）与 82.73 亿元，远高于参与率约束边界，说明实盘容量的真正紧约束在于\textbf{单票成交参与率上限}而非平均冲击均值。这也是在两池回测净收益接近的情况下，团队将沪深300 M4 定位为机构主产品、将中证500 M4 定位为中小规模卫星策略的核心工程原因。
 
@@ -863,7 +863,7 @@
     中证500 M4（5.00 亿元） & 125/184 (67.9\%) & 54/184 (29.3\%) & 22.4 / 49.1 & 4.48 / 9.82 & 67/185 (最长 10.854 天) \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：Tushare 日成交额宽表与实际开盘持仓矩阵，列祖列宗量化投研部测算。注：常规调仓共 184 期（不含首期建仓日），5日清仓变现压测涵盖含首期在内的全部 185 个持仓截面；最长清仓天数保留三位小数以准确反映临界超限（如沪深300 M4 在 5.00 亿元规模下有 1 期需 5.013 天清仓，刚越过 5.000 天上限）。}
+\exhibitnote{资料来源：Tushare 日成交额宽表与实际开盘持仓矩阵，EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：常规调仓共 184 期（不含首期建仓日），5日清仓变现压测涵盖含首期在内的全部 185 个持仓截面；最长清仓天数保留三位小数以准确反映临界超限（如沪深300 M4 在 5.00 亿元规模下有 1 期需 5.013 天清仓，刚越过 5.000 天上限）。}
 \end{minipage}
 \vspace{5pt}
 
@@ -873,7 +873,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig10_capacity_impact.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。注：右图横轴为对数刻度资产管理规模（亿元），浅红色阴影带展示冲击系数 $Y \in [0.5, 1.0]$ 的参数敏感性区间。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。注：右图横轴为对数刻度资产管理规模（亿元），浅红色阴影带展示冲击系数 $Y \in [0.5, 1.0]$ 的参数敏感性区间。}
 \end{minipage}
 \vspace{5pt}
 
@@ -914,7 +914,7 @@
     M0a 30股分层（建仓源） & 前10×4\%+后20×3\%（无缓冲） & +42.17 & +10.11 & 0.686 & -16.24 & 5.03 & 4.63 & 0.9580 \\
     \arrayrulecolor{RuleMuted}\midrule[0.4pt]
     \multicolumn{9}{@{}l}{\textbf{\sffamily\textcolor{Primary}{B. 雪球平台公开组合 ZH3689205 本地归档运行截面（含切换前 M0a 阶段，读取人工核验记录）}}}\\[1pt]
-    ZH3689205 归档运行截面 & 2026-11-18至11-27（11-25切M4） & -1.45 & — & — & — & — & — & — \\
+    ZH3689205 归档运行截面 & 2026-11-18至12-07（11-25切M4） & -2.21 & — & — & — & — & — & — \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
 \exhibitnote{资料来源：面板 A 源自统一账户引擎下的 30 股映射回测账本；面板 B 源自本地归档脱敏截图人工核验记录（xueqiu\_screenshot\_verified.json），建仓以来累计收益包含 2026-11-25 切换前的 M0a 阶段，若单独报告 M4 切换后收益需另取切换时点净值作起点。}
@@ -927,7 +927,7 @@
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[2pt]
 \includegraphics[width=\textwidth]{../figures/report_tex/fig11_xueqiu_tracking.pdf}\\[-2pt]
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
-\exhibitnote{资料来源：列祖列宗量化投研部测算。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部测算。}
 \end{minipage}
 \vspace{5pt}
 
@@ -957,38 +957,33 @@
 \end{minipage}
 \vspace{5pt}
 
-关于雪球公开组合 \textbf{ZH3689205} 的平台实际运行记录，依据本地归档脱敏截图人工核验记录（见图表 26）：该组合于 \textbf{2026-11-18 18:30:50} 按前期历史基线 M0a 的 30 股分层映射（前 10 只各 4\% 加后 20 只各 3\%，共 30 只标的、目标权重合计 100\%）完成首次建仓（前期 2026-11-23 归档截面净值为 0.9909、累计 -0.91\%）。随后，平台于 \textbf{2026-11-25 19:26:23} 记录了第 5 交易日调仓窗口由 M0a 基线切换至冻结主策略 M4（30 股分层、前 45 名保留缓冲代理）的模拟调仓；经逐只按股票代码核对确认，2026-11-18 建仓截图中的 30 只标的及 4\%/3\% 目标权重与 2026-11-25 切换清单所采用的起始持仓完全一致，\textbf{按两份目标权重清单估算，单边换手约 16\%}（目标清单精确估算值 16.00\%，保留 26 只、调出 4 只、新调入 4 只；若需核算实际成交换手，仍须补充调仓前漂移权重及对应成交依据）。截至最新脱敏归档截图 \textbf{2026-11-27}，平台组合单位净值为 \textbf{0.9855}，建仓以来累计收益为 \textbf{-1.45\%}（同期走势图显示沪深300变动 +1.98\%）。需要明确说明，该建仓以来累计收益（-1.45\%）包含 11 月 25 日切换前的 M0a 持仓阶段，且短短数个交易日的模拟运行不具统计显著性；若后续单独报告 M4 切换后收益，须另取切换时点的组合净值作为起点。
+关于雪球公开组合 \textbf{ZH3689205} 的平台实际运行记录，依据本地归档脱敏截图人工核验记录（见图表 26）：该组合于 \textbf{2026-11-18 18:30:50} 按前期历史基线 M0a 的 30 股分层映射（前 10 只各 4\% 加后 20 只各 3\%，共 30 只标的、目标权重合计 100\%）完成首次建仓（前期 2026-11-23 归档截面净值为 0.9909、累计 -0.91\%）。随后，平台于 \textbf{2026-11-25 19:26:23} 记录了第 5 交易日调仓窗口由 M0a 基线切换至冻结主策略 M4（30 股分层、前 45 名保留缓冲代理）的模拟调仓；经逐只按股票代码核对确认，2026-11-18 建仓截图中的 30 只标的及 4\%/3\% 目标权重与 2026-11-25 切换清单所采用的起始持仓完全一致，\textbf{按两份目标权重清单估算，单边换手约 16\%}（目标清单精确估算值 16.00\%，保留 26 只、调出 4 只、新调入 4 只；若需核算实际成交换手，仍须补充调仓前漂移权重及对应成交依据）。截至最新脱敏归档截图 \textbf{2026-12-07}，平台顶栏单位净值为 \textbf{0.9779}、建仓以来累计 \textbf{-2.21\%}（跑赢 39.22\% 沪深模拟组合）；走势图最近收盘日 2026-12-04 标示组合 -2.65\% 对比沪深300 +0.56\%（详细仓位另记录 11 月 26 日天山铝业分红送配，曲线与顶栏差异源于平台展示口径）。需要明确说明，该建仓以来累计收益（-2.21\%）包含 11 月 25 日切换前的 M0a 持仓阶段，且短短数个交易日的模拟运行不具统计显著性；若后续单独报告 M4 切换后收益，须另取切换时点的组合净值作为起点。
 
 \vspace{4pt}
 \noindent\begin{minipage}{\textwidth}
 \setlength{\parindent}{0pt}
-\exhibitcap{图表 26：雪球公开模拟组合 ZH3689205 脱敏运行概览（截至 2026-11-27，含 2026-11-25 切换记录）与首次建仓截图}
+\exhibitcap{图表 26：雪球公开模拟组合 ZH3689205 脱敏运行概览（截至 2026-12-07，含 2026-11-25 切换记录）与关键凭证摘录}
 {\color{Primary}\rule{\textwidth}{0.8pt}}\\[4pt]
-\noindent
-\begin{minipage}[c]{0.57\textwidth}
-  \centering
-  \fcolorbox{RuleMuted}{white}{\includegraphics[width=0.96\linewidth,height=7.3cm,keepaspectratio]{../xueqiu/screenshots/xueqiu_ZH3689205_overview_20261127.png}}\\[2pt]
-  {\fontsize{7.3pt}{9.5pt}\selectfont\textcolor{SubInk}{（a）2026-11-27 脱敏概览与 2026-11-25 切换 M4 记录全图}}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.405\textwidth}
-  \begin{tcolorbox}[enhanced, colback=KpiBg, colframe=RuleMuted, boxrule=0.4pt, borderline north={1.2pt}{0pt}{Primary}, arc=0pt, left=7pt, right=7pt, top=6pt, bottom=6pt]
-  \fontsize{8.2pt}{12.4pt}\selectfont
-  \textbf{\sffamily\textcolor{Primary}{平台运行关键凭证摘录}}\\[3pt]
-  \textbf{公开组合代号：} ZH3689205\\
-  \textbf{最新截图日期：} 2026-11-27\\
-  \textbf{平台单位净值：} \textbf{\textcolor{Primary}{0.9855}}\\
-  \textbf{建仓以来累计：} \textbf{-1.45\%}（同期沪深300 +1.98\%）\\
-  \textbf{首次建仓记录：} 2026-11-18 18:30:50（M0a 30股分层）\\
-  \textbf{平台切换记录：} 2026-11-25 19:26:23（切至 M4 30股前45缓冲代理）\\
-  \textbf{估算切换换手：} 按两份目标清单估算单边约 16\%（保留 26 只、调换 4 只）\\[2pt]
-  {\fontsize{7.2pt}{10.2pt}\selectfont\textcolor{GrayNote}{口径说明：建仓以来累计 -1.45\% 包含 11-25 切换前的 M0a 阶段；若单独报告 M4 切换后收益，须另取切换时点净值作起点。}}
-  \end{tcolorbox}
-\end{minipage}\\[8pt]
 \begin{center}
-  \fcolorbox{RuleMuted}{white}{\includegraphics[width=0.76\textwidth,height=7.6cm,keepaspectratio]{../xueqiu/screenshots/xueqiu_ZH3689205_rebalance_20261118.png}}\\[2pt]
-  {\fontsize{7.3pt}{9.5pt}\selectfont\textcolor{SubInk}{（b）2026-11-18 18:30:50 首次 30 股分层建仓明细全图}}
+  \fcolorbox{RuleMuted}{white}{\includegraphics[width=0.96\textwidth,height=12.6cm,keepaspectratio]{../xueqiu/screenshots/xueqiu_ZH3689205_overview_20261207.png}}
 \end{center}
-\vspace{-4pt}
+\vspace{-2pt}
+\begin{tcolorbox}[enhanced, colback=KpiBg, colframe=RuleMuted, boxrule=0.4pt, borderline north={1.2pt}{0pt}{Primary}, arc=0pt, left=7pt, right=7pt, top=5pt, bottom=5pt]
+\fontsize{8.0pt}{11.8pt}\selectfont
+\textbf{\sffamily\textcolor{Primary}{平台运行关键凭证摘录与首次建仓口径附注}}\\[3pt]
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+  \textbf{公开组合代号：} ZH3689205（沪深300价值精选）\hspace{1.2em} &
+  \textbf{首次建仓记录：} 2026-11-18 18:30:50（M0a 30股分层 4\%/3\%） \\
+  \textbf{最新截图日期：} 2026-12-07 &
+  \textbf{平台切换记录：} 2026-11-25 19:26:23（M4 30股前45缓冲） \\
+  \textbf{平台单位净值：} \textbf{\textcolor{Primary}{0.9779}}（建仓以来 \textbf{-2.21\%}） &
+  \textbf{估算切换换手：} 按两份目标清单约 16\%（留26、换4只） \\
+  \textbf{走势图对照：} 12-04 组合 -2.65\% / 沪深300 +0.56\% &
+  \textbf{完整持仓附注：} 30 股清单 CSV 与调仓详情图归档于仓库 \\
+\end{tabularx}\\[2pt]
+{\fontsize{7.2pt}{10.0pt}\selectfont\textcolor{GrayNote}{口径与归档说明：顶栏累计 -2.21\%（跑赢 39.22\% 组合）与走势图 12-04 点 -2.65\% 差异源于平台曲线展示口径及 11-26 天山铝业分红送配，且均含 11-25 切换前 M0a 阶段；30 股明细 CSV 与 11-25 调仓详情脱敏图已归档于仓库 \texttt{member4\_product/xueqiu/}。}}
+\end{tcolorbox}
+\vspace{2pt}
 {\color{Primary}\rule{\textwidth}{0.6pt}}\\[2pt]
 \exhibitnote{资料来源：雪球平台公开组合页面（\url{https://www.xueqiu.com/P/ZH3689205}）本地归档脱敏截图，相关数值经人工逐项核验录入元数据文件统一引用。}
 \end{minipage}
@@ -996,7 +991,7 @@
 
 \subsection{5.5 组合持仓配权扩展对照与并行模拟评估}
 
-在锁定四因子等权（各 25\%）选股规则、每期入选股票名单与撮合引擎的前提下，团队在沪深300干净池（2023-01-09 至 2026-10-30，185 期调仓、921 交易日）开展了两组“同成分、仅改持仓股票配权”的扩展对照：其一面向雪球代理口径的 \textbf{M4 30 股（前 45 名缓冲）}（复算净值最大误差 $<10^{-15}$），对比 4\%/3\% 分层基线、30 股等权、\textbf{IV 逆波动率}（以信号日及以前 60 交易日后复权收益标准差倒数归一化，单股峰值 7.00\%，与 1\%--7\% 限仓 IV 完全重合）、\textbf{有约束 GMVP}（60 日共同收益配 Ledoit--Wolf 收缩协方差最小方差，单股 1\%--7\%）及\textbf{有约束最大分散化}（最大化加权波动与组合波动比，同约束）；其二面向 50 股 \textbf{M5 组合}（沿用 \texttt{engine\_v3}）对比等权与 60 日 IV（单股 0.67\%--4.68\%，全程零填补）。60 日窗口与 1\%--7\% 边界均于回测前一次性设定，未作网格寻优。
+在锁定四因子等权（各 25\%）选股与撮合规则下，团队于沪深300干净池（2023-01-09 至 2026-10-30，185 期、921 交易日）开展两组“同成分、仅改持仓配权”扩展对照：其一面向雪球口径 \textbf{M4 30 股（前 45 缓冲）}（复算误差 $<10^{-15}$），对比 4\%/3\% 分层、等权、\textbf{IV 逆波动率}（执行日前 60 日后复权收益标准差倒数归一化，峰值 7.00\%，与 1\%--7\% 限仓 IV 重合）、\textbf{有约束 GMVP}（60 日共同收益配 Ledoit--Wolf（2004）收缩协方差最小方差，单股 1\%--7\%）及\textbf{有约束最大分散化}（Choueifaty \& Coignard, 2008；最大化加权波动与组合波动比，同约束）；其二面向 50 股 \textbf{M5}（沿用 \texttt{engine\_v3}）对比等权与 60 日 IV（0.67\%--4.68\%，零填补）。60 日窗口与 1\%--7\% 边界均于回测前一次性设定，未作寻优。
 
 \vspace{3pt}
 \noindent\begin{minipage}{\textwidth}
@@ -1030,7 +1025,7 @@
     M5-50 IV 逆波动率 & +19.31 & +12.05 & +15.78 & 14.43 & 1.09 & -12.92 & 3.84 & — / 最高4.7\% \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[2.5pt]
-\exhibitnote{资料来源：配权对照归档表及独立复核账本（\texttt{m4\_iv\_summary.json}）。注：配权比较仅在同一模型、同一股票数与同一执行引擎内进行；主费率为双边万3佣金+千1滑点+卖出千1印花税，历史减半印花税情景方向一致；有效股数定义为 $(\sum w_i^2)^{-1}$，面板 A 末列给出均值有效股数与全期申万金融平均占比，面板 B 末列给出单股权重峰值。}
+\exhibitnote{资料来源：配权归档表及独立复核账本（\texttt{m4\_iv\_summary.json}）。注：比较限同模型同引擎内进行；主费率为双边万3佣金+千1滑点+卖出千1印花税，减半印花税方向一致；面板 A 末列为均值有效股数 $(\sum w_i^2)^{-1}$ 与申万金融全期均占比，面板 B 末列为单股权重峰值。}
 \end{minipage}
 \vspace{4pt}
 
@@ -1046,7 +1041,7 @@
 
 图表 27 与图表 28 显示配权优化存在收益—摩擦—容量权衡：第一，\textbf{成本侵蚀与集中度/容量代价}。在 M4-30 中，有约束 GMVP 取得最高扣费全期年化（\textbf{+19.28\%}）、最低波动（13.71\%）与最浅回撤（-13.63\%），但单次换手由等权 2.67\%、分层 3.15\% 与 IV 3.85\% 升至 \textbf{10.05\%}，毛收益领先 IV 的 2.02 个百分点（21.47\% 对 19.45\%）扣主费率后缩至 \textbf{0.65 个百分点}。GMVP 均值 8.6 只触及 7\% 上限，有效持股由 IV 的 28.5 只降至 18.1 只，单日 5\% 参与率 P10 容量由 IV 的 2.57 亿元降至 1.18 亿元（5 亿元单日超限 126/184 期，高于 IV 的 42/184 期），仅因协方差分散使金融均占比由 54.4\% 降至 47.0\%；机构 C 档下 M4-30 IV 与 GMVP 费后年化为 +15.13\% 与 +15.67\%。
 
-第二，\textbf{分段依赖、统计不确定性与审慎定案}。M4-30 中 GMVP 领先集中在后段（+11.71\% 对 IV +9.52\%），前段反落后 0.99 个百分点；M5-50 中 IV 领先等权的 1.90 个百分点全部来自 2023--2024 验证期，留后期反微落 0.32 个百分点（+12.05\% 对 +12.38\%），属温和低波风格倾斜。5 阶 Newey--West 配对检验（未校正多重比较）显示，M4-30 中 IV 相对等权（+1.00 百分点，95\% 区间 [-0.16, +2.15]，$p=0.092$）与 GMVP 相对 IV（+0.54，[-2.46, +3.55]，$p=0.722$）均跨越零点，仅 IV 相对分层录得未校正 $p=0.013$（+1.37，[+0.29, +2.44]）。鉴于对照均在已查看历史数据上完成、尚未覆盖中证500复验且未模拟雪球整数权重取整摩擦，团队\textbf{维持 50 股等权主交付模型与雪球 30 股分层基线不变}，将 M4-30 IV 与有约束 GMVP 登记为\textbf{后续并行模拟候选}，待后续事前登记调仓累积真实样本外净值与执行成本后再决策升级。
+第二，\textbf{分段依赖、统计不确定性与双版本定位}。M4-30 中 GMVP 领先集中在后段（+11.71\% 对 IV +9.52\%），前段反落后 0.99 个百分点；M5-50 中 IV 领先等权的 1.90 个百分点全来自验证期，留后期微落 0.32 个百分点（+12.05\% 对 +12.38\%），属温和低波倾斜。5 阶 Newey--West 配对检验（未校正多重比较）显示，M4-30 中 IV 相对等权（+1.00 百分点，95\% 区间 [-0.16, +2.15]，$p=0.092$）与 GMVP 相对 IV（+0.54，[-2.46, +3.55]，$p=0.722$）均跨零，仅 IV 相对分层录得未校正 $p=0.013$（+1.37，[+0.29, +2.44]）。鉴于对照均基于已查看历史样本、尚未覆盖中证500复验且未模拟雪球取整摩擦，团队确立\textbf{双版本分层定位}：50 股等权保留为大资金标准底盘与现行雪球基线，换手温和、容量均衡的 \textbf{M4-30 IV}（年化 +18.64\%、夏普 1.25）作为中小规模精选专户最优升级方案纳入路演主推（GMVP 列为高换手降波观察备选），并自下一事前登记调仓同步开展并行实盘与行业上限验证。
 
 % =========================================================================
 % 六、关键方法学讨论、模型局限与风险提示
@@ -1129,10 +1124,10 @@
   对数流通市值与小市值 & \texttt{models.py} & \texttt{ln\_float\_mv\_proxy, small} & 由日成交额除以换手率构造，覆盖率 100\% \\
   成交额平滑改造012 & \texttt{factor\_ic\_v3.csv} & \texttt{new012\_amt\_ema10} & 相对日收益乘以成交额变化负符号再经 10 日 EMA 平滑 \\
   隐含账面盈利率代理 & \texttt{decomp\_v3.csv} & \texttt{eb\_proxy} & 由 \texttt{ep / bp} 直接相除构造的比率因子，仅用于 M5 对照与归因 \\
-  雪球截图人工核验记录 & \texttt{member4\_product/xueqiu/} & \texttt{xueqiu\_screenshot\_verified.json} & 记录人工核验的 2026-11-18 建仓、11-25 切换 M4 与 11-27 脱敏截图指标 \\
+  雪球截图人工核验记录 & \texttt{member4\_product/xueqiu/} & \texttt{xueqiu\_screenshot\_verified.json} & 记录人工核验的 2026-11-18 建仓、11-25 切换 M4 与 12-07 脱敏截图指标 \\
   \arrayrulecolor{Primary}\bottomrule[1.0pt]
 \end{tabularx}\\[3pt]
-\exhibitnote{资料来源：列祖列宗量化投研部整理。注：回测、归因、容量与费率数据均由脚本直接读取 CSV/JSON 自动填入；雪球平台页面快照指标因无公开导出接口，由团队核对归档截图后录入上述结构化核验记录供正文与表格共同引用。}
+\exhibitnote{资料来源：EnTech \textperiodcentered\ Enlightenment Quant 投研部整理。注：回测、归因、容量与费率数据均由脚本直接读取 CSV/JSON 自动填入；雪球平台页面快照指标因无公开导出接口，由团队核对归档截图后录入上述结构化核验记录供正文与表格共同引用。}
 \end{minipage}
 
 \end{document}

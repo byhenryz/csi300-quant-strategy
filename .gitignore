@@ -32,3 +32,5 @@ member4_product/deck/preview_v3/
 # Keep small historical seed files (2.25 MB total: 94 monthly constituent snapshots + SW industry + index)
 !member1_data/seed/
 !member1_data/seed/**
+member4_product/deck/preview_v4_iv/
+member4_product/deck/preview_appendix_v4_iv/
