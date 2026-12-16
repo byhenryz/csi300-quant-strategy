@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="同一份沪深 300 股票名单，为什么没有选年化更高的组合？从权重、交易压力和回撤复盘这次选择。暨南大学量化课程 EnTech 研究手记。" />
+  <meta name="theme-color" content="#f6f4ed" />
+  <title>年化更高，为什么没选它？ · EnTech 研究手记</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+  <link rel="stylesheet" href="assets/story-v9.css" />
+</head>
+<body class="mode-story">
+  <!-- ======================================================================
+       UNIFIED HEADER (Brand ONCE · Streamlined TOC · Lightweight Actions)
+       ====================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-left">
+        <a class="brand" id="brandHome" href="#opening" title="返回研究专题封面">
+          <span id="brandMark"></span>
+          <span class="brand-name">EnTech</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-sub">沪深 300 · M4 价值低波精选</span>
+        </a>
+
+        <div class="mode-switch" id="modeSwitch" hidden role="tablist" aria-label="视图模式">
+          <button type="button" class="mode-btn" id="modeStoryBtn" data-mode="story" role="tab" aria-selected="false">专题</button>
+          <button type="button" class="mode-btn" id="modePresBtn" data-mode="pres" role="tab" aria-selected="false">答辩</button>
+          <button type="button" class="mode-btn" id="modeLabBtn" data-mode="lab" role="tab" aria-selected="false">研究终端</button>
+        </div>
+      </div>
+
+      <nav class="header-center" aria-label="主导航">
+        <!-- 0) Research Feature Streamlined TOC -->
+        <div class="story-nav" id="storyNav" aria-label="专题目录">
+          <a class="story-toc-link" href="#opening" data-st-sec="opening" aria-current="step"><b>01</b>矛盾</a>
+          <a class="story-toc-link" href="#execution" data-st-sec="execution"><b>02</b>执行</a>
+          <a class="story-toc-link" href="#buffer" data-st-sec="buffer"><b>03</b>缓冲</a>
+          <a class="story-toc-link" href="#concentration" data-st-sec="concentration"><b>04</b>银行</a>
+          <a class="story-toc-link" href="#drawdown" data-st-sec="drawdown"><b>05</b>回撤</a>
+          <a class="story-toc-link" href="#judgment" data-st-sec="judgment"><b>06</b>判断</a>
+          <button type="button" class="story-toc-menu-btn" id="storyTocMenuBtn" aria-expanded="false" aria-controls="storyTocPopover" title="展开专题目录与完整五幕答辩">目录 ▾</button>
+          <button type="button" class="story-mobile-toc-btn" id="storyMobileTocBtn" aria-expanded="false" aria-controls="storyTocPopover">
+            <span id="storyMobileTocLabel">01 矛盾</span>
+            <span aria-hidden="true">▾</span>
+          </button>
+        </div>
+
+        <!-- 1) Normal Presentation 5-Act Nav -->
+        <div class="act-nav" id="presNav" hidden role="tablist" aria-label="五幕答辩进度">
+          <button type="button" class="act-tab is-active" data-act="1" role="tab" aria-current="step"><span class="act-num">1</span>选择</button>
+          <button type="button" class="act-tab" data-act="2" role="tab"><span class="act-num">2</span>执行</button>
+          <button type="button" class="act-tab" data-act="3" role="tab"><span class="act-num">3</span>机制</button>
+          <button type="button" class="act-tab" data-act="4" role="tab"><span class="act-num">4</span>风险</button>
+          <button type="button" class="act-tab" data-act="5" role="tab"><span class="act-num">5</span>验证</button>
+        </div>
+
+        <!-- 2) 90-Second Express Nav -->
+        <div class="express-nav" id="expressNav" hidden aria-label="90 秒快捷演示进度">
+          <div class="express-desktop-steps" id="expressDesktopSteps">
+            <button type="button" class="ex-chip" data-ex="0">1 初选</button>
+            <button type="button" class="ex-chip" data-ex="1">2 3亿单日</button>
+            <button type="button" class="ex-chip" data-ex="2">3 三日拆单</button>
+            <button type="button" class="ex-chip" data-ex="3">4 团队判断</button>
+            <button type="button" class="ex-chip" data-ex="4">5 银行集中</button>
+          </div>
+          <div class="express-mobile-bar" id="expressMobileBar">
+            <button type="button" class="ex-mobile-trigger" id="exMobileTrigger" aria-expanded="false" aria-controls="exMobileMenu">
+              <span id="exMobileLabel">第 1 / 5 步 · 初选</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            <button type="button" class="ex-mobile-btn" id="exMobileExitBtn">退出 90 秒</button>
+            <button type="button" class="ex-mobile-btn" id="exMobileEvBtn">依据</button>
+            <button type="button" class="ex-mobile-btn" id="exMobileResetBtn">复位</button>
+          </div>
+        </div>
+
+        <!-- 3) Research Lab 6-Module Nav -->
+        <div class="lab-nav" id="labNav" hidden role="tablist" aria-label="研究终端模块">
+          <button type="button" class="lab-tab is-active" data-lab="weighting" role="tab">配权回测</button>
+          <button type="button" class="lab-tab" data-lab="calendar" role="tab">月报区间</button>
+          <button type="button" class="lab-tab" data-lab="holdings" role="tab">持仓因子</button>
+          <button type="button" class="lab-tab" data-lab="execution" role="tab">执行费用</button>
+          <button type="button" class="lab-tab" data-lab="risk" role="tab">行业归因</button>
+          <button type="button" class="lab-tab" data-lab="qa" role="tab">追问目录</button>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="story-actions" id="storyActions">
+          <button type="button" class="v9-hdr-btn is-express" id="storyExpressBtn" title="一键进入 90 秒课堂快捷答辩">90 秒<span class="st-hdr-long">答辩</span></button>
+          <button type="button" class="v9-hdr-btn" id="storyLabBtn" title="进入六工作台量化研究终端"><span class="st-hdr-long">研究</span>终端</button>
+        </div>
+
+        <div class="action-group" id="presActions" hidden>
+          <button type="button" class="ctrl-btn is-return" id="presReturnStoryBtn" hidden title="返回研究专题原位置">← 返回专题</button>
+          <button type="button" class="ctrl-btn is-return" id="crossActReturnBtn" hidden title="返回追问前的讲解幕次">← 返回原讲解</button>
+          <button type="button" class="ctrl-btn is-express" id="expressBtn" aria-pressed="false" title="90 秒快捷演示路线">90 秒</button>
+          <button type="button" class="ctrl-btn" id="qaOpenBtnPres" title="讲师追问与快速证据检索 (/)">追问</button>
+          <button type="button" class="ctrl-btn desktop-only-inline" id="evidenceBtn" title="查看当前幕次统计与口径依据">依据</button>
+          <div class="step-pair desktop-only-flex" role="group" aria-label="翻幕">
+            <button type="button" class="ctrl-btn is-icon" id="prevBtn" aria-label="上一步" title="上一步 (← / PageUp)">←</button>
+            <button type="button" class="ctrl-btn is-icon" id="nextBtn" aria-label="下一步" title="下一步 (→ / PageDown)">→</button>
+          </div>
+          <button type="button" class="ctrl-btn desktop-only-inline" id="resetBtn" title="恢复第一幕默认状态">复位</button>
+          <button type="button" class="ctrl-btn desktop-only-inline" id="fullscreenBtn" aria-pressed="false" title="全屏演示">全屏</button>
+        </div>
+
+        <div class="action-group" id="labActions" hidden>
+          <button type="button" class="ctrl-btn is-return" id="returnPresBtn" title="返回原页面与状态">← 研究专题</button>
+          <button type="button" class="ctrl-btn" id="qaOpenBtnLab" title="搜索讲师追问、股票与证据">追问</button>
+          <button type="button" class="ctrl-btn desktop-only-inline" id="copyLinkBtn" title="复制当前研究视图链接">复制链接</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-progress" id="storyProgress" aria-hidden="true"></div>
+
+    <div class="ex-mobile-menu" id="exMobileMenu" hidden role="menu" aria-label="90 秒演示步骤目录">
+      <button type="button" class="ex-menu-item" data-ex="0" role="menuitem"><span>第 1 / 5 步</span><strong>开场初选（IV 对 GMVP）</strong></button>
+      <button type="button" class="ex-menu-item" data-ex="1" role="menuitem"><span>第 2 / 5 步</span><strong>3 亿元 · 单日调仓压测</strong></button>
+      <button type="button" class="ex-menu-item" data-ex="2" role="menuitem"><span>第 3 / 5 步</span><strong>3 亿元 · 三日拆单对照</strong></button>
+      <button type="button" class="ex-menu-item" data-ex="3" role="menuitem"><span>第 4 / 5 步</span><strong>团队最终选择与边界</strong></button>
+      <button type="button" class="ex-menu-item" data-ex="4" role="menuitem"><span>第 5 / 5 步</span><strong>银行集中度代价与 35% 线</strong></button>
+    </div>
+  </header>
+
+  <div class="story-toc-popover" id="storyTocPopover" hidden role="menu" aria-label="研究专题目录与答辩入口">
+    <p class="st-pop-kicker">研究专题目录</p>
+    <div class="st-pop-list">
+      <button type="button" class="st-pop-item" data-pop-sec="opening" role="menuitem"><span><b>01</b>开篇矛盾</span><small>GMVP 与 IV 两条净值曲线</small></button>
+      <button type="button" class="st-pop-item" data-pop-sec="execution" role="menuitem"><span><b>02</b>执行约束</span><small>3 亿元单日 / 三日 / 五日清仓</small></button>
+      <button type="button" class="st-pop-item" data-pop-sec="buffer" role="menuitem"><span><b>03</b>双轨缓冲</span><small>跌到第 51 名，卖吗？</small></button>
+      <button type="button" class="st-pop-item" data-pop-sec="concentration" role="menuitem"><span><b>04</b>银行集中</span><small>同日汇总与全期 53.3%</small></button>
+      <button type="button" class="st-pop-item" data-pop-sec="drawdown" role="menuitem"><span><b>05</b>回撤复盘</span><small>前高 1.8861 与七月反弹</small></button>
+      <button type="button" class="st-pop-item" data-pop-sec="judgment" role="menuitem"><span><b>06</b>边界与判断</span><small>研究限制、证据索引与署名</small></button>
+    </div>
+    <div class="st-pop-divider"></div>
+    <div class="st-pop-footer">
+      <button type="button" class="st-pop-action" id="popFullPresBtn"><span>进入完整五幕答辩</span><span aria-hidden="true">→</span></button>
+      <button type="button" class="st-pop-action" id="popQaSearchBtn"><span>讲师追问快速检索</span><span class="num">/</span></button>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODE 0 (DEFAULT): ROUND 9 EDITORIAL COVER & SCROLLYTELLING FEATURE
+       ====================================================================== -->
+  <main class="story-stage" id="storyStage">
+    <!-- ==================== CHAPTERS 1 -> 2 UNIFIED THEATRICAL RUNWAY ==================== -->
+    <section class="v9-runway" id="heroRunway" aria-label="开篇净值对照与执行约束过渡">
+      <div class="v9-stage" id="v9Stage">
+        <div class="v9-artboard">
+          <!-- LAYER 1: COVER TWIN NAV CURVES -->
+          <div class="v9-layer" id="v9NavLayer">
+            <svg id="v9NavSvg" class="v9-nav-svg" preserveAspectRatio="none" tabindex="0" role="img" aria-label="同一批 30 只沪深 300 股票的两条全期真实单位净值曲线，GMVP 虚线期末 1.9050，IV 实线期末 1.8674；点击曲线可做初选，按左右键逐日查值"></svg>
+
+            <div class="v9-hero-copy" id="v9HeroCopy">
+              <div class="v9-meta-kicker">2023.01.09 — 2026.10.30　/　921 个交易日</div>
+              <h1 class="v9-hero-h1">年化更高，<br>为什么<em>没选</em>它？</h1>
+              <p class="v9-hero-lead">
+                同一份 30 股名单，只改变权重。<br>
+                GMVP 年化 <strong id="v9LeadGmAnn">19.28%</strong>，IV 为 <strong id="v9LeadIvAnn">18.64%</strong>。<br>
+                GMVP 的最大回撤也更浅。
+              </p>
+              <div class="v9-hero-status" id="v9HeroStatus" aria-live="polite"></div>
+            </div>
+
+            <div class="v9-hover-pill" id="v9HoverPill" aria-live="polite"></div>
+
+            <div class="v9-nav-dates" id="v9NavDates" aria-hidden="true">
+              <span>2023.01</span>
+              <span class="v9-date-wide" data-x="2024" style="left:25.87%">2024</span>
+              <span data-x="2025" style="left:52.17%">2025</span>
+              <span class="v9-date-wide" data-x="2026" style="left:78.59%">2026</span>
+              <span class="v9-date-wide">10 月</span>
+              <span class="v9-date-mob">2026.10</span>
+            </div>
+
+            <div class="v9-nav-caption" id="v9NavCaption">
+              <span>单位净值 · 卖出印花税固定为 0.1%，未扣产品费<span class="v9-wide-only">　/　2025 年起历史留后区间已参与比较</span></span>
+            </div>
+          <button type="button" class="v9-scheme-tag is-gm" id="v9TagGm" aria-pressed="false" title="点选或取消初选 M4-30 GMVP">
+            <span class="v9-tag-row"><i class="v9-tag-line" aria-hidden="true"></i><span>GMVP</span></span>
+            <span class="v9-tag-nav" id="v9TagNavGm">1.9050</span>
+            <span class="v9-tag-pick" id="v9TagPickGm" hidden>你的初选</span>
+          </button>
+          <button type="button" class="v9-scheme-tag is-iv" id="v9TagIv" aria-pressed="false" title="点选或取消初选 M4-30 IV">
+            <span class="v9-tag-row"><i class="v9-tag-line" aria-hidden="true"></i><span>IV</span></span>
+            <span class="v9-tag-nav" id="v9TagNavIv">1.8674</span>
+            <span class="v9-tag-pick" id="v9TagPickIv" hidden>你的初选</span>
+          </button>
+          </div>
+
+          <!-- LAYER 2: EXECUTION CONSTRAINTS (Separate 0-100% / 184-Period Axis, Fixed Real Endpoints) -->
+          <div class="v9-layer" id="v9ExecLayer" inert>
+            <div class="v9-exec-head" id="v9ExecHead">
+              <div class="v9-meta-kicker">每只股票每天最多交易近 20 天日均成交额的 5%　/　184 期调仓，任一只超限即计一期</div>
+              <h2 class="v9-exec-h2" id="v9ExecTitle">规模 3 亿元，<br>有多少期会超限？</h2>
+              <p class="v9-exec-sub" id="v9ExecSub">先看一天内完成调仓的压力。</p>
+            </div>
+
+            <div class="v9-rails-wrap" id="v9RailsWrap">
+              <!-- Row 1: GMVP (Always Indigo Top!) -->
+              <div class="v9-rail-row is-gm" id="v9RailGm">
+                <button type="button" class="v9-rail-mob-tag" title="调整初选">
+                  <i class="v9-tag-line" style="border-top-style:dashed" aria-hidden="true"></i>
+                  <span>GMVP</span>
+                  <span class="v9-tag-pick" id="v9MobPickGm" hidden>你的初选</span>
+                </button>
+                <div class="v9-rail-track" role="presentation">
+                  <div class="v9-rail-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="v9-bar-ghost" id="v9BarGmGhost"></div>
+                  <div class="v9-bar-1d" id="v9BarGm1d"></div>
+                  <div class="v9-bar-3d" id="v9BarGm3d"></div>
+                  <span class="v9-bar-hair" id="v9HairGm" hidden aria-hidden="true"></span>
+                  <span class="v9-ghost-tag" id="v9GhostTagGm">单日 80/184</span>
+                </div>
+                <div class="v9-rail-num" id="v9NumGm"><strong>80</strong><small>/ 184</small></div>
+              </div>
+
+              <!-- Row 2: IV (Always Terracotta Bottom!) -->
+              <div class="v9-rail-row is-iv" id="v9RailIv">
+                <button type="button" class="v9-rail-mob-tag" title="调整初选">
+                  <i class="v9-tag-line" aria-hidden="true"></i>
+                  <span>IV</span>
+                  <span class="v9-tag-pick" id="v9MobPickIv" hidden>你的初选</span>
+                </button>
+                <div class="v9-rail-track" role="presentation">
+                  <div class="v9-rail-grid" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                  <div class="v9-bar-ghost" id="v9BarIvGhost"></div>
+                  <div class="v9-bar-1d" id="v9BarIv1d"></div>
+                  <div class="v9-bar-3d" id="v9BarIv3d"></div>
+                  <span class="v9-bar-hair" id="v9HairIv" hidden aria-hidden="true"></span>
+                  <span class="v9-ghost-tag" id="v9GhostTagIv">单日 21/184</span>
+                </div>
+                <div class="v9-rail-num" id="v9NumIv"><strong>21</strong><small>/ 184</small></div>
+              </div>
+
+              <div class="v9-rail-axis" aria-hidden="true">
+                <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+              </div>
+            </div>
+
+            <div class="v9-exec-bottom" id="v9ExecBottom">
+              <p class="v9-exec-explain" id="v9ExecExplain">同样一天调完，IV 少了 59 期超限（21 对 80）。</p>
+              <div class="v9-exec-dock">
+                <div class="v9-dock-left" role="group" aria-label="手动切换调仓窗口与资金规模">
+                  <div class="v9-seg">
+                    <button type="button" class="is-active" data-v9-win="0">单日</button>
+                    <button type="button" data-v9-win="1">三日拆单</button>
+                  </div>
+                  <div class="v9-seg num">
+                    <button type="button" data-v9-cap="1">1亿</button>
+                    <button type="button" data-v9-cap="2">2亿</button>
+                    <button type="button" class="is-active" data-v9-cap="3">3亿</button>
+                    <button type="button" data-v9-cap="5">5亿</button>
+                    <button type="button" data-v9-cap="10">10亿</button>
+                  </div>
+                  <span class="v9-manual-pill" id="v9ManualPill" hidden>
+                    <span>手动情景</span>
+                    <button type="button" id="v9ExecResetBtn">恢复默认叙述</button>
+                  </span>
+                </div>
+                <div class="v9-dock-right">
+                  <span class="v9-liq-inline" id="v9LiqInline">—</span>
+                  <button type="button" class="v9-text-link is-subtle" data-v9-deep-exec>深入研究终端 →</button>
+                </div>
+              </div>
+              <p class="v9-exec-note">超限衡量交易压力，并不意味着历史实际成交失败；五日清仓另按 185 期（含首期建仓）独立核算，不与常规 184 期混用分母。</p>
+            </div>
+          </div>
+
+        </div>
+
+        <footer class="v9-stage-foot">
+          <span id="v9StageWhere">01　配权选择</span>
+          <button type="button" class="v9-next-btn" id="v9StageNextBtn" data-v9-next-action="to-1d">如果放到 3 亿元呢？ <b>↓</b></button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 2B: CONCISE TRADEOFF & STRUCTURAL METRICS ==================== -->
+    <section class="v9-tradeoff-band" id="exec-tradeoff" aria-labelledby="v9TradeoffH">
+      <div class="v9-container">
+        <div class="v9-tradeoff-grid">
+          <div>
+            <span class="v9-eyebrow">02 · 团队取舍</span>
+            <h2 class="v9-h2" id="v9TradeoffH">承认 GMVP 的收益优势，<br>仍选 IV 的理由</h2>
+            <p class="v9-body" id="v9TradeoffBody">—</p>
+            <div class="v9-inline-links">
+              <button type="button" class="v9-text-link" id="v9ExecNwBtn">核对原值复算与 NW 检验 (p = 0.722)</button>
+              <button type="button" class="v9-text-link is-subtle" data-v9-deep-exec>在研究终端查看冲击曲线与四档费率 →</button>
+            </div>
+          </div>
+
+          <div>
+            <table class="v9-struct-table num" aria-label="全期固定口径结构对比">
+              <thead>
+                <tr><th>全期固定口径</th><th class="is-gm">GMVP</th><th class="is-iv">IV</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>净几何年化<small>差值 +0.65 pp</small></td><td class="is-gm" id="v9TblAnnGm">—</td><td class="is-iv" id="v9TblAnnIv">—</td></tr>
+                <tr><td>高水位最大回撤<small>差值 +1.59 pp</small></td><td id="v9TblDdGm">—</td><td id="v9TblDdIv">—</td></tr>
+                <tr><td>平均单边换手</td><td id="v9TblTurnGm">—</td><td class="is-iv" id="v9TblTurnIv">—</td></tr>
+                <tr><td>平均有效持股数<small>权重集中度指标</small></td><td id="v9TblEffGm">—</td><td class="is-iv" id="v9TblEffIv">—</td></tr>
+                <tr><td>单日 5% P10 容量</td><td id="v9TblCapGm">—</td><td class="is-iv" id="v9TblCapIv">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 3: DUAL-TRACK BUFFER EXPERIMENT ==================== -->
+    <section class="v9-chapter-flow" id="buffer" aria-labelledby="stBufTitle">
+      <div class="v9-container">
+        <div class="v9-prose-col">
+          <span class="v9-eyebrow">03 · 双轨缓冲实验</span>
+          <h2 class="v9-h2" id="stBufTitle">跌到第 <span class="v9-serif-num is-iv">51</span> 名，卖吗？</h2>
+          <p class="v9-body">
+            IV 能把单边换手压在 <strong>3.85%</strong>，因为我们把「选股」和「配权」拆成两层：BP、EP、LowVol60、LowTurn20 各占 25% 仅决定全池排序；真正控制换手的，是排名之后的缓冲带；60 日逆波动率只在入选后分配资金权重。拖动竖线，看 <strong>45 / 46</strong> 与 <strong>75 / 76</strong> 两道门如何同时改变判定。
+          </p>
+        </div>
+
+        <div class="st-buffer-stage">
+          <div class="st-buf-top">
+            <div class="st-buf-readout">
+              <strong class="st-buf-rank-big num" id="stBufRankBig">第 51 名</strong>
+              <div class="st-buf-step-btns">
+                <button type="button" id="stBufDown" aria-label="排名减 1">−1</button>
+                <button type="button" id="stBufUp" aria-label="排名加 1">+1</button>
+              </div>
+            </div>
+
+            <div class="st-buf-controls">
+              <div class="st-buf-presets" role="group" aria-label="关键阈值排名">
+                <button type="button" data-st-rank="30">30</button>
+                <button type="button" data-st-rank="45">45</button>
+                <button type="button" data-st-rank="46">46</button>
+                <button type="button" class="is-active" data-st-rank="51">51</button>
+                <button type="button" data-st-rank="75">75</button>
+                <button type="button" data-st-rank="76">76</button>
+              </div>
+              <div class="v9-seg" role="group" aria-label="模拟股票身份">
+                <button type="button" class="is-active" data-st-role="incumbent" aria-pressed="true">合资格老持仓</button>
+                <button type="button" data-st-role="newcomer" aria-pressed="false">合资格新候选股</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="st-buf-ruler-row">
+            <span>规则轨道（全池排名 1–90）</span>
+            <div class="st-buf-ticks" id="stBufTicks" aria-hidden="true">
+              <span data-bt="1" style="left:0%">1</span>
+              <span data-bt="30" style="left:32.584%">30</span>
+              <span data-bt="45" class="is-boundary" style="left:49.438%">45</span>
+              <span data-bt="50" style="left:55.056%">50</span>
+              <span data-bt="75" class="is-boundary" style="left:83.146%">75</span>
+              <span data-bt="90" style="left:100%">90</span>
+            </div>
+            <span style="text-align:right">实时判定</span>
+          </div>
+
+          <div class="st-buf-rails">
+            <div class="st-buf-beam-layer" aria-hidden="true">
+              <div class="st-buf-beam" id="stBufBeam" style="left:56.18%">
+                <span class="st-buf-beam-flag" id="stBufBeamFlag">#51</span>
+              </div>
+            </div>
+
+            <div class="st-buf-rail-row">
+              <div class="st-buf-rail-meta">
+                <strong class="is-iv">M4-30（30 / 45 缓冲）</strong>
+                <span>精选专户 · 60 日逆波动率配权</span>
+              </div>
+              <div class="st-buf-track" data-track="30" title="按住左右拖动模拟全池排名">
+                <div class="st-zone is-core-iv" id="stZoneCore30" style="width:32.584%">1–30 核心保留</div>
+                <div class="st-zone is-buf-iv" style="width:16.854%">31–45<span class="st-desktop-inline"> 缓冲</span></div>
+                <div class="st-zone is-out" style="width:50.562%">46+ 移出区</div>
+                <span class="st-buf-mobile-pin" aria-hidden="true"></span>
+              </div>
+              <div class="st-buf-dec" id="stBufDec30">—</div>
+            </div>
+
+            <div class="st-buf-rail-row">
+              <div class="st-buf-rail-meta">
+                <strong>M4-50（50 / 75 缓冲）</strong>
+                <span>研究底座 · 等权配仓</span>
+              </div>
+              <div class="st-buf-track" data-track="50" title="按住左右拖动模拟全池排名">
+                <div class="st-zone is-core-base" id="stZoneCore50" style="width:55.056%">1–50 核心保留</div>
+                <div class="st-zone is-buf-base" style="width:28.090%">51–75 缓冲带</div>
+                <div class="st-zone is-out" style="width:16.854%">76+</div>
+                <span class="st-buf-mobile-pin" aria-hidden="true"></span>
+              </div>
+              <div class="st-buf-dec" id="stBufDec50">—</div>
+            </div>
+          </div>
+
+          <div class="st-buf-slider-row">
+            <span>拖动标尺或按 ← / → 键</span>
+            <input type="range" id="stBufSlider" min="1" max="90" value="51" step="1" aria-label="模拟全池四因子排名，范围 1 至 90" />
+            <span>规则示意 · 斜纹区仅保护上期持仓</span>
+          </div>
+
+          <div class="st-buf-explain" id="stBufExplain" aria-live="polite">—</div>
+
+          <div class="st-real-cases">
+            <div class="st-real-cases-head">
+              <span class="st-real-cases-title">固定截面真实案例（2026-10-29 信号 / 10-30 执行 · 独立于上方规则示意）</span>
+              <div class="st-case-btns" id="stRealCaseBtns"></div>
+            </div>
+            <div class="st-case-drawer" id="stCaseDrawer" hidden aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="st-buf-footnote">
+          <span id="stBufTurnNote">—</span>
+          <button type="button" class="v9-text-link is-subtle" id="stBufM1Btn">附：M1 Alpha015 缺值约束排查依据</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CHAPTER 4: BANK CONCENTRATION ==================== -->
+    <section class="v9-chapter-flow" id="concentration" aria-labelledby="stConcTitle">
+      <div class="v9-container">
+        <div class="v9-prose-col">
+          <span class="v9-eyebrow">04 · 集中度的另一面</span>
+          <h2 class="v9-h2" id="stConcTitle">个股很分散，行业也分散吗？</h2>
+          <p class="v9-body">
+            IV 平均有效持股数 <strong>28.5 只</strong>，历史单股最高权重约 7%；但当四因子持续选中低估值、低波动、低换手的银行股时，风险会在行业层面聚拢。
+          </p>
+        </div>
+
+        <div class="st-conc-block">
+          <div class="st-panel-head">
+            <div>
+              <h3>同一天：30 只个股权重 vs 同日申万一级行业汇总</h3>
+              <p class="st-scope-note" id="stSnapSubtitle">—</p>
+            </div>
+            <div class="v9-seg" role="group" aria-label="切换 2026-10-30 单日截面视图">
+              <button type="button" class="is-active" data-st-snap="stocks" aria-pressed="true">按 30 只个股看</button>
+              <button type="button" data-st-snap="sectors" aria-pressed="false">按同日行业汇总</button>
+            </div>
+          </div>
+          <div id="stSnapViz"></div>
+          <p class="st-scope-warning">口径说明：以上严格为 2026-10-30 单日 30 股目标持仓截面（同日个股与同日行业聚合），不与下方全期 921 日均值混算。</p>
+        </div>
+
+        <div class="st-conc-block st-bank-prog">
+          <div class="st-panel-head">
+            <div>
+              <h3>全期 921 日银行均重：37.2% → 50.6% → 53.3%</h3>
+              <p class="st-scope-note">申万一级「银行」全期 921 个交易日开盘权重均值（分母含未分类；快照最多沿用 45 自然日；35% 为拟议上限，当前回测未实施）</p>
+            </div>
+          </div>
+          <div class="st-bank-chart"><div class="st-bank-rows" id="stBankRows"></div></div>
+          <div class="st-bank-toggles">
+            <div class="st-toggle-pills">
+              <button type="button" class="st-toggle-btn" id="stBankToggleGmvp" aria-pressed="false">+ 同名单 GMVP（46.2%）</button>
+              <button type="button" class="st-toggle-btn" id="stBankToggleZz" aria-pressed="false">+ 跨池同规则：中证 500 M4-50（16.5%）</button>
+            </div>
+            <button type="button" class="v9-text-link is-subtle" id="stBankDeepBtn">深入研究终端查看全行业与收益归因 →</button>
+          </div>
+          <p class="st-scope-warning">注：步骤 ①→② 同时改变了持仓数量（50→30）与缓冲带（75→45），不归因为单一变量；步骤 ②→③ 在同一 30 股名单下仅改逆波动率配权。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="v9-veil-to-dark" aria-hidden="true"><span class="v9-veil-line"></span></div>
+
+    <!-- ==================== CHAPTER 5: OBSIDIAN DRAWDOWN CLIMAX ==================== -->
+    <section class="v9-obsidian" id="drawdown" aria-label="最深回撤与七月反弹复盘">
+      <div class="v9-dd-grid">
+        <aside class="v9-dd-graphic" id="v9DdGraphic">
+          <figure class="v9-dd-figure" aria-label="M4-30 IV 2025 年 7 月至 2026 年 10 月单位净值与前高距离">
+            <div class="v9-dd-stops-bar">
+              <div class="v9-dd-subnav" role="navigation" aria-label="回撤关键节点">
+                <button type="button" data-dd-jump="0" aria-current="step">01 前高</button>
+                <button type="button" data-dd-jump="1">02 六月</button>
+                <button type="button" data-dd-jump="2">03 七月</button>
+                <button type="button" data-dd-jump="3">04 样本末</button>
+              </div>
+              <span class="v9-dd-day-badge is-anchor" id="v9DdDayBadge">前高 · 锚点</span>
+            </div>
+
+            <div class="v9-dd-meta">
+              <div>
+                <div class="v9-dd-caption"><i class="v9-swatch-obs" aria-hidden="true"></i>M4-30 IV</div>
+                <time class="v9-dd-time" id="v9DdTime" datetime="2025-08-25">2025.08.25</time>
+              </div>
+              <div class="v9-dd-metrics">
+                <div class="v9-dd-metric"><small>单位净值</small><strong id="v9DdNav">1.8861</strong></div>
+                <div class="v9-dd-metric"><small>距前高</small><strong id="v9DdDraw">0.00%</strong></div>
+              </div>
+            </div>
+
+            <div class="v9-dd-ov-readout" id="v9DdOvReadout" hidden></div>
+            <svg id="v9DdSvg" class="v9-dd-svg" role="slider" tabindex="0" aria-label="按交易日查看 M4-30 IV 净值与前高距离，支持指针查看和左右方向键"></svg>
+
+            <div class="v9-dd-foot">
+              <div class="v9-dd-foot-left">
+                <span class="v9-dd-cost-lbl">卖出印花税固定为 0.1% · 未扣产品费</span>
+                <button type="button" class="v9-dark-chip is-gm" id="v9DdOvGmvp" aria-pressed="false">+ GMVP</button>
+                <button type="button" class="v9-dark-chip is-tiered" id="v9DdOvTiered" aria-pressed="false">+ 分层</button>
+              </div>
+              <div class="v9-dd-foot-right">
+                <button type="button" class="v9-dd-resume-btn" id="v9DdResumeBtn" hidden>回到当前节点</button>
+                <button type="button" class="v9-dd-play-btn" id="v9DdPlayBtn">▶ 回放七月反弹</button>
+                <button type="button" class="v9-text-link is-dark" data-st-open-jun-jul>核对六月与七月 →</button>
+              </div>
+            </div>
+          </figure>
+        </aside>
+
+        <article class="v9-dd-narrative">
+          <div class="v9-dd-step is-active is-settled" id="dd-peak">
+            <span class="v9-eyebrow is-gold">05 · 回撤复盘 · 2025 年 8 月</span>
+            <h2 class="v9-h2">先定好同一把尺：<br>前高 <span class="v9-serif-num is-obs-iv" id="stDdPeakValText">1.8861</span></h2>
+            <p>把 <strong>2025 年 8 月 25 日</strong>创下的全期高水位 <strong>1.8861</strong> 画成贯穿整章的固定金线，沿真实交易日向下检视回撤与修复。</p>
+            <a class="v9-dd-next" href="#dd-june" data-st-jump="dd-june"><i aria-hidden="true">↓</i>看六月最深谷底</a>
+          </div>
+
+          <div class="v9-dd-step" id="dd-june">
+            <span class="v9-eyebrow is-gold">2026 年 6 月 · 谷底</span>
+            <h2 class="v9-h2">七月涨了 <span class="v9-serif-num is-obs-iv" id="stDdJulRetEm">13.31%</span><br>回到前高了吗？</h2>
+            <p>先把时间停在六月末。历经 <strong id="stDdDaysDown">202</strong> 个交易日，净值从前高 <strong>1.8861</strong> 滑落到 <strong id="stDdTroughValText">1.5989</strong>，最大回撤 <strong id="stDdMaxDdText">15.23%</strong>。</p>
+            <a class="v9-dd-next" href="#dd-july" data-st-jump="dd-july"><i aria-hidden="true">↓</i>往下看七月的反弹</a>
+          </div>
+
+          <div class="v9-dd-step" id="dd-july">
+            <span class="v9-eyebrow is-gold">2026 年 7 月 · 反弹</span>
+            <h2 class="v9-h2">离前高<br>还差 <span class="v9-serif-num is-obs-iv" id="stDdJulGapEm">3.94%</span></h2>
+            <p>从六月低点回到前高，需要上涨 <strong id="stDdReqRebound">17.96%</strong>。七月实际涨幅为 <strong id="stDdJulRetText">+13.31%</strong>，月底净值 <strong id="stDdJulNavText">1.8117</strong>，仍在金线下方。</p>
+            <div class="v9-dd-verdict-box">
+              <div><span>七月单月涨幅（基数 1.5989）</span><strong class="is-pos" id="stDdJulUnitMonth">+13.31%</strong></div>
+              <div><span>距 25.08.25 前高（基数 1.8861）</span><strong class="is-neg" id="stDdJulUnitPeak">−3.94%</strong></div>
+            </div>
+            <div class="v9-inline-links">
+              <button type="button" class="v9-text-link is-dark" data-st-open-jun-jul>核对六月与七月月报（含分层与指数对照）→</button>
+            </div>
+            <a class="v9-dd-next" href="#dd-end" data-st-jump="dd-end"><i aria-hidden="true">↓</i>再往后看三个月</a>
+          </div>
+
+          <div class="v9-dd-step" id="dd-end">
+            <span class="v9-eyebrow is-gold">2026 年 10 月 · 样本末</span>
+            <h2 class="v9-h2">直到十月末<br>仍差 <span class="v9-serif-num is-obs-iv" id="stDdEndGapEm">0.99%</span></h2>
+            <p>最后一个交易日净值收在 <strong id="stDdEndNavText">1.8674</strong>，距前高仍差 <strong id="stDdEndNavGap">0.0187</strong>。自前高起算累计 <strong id="stDdEndDaysTotal">284</strong> 个交易日，组合直到样本结束尚未创出新高。</p>
+            <p class="v9-dd-note">图中截取 2025 年 7 月至 2026 年 10 月，沿用全期单位净值，未在起点重新定基。播完七月回放将自动落定于「03 七月」；若主动滚动或点选其他节点，回放立即终止。</p>
+            <a class="v9-dd-next" href="#judgment" data-st-jump="judgment"><i aria-hidden="true">↓</i>回到纸面，看四条研究边界</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="v9-veil-to-paper" aria-hidden="true"></div>
+
+    <!-- ==================== CHAPTER 6: CONCISE CLOSING JUDGMENT ==================== -->
+    <section class="v9-judgment" id="judgment" aria-labelledby="stJudgeTitle">
+      <div class="v9-container">
+        <div class="v9-prose-col">
+          <span class="v9-eyebrow is-muted">06 · 边界与判断</span>
+          <h2 class="v9-h2" id="stJudgeTitle">最后，把判断留给你</h2>
+          <p class="v9-body" id="stClosingEcho">—</p>
+
+          <ol class="st-boundary-list">
+            <li>
+              <span class="st-boundary-idx">01</span>
+              <div>
+                <h3>高银行集中度与未实施的 35% 上限</h3>
+                <p>M4-30 IV 全期银行平均权重达 <strong class="num" id="stBoundBankNum">53.3%</strong>。35% 单一行业上限为拟议约束，当前回测均未施加。</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-boundary-idx">02</span>
+              <div>
+                <h3>历史留后已参与比较，NW 检验不证明等效</h3>
+                <p>2025–2026.10（441 交易日）已参与消融讨论与五配权比较，不可宣称纯样本外盲测。GMVP 对 IV 的 5 阶 Newey–West 检验（年化净对数差 +0.54 pp，p = 0.722，未校正多重比较）不足以确认差异，亦不证明二者等效。</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-boundary-idx">03</span>
+              <div>
+                <h3>价格指数不含分红</h3>
+                <p>策略回测计入分红再投资，基准沪深 300（000300.SH）为不含分红价格指数（情景股息差约 10–12 pp）；实际产品契约须切换全收益指数（H00300.CSI）。</p>
+              </div>
+            </li>
+            <li>
+              <span class="st-boundary-idx">04</span>
+              <div>
+                <h3>雪球公开模拟盘不等于 IV 实盘</h3>
+                <p>模拟组合 ZH3689205（2026-11-18 建仓、11-25 切至 M4 30 股 4%/3% 整数分层，12-16 归档 <strong class="num" id="stBoundSnowNum">净值 0.9866 / −1.34%</strong>）含切换前阶段且受整数权重限制，不可视作 M4-30 IV 实盘业绩。</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="st-evidence-links">
+            <h3 class="st-ev-heading">按问题直达可复算证据</h3>
+            <div class="st-ev-grid">
+              <div class="st-ev-row">
+                <span class="st-ev-q">多成本净值与未舍入原值复算？</span>
+                <div class="st-ev-actions">
+                  <button type="button" class="v9-text-link" data-st-ev-lab="weighting">多成本配权回测 →</button>
+                  <button type="button" class="v9-text-link is-subtle" data-st-ev-drawer="stats">原值复算与 NW 检验</button>
+                </div>
+              </div>
+              <div class="st-ev-row">
+                <span class="st-ev-q">2026 年 6 月分层与 7 月反弹月报？</span>
+                <div class="st-ev-actions"><button type="button" class="v9-text-link" data-st-ev-lab="jun-jul">月报热力表与 6–7 月区间 →</button></div>
+              </div>
+              <div class="st-ev-row">
+                <span class="st-ev-q">离散资金容量压测与四档 HWM 费率？</span>
+                <div class="st-ev-actions"><button type="button" class="v9-text-link" data-st-ev-lab="execution">容量压测与费率测算 →</button></div>
+              </div>
+              <div class="st-ev-row">
+                <span class="st-ev-q">南京银行与渝农商行在 50 股因子空间的坐标？</span>
+                <div class="st-ev-actions"><button type="button" class="v9-text-link" data-st-ev-lab="holdings">50 股持仓与 2D/3D 空间 →</button></div>
+              </div>
+              <div class="st-ev-row">
+                <span class="st-ev-q">申万全行业暴露、隔夜盘中与七因子归因？</span>
+                <div class="st-ev-actions"><button type="button" class="v9-text-link" data-st-ev-lab="risk">行业拆解与归因分析 →</button></div>
+              </div>
+              <div class="st-ev-row">
+                <span class="st-ev-q">课堂答辩模式与 63 组账本追问检索？</span>
+                <div class="st-ev-actions">
+                  <button type="button" class="v9-text-link" data-st-ev-pres="express">90 秒答辩 →</button>
+                  <button type="button" class="v9-text-link is-subtle" data-st-ev-pres="full">完整五幕答辩</button>
+                  <button type="button" class="v9-text-link is-subtle" data-st-ev-lab="qa">追问目录</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="st-colophon">
+            <div><strong id="stColophonMeta">—</strong></div>
+            <div class="st-colophon-members" id="stColophonMembers">—</div>
+            <div class="num" id="stColophonDates">—</div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODE 1: FIVE-ACT INTERACTIVE PRESENTATION STAGE
+       ====================================================================== -->
+  <main class="pres-stage" id="presStage" hidden>
+    <!-- ==================== ACT 1: CHOICE (Winning Study B Composition) ==================== -->
+    <section class="act-panel" id="act1" data-act-panel="1" aria-labelledby="a1Title">
+      <div class="act-head">
+        <div>
+          <span class="act-eyebrow">第一幕 · 如果只看历史收益与回撤</span>
+          <h1 class="act-title" id="a1Title">同一组 30 只沪深 300 股票，你会选哪一条曲线？</h1>
+          <p class="act-sub">同选 30 只沪深 300 股与前 45 名缓冲；IV 为 60 日逆波动率配权，GMVP 为有约束最小方差。</p>
+        </div>
+        <div class="act-meta">
+          <div class="meta-line num">2023-01-09 — 2026-10-30 · 921 交易日</div>
+          <div class="meta-line">卖出印花税固定为 0.1%印花税 · 未扣产品费</div>
+        </div>
+      </div>
+
+      <div class="a1-ballot-strip num" aria-label="方案初选对照">
+        <div class="a1-ballot-card is-iv" id="a1ColIV">
+          <div class="a1-ballot-body">
+            <span class="cand-tag is-iv"><i class="swatch-solid"></i>M4-30 IV（逆波动率）</span>
+            <div class="a1-ballot-nums">
+              <div>
+                <span class="m-label">几何年化</span>
+                <strong class="a1-hero-val is-iv" id="a1AnnIV">—</strong>
+              </div>
+              <div>
+                <span class="m-label">高水位最大回撤</span>
+                <strong class="a1-sub-val" id="a1DdIV">—</strong>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="pick-btn" data-pick="IV" aria-pressed="false">选 IV</button>
+        </div>
+
+        <div class="a1-ballot-card is-gmvp" id="a1ColGMVP">
+          <div class="a1-ballot-body">
+            <span class="cand-tag is-gmvp"><i class="swatch-dash"></i>M4-30 GMVP（最小方差）</span>
+            <div class="a1-ballot-nums">
+              <div>
+                <span class="m-label">几何年化</span>
+                <strong class="a1-hero-val is-gmvp" id="a1AnnGMVP">—</strong>
+              </div>
+              <div>
+                <span class="m-label">高水位最大回撤</span>
+                <strong class="a1-sub-val" id="a1DdGMVP">—</strong>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="pick-btn" data-pick="GMVP" aria-pressed="false">选 GMVP</button>
+        </div>
+
+        <div class="a1-cta-panel">
+          <div class="a1-cta-head">
+            <p class="a1-cta-question" id="a1DiffLine">—</p>
+            <div class="a1-prec-row">
+              <span>差值按未舍入值计算</span>
+              <button type="button" class="a1-prec-btn" id="a1OpenPrecBtn">查看复算依据 →</button>
+            </div>
+          </div>
+          <button type="button" class="a1-cta-btn" id="enterAct2Btn">
+            <span>加入 3 亿元执行约束</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="a1-cta-hint" id="a1PickHint">可先点选一方，也可直接跳过进入检验；仅用于当前讲解，不记录个人信息。</p>
+        </div>
+      </div>
+
+      <div class="chart-stage is-fullwidth">
+        <div class="telemetry-bar num" aria-live="polite">
+          <span class="tel-date" id="a1Date">2026-10-30</span>
+          <span class="tel-item is-iv"><i class="swatch-solid"></i>IV <strong id="a1NavIV">—</strong></span>
+          <span class="tel-item is-gmvp"><i class="swatch-dash"></i>GMVP <strong id="a1NavGMVP">—</strong></span>
+          <span class="tel-spread" id="a1Spread">GMVP − IV —</span>
+        </div>
+        <div class="svg-wrap">
+          <svg id="act1Svg" class="chart-svg is-wide" tabindex="0" role="img" aria-label="M4-30 IV 与 M4-30 GMVP 共享坐标系全期单位净值对照图，可按左右方向键逐日检视"></svg>
+        </div>
+        <div class="chart-foot-row">
+          <p class="chart-foot">共享坐标系（2023-01-09 开盘 = 1.0000，计入首日收益）；灰底标示 2025 年起历史留后区间，悬停或按 ← / → 键查看任意交易日差值。</p>
+          <button type="button" class="link-deep" id="a1DeepBtn">深入配权与多成本回测 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 2: EXECUTION CONSTRAINTS (Signature Theater) ==================== -->
+    <section class="act-panel" id="act2" data-act-panel="2" hidden aria-labelledby="a2Title">
+      <div class="act-head">
+        <div>
+          <span class="act-eyebrow">第二幕 · 条件变了，选择会变吗？</span>
+          <h1 class="act-title" id="a2Title">如果资金有 3 亿元，两边还能同样顺畅调仓吗？</h1>
+          <p class="act-sub">单期任一调仓股交易额超过其近 20 日均额 5% 即计超限；属情景压力指标，不代表历史实际交易失败。</p>
+        </div>
+        <div class="act-meta">
+          <div class="meta-line" id="a2ScopeLine">5% 参与率假设 · 常规调仓（184 期）</div>
+          <div class="meta-line" id="a2PickSummary">未作初选（直接对比）</div>
+        </div>
+      </div>
+
+      <div class="a2-ctrl-bar" role="group" aria-label="调仓窗口与资金规模">
+        <div class="ctrl-group">
+          <span class="ctrl-label">常规调仓窗口</span>
+          <div class="seg-pills" id="a2WinPills">
+            <button type="button" class="seg-btn is-active" data-win="0">单日调仓（184期）</button>
+            <button type="button" class="seg-btn" data-win="1">三日拆单（184期）</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <span class="ctrl-label">资金规模</span>
+          <div class="seg-pills num" id="a2CapPills">
+            <button type="button" class="seg-btn" data-cap="1">1 亿</button>
+            <button type="button" class="seg-btn" data-cap="2">2 亿</button>
+            <button type="button" class="seg-btn is-active" data-cap="3">3 亿</button>
+            <button type="button" class="seg-btn" data-cap="5">5 亿</button>
+            <button type="button" class="seg-btn" data-cap="10">10 亿</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Width Locked-Scale Shared-Axis Stress Theater -->
+      <div class="stress-stage is-wide" id="a2StressStage" tabindex="-1">
+        <div class="stress-head">
+          <div class="stress-head-left">
+            <span class="stress-title" id="a2ScenarioTitle">3 亿元 · 单日调仓超限期数（5% 参与率）</span>
+            <span class="a2-layer-legend" id="a2LayerLegend" hidden>
+              <i class="leg-ghost-sw" aria-hidden="true"></i>浅色为单日参照
+              <i class="leg-solid-sw" aria-hidden="true"></i>实色为三日覆盖（同起点重合，非相加）
+            </span>
+          </div>
+          <span class="stress-denom num" id="a2DenomTag">常规调仓 · 分母 184 期</span>
+        </div>
+
+        <div class="stress-bars">
+          <div class="sbar-row">
+            <div class="sbar-id">
+              <span class="sbar-name is-iv"><i class="swatch-solid"></i>M4-30 IV</span>
+              <span class="user-badge" id="a2UserIV" hidden>你的初选</span>
+            </div>
+            <div class="sbar-track" role="presentation">
+              <div class="sbar-grid-ticks" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="sbar-ghost is-iv" id="a2GhostIV" hidden><span class="sbar-ghost-lbl num" id="a2GhostLblIV"></span></div>
+              <div class="sbar-fill is-iv" id="a2BarIV"></div>
+              <span class="sbar-tip is-iv" id="a2TipIV" hidden aria-hidden="true"></span>
+            </div>
+            <div class="sbar-readout num">
+              <strong class="is-iv" id="a2FracIV">—</strong>
+              <span id="a2PctIV">—</span>
+            </div>
+          </div>
+
+          <div class="sbar-row">
+            <div class="sbar-id">
+              <span class="sbar-name is-gmvp"><i class="swatch-dash"></i>M4-30 GMVP</span>
+              <span class="user-badge" id="a2UserGMVP" hidden>你的初选</span>
+            </div>
+            <div class="sbar-track" role="presentation">
+              <div class="sbar-grid-ticks" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="sbar-ghost is-gmvp" id="a2GhostGMVP" hidden><span class="sbar-ghost-lbl num" id="a2GhostLblGMVP"></span></div>
+              <div class="sbar-fill is-gmvp" id="a2BarGMVP"></div>
+              <span class="sbar-tip is-gmvp" id="a2TipGMVP" hidden aria-hidden="true"></span>
+            </div>
+            <div class="sbar-readout num">
+              <strong class="is-gmvp" id="a2FracGMVP">—</strong>
+              <span id="a2PctGMVP">—</span>
+            </div>
+          </div>
+
+          <div class="sbar-axis num" aria-hidden="true">
+            <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+          </div>
+        </div>
+
+        <!-- Independent 5-Day Liquidation Scenario (185 periods, NEVER chained onto 184-period animation!) -->
+        <div class="a2-liq-strip num">
+          <div class="a2-liq-left">
+            <strong>独立情景 · 五日清仓（分母 185 期，含首期建仓）</strong>
+            <span class="a2-liq-note">与上方常规调仓独立核算</span>
+          </div>
+          <div class="a2-liq-vals">
+            <span>IV <strong class="is-iv" id="a2LiqIV">—</strong></span>
+            <span class="a2-liq-vs">对</span>
+            <span>GMVP <strong class="is-gmvp" id="a2LiqGMVP">—</strong></span>
+            <button type="button" class="link-btn" id="a2LiqDeepBtn">在研究终端细查 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Balanced Bottom 2-Column Row: Verdict/Action + Fixed-Scope Reference -->
+      <div class="a2-bottom-grid">
+        <div class="a2-verdict-col">
+          <div class="prompt-strip" id="a2PromptStrip">
+            <div class="prompt-copy">
+              <p id="a2PromptText">点击「三日拆单」观察超限在原位回落与单日虚线对照，准备好后再揭晓团队最终判断。</p>
+            </div>
+            <button type="button" class="ghost-btn" id="a2Quick3dBtn">切至三日拆单对照</button>
+          </div>
+
+          <div class="verdict-band" id="a2VerdictBand" hidden>
+            <div class="verdict-top">
+              <span class="verdict-kicker">团队选择：M4-30 IV</span>
+              <div class="verdict-links">
+                <button type="button" class="link-btn" id="a2OpenStatBtn">毛/净收益与 NW 检验</button>
+                <button type="button" class="link-btn is-accent" id="a2DeepExecBtn">深入容量与费率研究 →</button>
+              </div>
+            </div>
+            <p class="verdict-copy" id="a2VerdictCopy">—</p>
+            <p class="verdict-caveat">注：有效持股数衡量的是权重集中度（并非实际持有只数变化）；行业集中度风险将在第四幕单独检视。</p>
+          </div>
+
+          <div class="a2-cta-row">
+            <button type="button" class="primary-cta" id="a2PrimaryActionBtn">
+              <span id="a2PrimaryActionLabel">看团队的选择</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="secondary-cta" id="a2DeepBaseBtn">在研究终端对照 50 股底座 / 费率 →</button>
+          </div>
+        </div>
+
+        <aside class="fixed-scope-col" aria-label="全期固定口径对比">
+          <div class="scope-box-head">
+            <span class="scope-label">全期固定口径</span>
+            <span class="scope-sub">不随上方资金档位重算</span>
+          </div>
+
+          <table class="compare-table num">
+            <thead>
+              <tr>
+                <th>全期特征</th>
+                <th class="col-iv">IV</th>
+                <th class="col-gmvp">GMVP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>平均单次单边换手</td>
+                <td id="a2TurnIV">—</td>
+                <td id="a2TurnGMVP">—</td>
+              </tr>
+              <tr>
+                <td>平均有效持股数<small>权重集中度指标</small></td>
+                <td id="a2EffIV">—</td>
+                <td id="a2EffGMVP">—</td>
+              </tr>
+              <tr>
+                <td>单日 5% P10 容量</td>
+                <td id="a2Cap1IV">—</td>
+                <td id="a2Cap1GMVP">—</td>
+              </tr>
+              <tr>
+                <td>对照 · 全期年化 / 回撤</td>
+                <td id="a2RefIV">—</td>
+                <td id="a2RefGMVP">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 3: MECHANISM & DUAL-TRACK BUFFER ==================== -->
+    <section class="act-panel" id="act3" data-act-panel="3" hidden aria-labelledby="a3Title">
+      <div class="act-head">
+        <div>
+          <h1 class="act-title" id="a3Title">全池排在第 51 位，这只合资格老持仓还留吗？</h1>
+          <p class="act-sub">选股与配权两层解耦：BP / EP / LowVol60 / LowTurn20 各占 25% 决定全池排名，缓冲带决定去留门槛，60 日逆波动率只分配入选后的资金权重。</p>
+        </div>
+        <div class="act-meta">
+          <div class="demo-badge">规则示意 · 不虚构个股与收益</div>
+        </div>
+      </div>
+
+      <div class="sim-controls">
+        <div class="sim-rank-ctl">
+          <button type="button" class="step-btn" id="a3DownBtn" aria-label="排名减 1">−1</button>
+          <span class="rank-pill num" id="a3RankDisplay">第 51 名</span>
+          <button type="button" class="step-btn" id="a3UpBtn" aria-label="排名加 1">+1</button>
+        </div>
+
+        <div class="sim-presets" id="a3Presets" role="group" aria-label="关键边界排名">
+          <span class="preset-lbl">规则阈值</span>
+          <button type="button" class="preset-pill num" data-rank="30">30</button>
+          <button type="button" class="preset-pill num" data-rank="45">45</button>
+          <button type="button" class="preset-pill num" data-rank="46">46</button>
+          <button type="button" class="preset-pill num is-active" data-rank="51">51</button>
+          <button type="button" class="preset-pill num" data-rank="75">75</button>
+          <button type="button" class="preset-pill num" data-rank="76">76</button>
+        </div>
+
+        <div class="seg-pills sim-role" role="group" aria-label="股票身份">
+          <button type="button" class="seg-btn is-active" data-role="incumbent" aria-pressed="true">合资格老持仓</button>
+          <button type="button" class="seg-btn" data-role="newcomer" aria-pressed="false">合资格新候选股</button>
+        </div>
+      </div>
+
+      <div class="a3-case-strip" id="a3RealCases" role="group" aria-label="当期真实缓冲保留个股案例">
+        <span class="a3-case-label">当期真实个股案例（2026-10-29 信号 / 10-30 执行 · 与上方规则示意分列）</span>
+        <span class="a3-case-btns" id="a3RealCaseBtns"></span>
+      </div>
+
+      <div class="dual-rail-stage">
+        <div class="rail-header-row">
+          <div class="rail-col-head">两套缓冲规则（全池排名刻度）</div>
+          <div class="scale-ticks num" id="a3ScaleTicks" aria-hidden="true">
+            <span data-t="1" style="left:0%">1</span>
+            <span data-t="30" style="left:32.584%">30</span>
+            <span data-t="45" style="left:49.438%">45</span>
+            <span data-t="50" style="left:55.056%">50</span>
+            <span data-t="75" style="left:83.146%">75</span>
+            <span data-t="90" style="left:100%">90</span>
+          </div>
+          <div class="rail-col-head is-right">规则判定</div>
+        </div>
+
+        <div class="rails-wrapper">
+          <div class="beam-overlay" aria-hidden="true">
+            <div class="beam-line" id="a3Beam">
+              <span class="beam-flag num" id="a3BeamFlag">#51</span>
+            </div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-meta">
+              <strong class="is-iv">M4-30（30 / 45 缓冲）</strong>
+              <span>精选专户 · 60 日逆波动率配权</span>
+            </div>
+            <div class="rail-box" data-rail="30">
+              <div class="zone z-core-iv" id="a3ZoneCore30" style="width:32.584%">1–30 核心保留</div>
+              <div class="zone z-buf-iv" style="width:16.854%">31–45<span class="desktop-only-inline"> 缓冲</span></div>
+              <div class="zone z-out" style="width:50.562%">46+ 移出区</div>
+            </div>
+            <div class="rail-decision" id="a3Dec30">—</div>
+          </div>
+
+          <div class="rail-row">
+            <div class="rail-meta">
+              <strong>M4-50（50 / 75 缓冲）</strong>
+              <span>研究底座 · 等权配仓</span>
+            </div>
+            <div class="rail-box" data-rail="50">
+              <div class="zone z-core-base" id="a3ZoneCore50" style="width:55.056%">1–50 核心保留</div>
+              <div class="zone z-buf-base" style="width:28.090%">51–75 缓冲带</div>
+              <div class="zone z-out" style="width:16.854%">76+</div>
+            </div>
+            <div class="rail-decision" id="a3Dec50">—</div>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <span class="slider-lbl">拖动标尺或按 ← / → 键微调排名</span>
+          <input type="range" id="a3Slider" min="1" max="90" value="51" step="1" aria-label="模拟全池四因子排名，范围 1 至 90" />
+          <span class="slider-hint">斜纹带仅保护上期目标持仓</span>
+        </div>
+
+        <div class="explain-strip" aria-live="polite">
+          <p class="explain-main" id="a3ExplainMain">—</p>
+          <div class="explain-case-row" id="a3RealCaseWrap" hidden>
+            <p class="explain-case" id="a3RealCaseCallout"></p>
+            <button type="button" class="link-btn is-accent" id="a3LocateStockBtn">在 50 股因子空间定位该股 →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streamlined Act 3 Footer (Calm single-focus stage; details on demand) -->
+      <div class="act3-bottom-bar">
+        <div class="act3-fact-summary num" id="a3CompactFact">—</div>
+        <div class="act3-action-row">
+          <button type="button" class="ghost-btn" id="openM1Btn">四因子分工与 M1 Alpha015 排查</button>
+          <button type="button" class="ghost-btn" id="a3DeepHoldingsBtn">深入持仓与 2D/3D 因子空间 →</button>
+          <button type="button" class="primary-cta is-compact" id="act3NextBtn">
+            <span>下一幕：承担什么风险</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 4: RISK (4A BANK DECOMPOSITION -> 4B DRAWDOWN) ==================== -->
+    <section class="act-panel" id="act4" data-act-panel="4" hidden aria-labelledby="a4aTitle">
+      <!-- Sub-view 4A: Bank Concentration + Step-by-Step Decomposition -->
+      <div id="act4aView">
+        <div class="act-head">
+          <div>
+            <span class="act-eyebrow">第四幕（上）· 行业集中度代价</span>
+            <h1 class="act-title" id="a4aTitle">个股更分散，行业也更分散吗？</h1>
+            <p class="act-sub">全期申万一级「银行」平均权重对照：先看 30 股 IV（53.3%）与 GMVP（46.2%），再切换「同池分步拆解」或「跨池同规则对照」查验来源。</p>
+          </div>
+          <div class="act-meta">
+            <div class="meta-line">全期固定口径 · 921 日开盘均值</div>
+            <div class="meta-line is-warn-tag">35% 为拟议上限 · 当前回测未施加</div>
+          </div>
+        </div>
+
+        <div class="act4a-grid">
+          <div class="bank-card">
+            <div class="bank-head-bar">
+              <div>
+                <h2 class="bank-card-h" id="a4BankHeading">申万一级「银行」全期平均权重</h2>
+                <span class="bank-fin-note num" id="a4FinNote">—</span>
+              </div>
+              <div class="seg-pills" id="a4BankModePills" role="group" aria-label="切换银行权重对照视角">
+                <button type="button" class="seg-btn is-active" data-bank-tab="headline">主对照</button>
+                <button type="button" class="seg-btn" data-bank-tab="samepool">同池分步拆解</button>
+                <button type="button" class="seg-btn" data-bank-tab="crosspool">跨池同规则对照</button>
+              </div>
+            </div>
+
+            <div class="bank-bars" id="a4BankBars"></div>
+
+            <div class="bank-foot-row">
+              <p class="bank-footnote" id="a4UnclassNote">—</p>
+              <button type="button" class="link-deep" id="a4DeepRiskBtn">深入行业分布与因子归因 →</button>
+            </div>
+          </div>
+
+          <aside class="bank-side">
+            <div class="bank-callout">
+              <span class="kicker">IV 银行权重超过 35% 线的天数</span>
+              <strong class="giant-num num is-iv" id="a4DaysIV">—</strong>
+              <p>当前历史回测未施加 35% 单一行业硬上限（GMVP 亦有 742 / 921 天超过该线）。若银行板块单边回调，未设行业上限的组合将承受集中回撤。</p>
+            </div>
+
+            <div class="bank-next-box">
+              <span class="kicker" id="a4bNextKicker">下一个必检问题</span>
+              <p id="a4bNextDesc">回测期间最大回撤有多深，持续了多久？切入深色回撤回放逐段查验。</p>
+              <button type="button" class="primary-cta" id="enterAct4bBtn">
+                <span id="a4bEnterLabel">查看最深回撤时间回放</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Sub-view 4B: Obsidian Drawdown Time Theater -->
+      <div id="act4bView" hidden>
+        <div class="dd-head">
+          <div>
+            <h1 class="act-title is-dark" id="a4bTitle">2026 年 7 月涨了 +13.31%，回到前高了吗？</h1>
+            <p class="act-sub is-dark">以 2025-08-25 前高（1.8861）为同一标尺，依次检视 6 月探底、7 月反弹与样本终点。</p>
+          </div>
+          <!-- Narrative Stop Conclusion Readout (Clearly separates Distance-from-Peak vs Monthly Return!) -->
+          <div class="dd-hero-readout num" aria-live="polite">
+            <div class="dd-hero-top">
+              <span class="dd-month-pill" id="a4bHeroMonthPill" hidden></span>
+              <span class="dd-hero-tag" id="a4bHeroTag">讲解节点 · 2026-06-30</span>
+              <strong class="dd-hero-num" id="a4bHeroNum">−15.23%</strong>
+            </div>
+            <span class="dd-hero-basis" id="a4bHeroBasis">距 2025-08-25 前高（1.8861）距离</span>
+          </div>
+        </div>
+
+        <!-- Observation Strip (Clearly separated from Narrative Stop; shows all overlaid series same-day!) -->
+        <div class="dd-toolbar">
+          <div class="dd-telemetry num" aria-live="polite">
+            <span class="dd-tel-badge" id="a4bTelBadge">节点日</span>
+            <span class="dd-tel-date" id="a4bTelDate">2026-06-30</span>
+            <span class="dd-tel-series" id="a4bTelSeries"></span>
+            <button type="button" class="dd-unlock-btn" id="a4bUnlockBtn" hidden>取消锁定</button>
+          </div>
+
+          <div class="dd-controls">
+            <div class="dark-pills" role="group" aria-label="图表模式">
+              <button type="button" class="dark-btn is-active" data-ddmode="underwater" aria-pressed="true">水下回撤</button>
+              <button type="button" class="dark-btn" data-ddmode="nav" aria-pressed="false">净值对照</button>
+            </div>
+            <div class="dark-pills" role="group" aria-label="轨迹展开">
+              <button type="button" class="dark-btn is-active" data-ddreveal="progressive" aria-pressed="true">分步回放</button>
+              <button type="button" class="dark-btn" data-ddreveal="full" aria-pressed="false">全期轨迹</button>
+            </div>
+            <div class="dark-pills" role="group" aria-label="同期参照叠加">
+              <button type="button" class="dark-btn" id="a4bToggleGMVP" aria-pressed="false">+ GMVP</button>
+              <button type="button" class="dark-btn" id="a4bToggleHS300" aria-pressed="false">+ 沪深 300</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="dd-chart-box">
+          <svg id="act4bSvg" class="dd-svg" tabindex="0" role="img" aria-label="M4-30 IV 真实历史回撤与净值回放图，点击图表锁定观察日，按左右方向键逐日检视"></svg>
+        </div>
+
+        <div class="dd-bottom-grid">
+          <div class="dd-step-col">
+            <button type="button" class="dd-advance-btn" id="a4bAdvanceBtn">
+              <span id="a4bAdvanceLabel">下一步：推进至 2026-07-31（7 月反弹）</span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <div class="dd-stops" role="tablist" aria-label="回撤关键节点">
+              <button type="button" class="dd-stop-chip" data-stop="0" role="tab">01 25-08-25 前高</button>
+              <button type="button" class="dd-stop-chip is-active" data-stop="1" role="tab">02 26-06-30 谷底</button>
+              <button type="button" class="dd-stop-chip" data-stop="2" role="tab">03 26-07-31 反弹</button>
+              <button type="button" class="dd-stop-chip" data-stop="3" role="tab">04 26-10-30 样本末</button>
+            </div>
+          </div>
+
+          <div class="dd-story-col" aria-live="polite">
+            <div class="dd-story-head">
+              <span class="dd-story-tag" id="a4bStoryTag">节点 02 / 04</span>
+              <div class="dd-story-links">
+                <button type="button" class="dark-link-btn" id="a4bBackBankBtn">← 返回银行集中</button>
+                <button type="button" class="dark-link-btn is-gold" id="a4bDeepCalendarBtn">深入 6–7 月月报与区间复盘 →</button>
+              </div>
+            </div>
+            <h2 class="dd-story-h" id="a4bStoryH">—</h2>
+            <p class="dd-story-p" id="a4bStoryP">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACT 5: VALIDATION & BOUNDARIES ==================== -->
+    <section class="act-panel" id="act5" data-act-panel="5" hidden aria-labelledby="a5Title">
+      <div class="act-head">
+        <div>
+          <h1 class="act-title" id="a5Title">哪些结果已经验证，哪些仍在等待实盘检验？</h1>
+          <p class="act-sub">分列历史验证期、参与过比较的历史留后区间与雪球模拟组合归档，标明各自指标类型，不混用口径，不将模拟记录表述为 IV 实盘业绩。</p>
+        </div>
+        <div class="act-meta">
+          <div class="meta-line num">63 组账户残差 0.0 · 复算误差 ≤ 8.88e-16</div>
+        </div>
+      </div>
+
+      <!-- Crisp 3-Pillar Closing Summary: 1 Decision · 1 Cost · 1 Research Limit -->
+      <div class="a5-trio num">
+        <div class="a5-pill is-decision">
+          <span class="a5-pill-k">一句话决策</span>
+          <strong>选 M4-30 IV</strong>
+          <p>以约 0.65 pp 全期净几何年化差，换取 3.85% 低换手、28.5 只有效持股与更宽调仓余量。</p>
+        </div>
+        <div class="a5-pill is-cost">
+          <span class="a5-pill-k">一项核心代价</span>
+          <strong>银行均重 53.3%</strong>
+          <p>35% 行业上限回测尚未实施；2026-06 曾从 25-08-25 前高回撤 −15.23%。</p>
+        </div>
+        <div class="a5-pill is-limit">
+          <span class="a5-pill-k">一条研究限制</span>
+          <strong>NW p = 0.722（非等效证明）</strong>
+          <p>检年化净对数差 +0.54 pp；25–26.10 为已参与比较的历史留后区间，基准不含分红。</p>
+        </div>
+      </div>
+
+      <div class="timeline-3">
+        <article class="t-stage is-val">
+          <div class="t-top-row">
+            <span class="t-date num">2023-01-09 — 2024-12-31 · 480 交易日</span>
+            <span class="t-metric-badge">验证期 · 几何年化</span>
+          </div>
+          <h2 class="t-h">一 · 验证期历史回测</h2>
+          <div class="t-metric num" id="a5ValMetric">—</div>
+          <p class="t-p">在 2019–2022 训练期定好四因子选股规则后进入无前视次日开盘撮合，2023–2024 验证期内两方案表现稳健；跨池中证 500 底座全期对照另见右上「依据」。</p>
+        </article>
+
+        <article class="t-stage is-seen">
+          <div class="t-top-row">
+            <span class="t-date num">2025-01-02 — 2026-10-30 · 441 交易日</span>
+            <span class="t-metric-badge">事后比较 · 几何年化</span>
+          </div>
+          <h2 class="t-h">二 · 历史留后区间（事后比较）</h2>
+          <div class="t-metric num" id="a5SeenMetric">—</div>
+          <p class="t-p">该区间已参与消融讨论与五种配权对比，不得自称纯样本外盲测；配权对比未做多重比较校正，全期后段亦经历了 −15.23% 回撤且尚未创出新高。</p>
+        </article>
+
+        <article class="t-stage is-snow">
+          <div class="t-top-row">
+            <span class="t-date num" id="a5SnowDate">2026-11-18 建仓 · 2026-12-16 归档</span>
+            <span class="t-metric-badge is-sim">模拟组合 · 建仓以来累计</span>
+          </div>
+          <h2 class="t-h">三 · 雪球公开模拟（ZH3689205）</h2>
+          <div class="t-metric num" id="a5SnowMetric">—</div>
+          <p class="t-p">11-18 按 M0a 分层建仓，11-25 切换至 M4 30 股 4%/3% 整数分层（受平台 30 股上限与整数权重限制），含切换前阶段，不可表述为 IV 实盘业绩。</p>
+        </article>
+      </div>
+
+      <div class="act5-lower">
+        <div class="verify-links">
+          <h3 class="lower-h">进入研究终端查证与备查入口</h3>
+          <div class="vlink-grid">
+            <button type="button" class="vlink-btn is-native" data-open-lab="weighting">研究终端 · 配权与多成本回测 →</button>
+            <button type="button" class="vlink-btn is-native" data-open-lab="calendar">研究终端 · 月报热力表与区间分析 →</button>
+            <button type="button" class="vlink-btn is-native" data-open-lab="holdings">研究终端 · 50 股持仓与 2D/3D 因子空间 →</button>
+            <button type="button" class="vlink-btn is-native" data-open-lab="execution">研究终端 · 容量压测与四档 HWM 费率 →</button>
+            <button type="button" class="vlink-btn is-native" data-open-lab="qa">研究终端 · 讲师追问、NW 检验与证据索引 →</button>
+            <a class="vlink-btn" href="https://www.xueqiu.com/P/ZH3689205" target="_blank" rel="noopener noreferrer">雪球模拟组合 ZH3689205 <span class="ext-tag">外链 ↗</span></a>
+          </div>
+        </div>
+
+        <div class="team-box">
+          <h3 class="lower-h">团队分工与课程署名</h3>
+          <div class="team-list" id="a5TeamList"></div>
+          <p class="course-meta" id="a5CourseMeta">—</p>
+        </div>
+      </div>
+
+      <div class="finale-band">
+        <div class="finale-q">
+          <span class="finale-kicker">待检验的下一个问题</span>
+          <p class="finale-text">如果把单一行业权重限制在 35%，收益和调仓压力还会怎样？</p>
+          <p class="finale-note">当前历史回测未施加该行业上限，此处仅展示无上限历史结果；35% 约束复测与事前并行跟踪列为下一阶段课题。</p>
+        </div>
+        <div class="finale-jumps" role="group" aria-label="一键回看证据">
+          <button type="button" class="jump-btn" data-jump="1">回看净值选择</button>
+          <button type="button" class="jump-btn" data-jump-fixed="act2-3yi">回看 3 亿压测</button>
+          <button type="button" class="jump-btn" data-jump="3">回看双轨标尺</button>
+          <button type="button" class="jump-btn" data-jump="4">回看银行与回撤</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       MODE 2: RESEARCH LAB QUANTITATIVE TERMINAL (6 NATIVE WORKSPACES)
+       ====================================================================== -->
+  <main class="lab-stage" id="labStage" hidden>
+    <!-- ==================== LAB 1: WEIGHTING & BACKTEST ==================== -->
+    <section class="lab-panel" id="lab-weighting" data-lab-panel="weighting">
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 01 · 配权比较与双池回测</span>
+          <h1 class="lab-title" id="lwTitle">M4-30 五配权扩展对照（沪深 300）</h1>
+          <p class="lab-sub" id="lwSub">默认展示 IV 与 GMVP 两条主线，可按需叠加其余配权方案、50 股研究底座或价格指数；点击图例切换显示，点击「独看」聚焦单曲线。</p>
+        </div>
+        <div class="seg-pills" id="lwLayerPills" role="group" aria-label="研究层级">
+          <button type="button" class="seg-btn is-active" data-layer="v4_30">M4-30 配权扩展</button>
+          <button type="button" class="seg-btn" data-layer="ablation_50">50 股双池模型消融</button>
+        </div>
+      </div>
+
+      <div class="lab-filter-bar">
+        <div class="ctrl-group" id="lwPoolGroup" hidden>
+          <span class="ctrl-label">股票池 / 样本</span>
+          <div class="seg-pills" id="lwPoolPills">
+            <button type="button" class="seg-btn is-active" data-pool="hs300_clean">沪深 300 干净池</button>
+            <button type="button" class="seg-btn" data-pool="hs300_full">沪深 300 原共同池</button>
+            <button type="button" class="seg-btn" data-pool="zz500">中证 500</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">成本口径</span>
+          <div class="seg-pills" id="lwFeePills">
+            <button type="button" class="seg-btn is-active" data-fee="net_10bp">卖出印花税固定为 0.1%</button>
+            <button type="button" class="seg-btn" data-fee="net_histtax">历史税率</button>
+            <button type="button" class="seg-btn" data-fee="gross">毛收益</button>
+            <button type="button" class="seg-btn" data-fee="net_5bp" id="lwFee5bpBtn" hidden>卖出万五</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">时段</span>
+          <div class="seg-pills" id="lwStagePills">
+            <button type="button" class="seg-btn is-active" data-stage="all">全期 23–26.10</button>
+            <button type="button" class="seg-btn" data-stage="validation">验证期 23–24</button>
+            <button type="button" class="seg-btn" data-stage="seen">历史留后 25–26.10</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">视图</span>
+          <div class="seg-pills" id="lwChartModePills">
+            <button type="button" class="seg-btn is-active" data-cmode="nav">单位净值</button>
+            <button type="button" class="seg-btn" data-cmode="dd">水下回撤</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-main-grid">
+        <div class="lab-card is-primary" id="lwChartCard" tabindex="-1">
+          <div class="lw-legend-strip" id="lwLegendStrip" aria-label="曲线图例与独看控制"></div>
+          <div class="telemetry-bar num" id="lwTelemetry" aria-live="polite"></div>
+          <div class="svg-wrap">
+            <svg id="lwChartSvg" class="lab-svg" tabindex="0" role="img" aria-label="配权与回测对比图，支持悬停、点击锁定和左右键逐日查看"></svg>
+          </div>
+          <div class="chart-foot-row">
+            <p class="chart-foot" id="lwChartFoot">分段视图按起始日前一交易日收盘净值重定基为 1.0000；点击图表可锁定观察日，再点或按「解锁」恢复。</p>
+            <button type="button" class="link-deep" id="lwJumpCalendarBtn">前往月报与任意区间细查 →</button>
+          </div>
+        </div>
+
+        <aside class="lab-side-col">
+          <div class="lab-card">
+            <div class="card-head-row">
+              <h2 class="card-h">当前时段与成本实时复算</h2>
+              <span class="scope-tag num" id="lwStatsScope">—</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table num" id="lwStatsTable">
+                <thead>
+                  <tr><th>方案</th><th>累计</th><th>几何年化</th><th>夏普</th><th>区间回撤</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="lwStatsNote">注：分段统计由真实净值序列按日频 252 交易日实时重算，不改动全期固定口径的换手与显著性检验。</p>
+          </div>
+
+          <div class="lab-card is-muted">
+            <div class="card-head-row">
+              <h2 class="card-h">全期固定口径诊断与检验</h2>
+              <span class="scope-tag">仅全期 · 不随筛选重算</span>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table num" id="lwFixedDiagTable">
+                <thead>
+                  <tr><th>方案</th><th>单边换手</th><th>有效股数</th><th>7% 顶满均值</th><th>单日 P10</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="lwNwSnippet">—</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 2: MONTHLY CALENDAR & RANGE ANALYZER ==================== -->
+    <section class="lab-panel" id="lab-calendar" data-lab-panel="calendar" hidden>
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 02 · 年度月报热力表与任意区间分析</span>
+          <h1 class="lab-title" id="lcTitle">月度收益与区间对比</h1>
+          <p class="lab-sub">点选任意月份格即可将对应策略与完整交易日起止带入下方区间图；2026 年 11、12 月无回测样本，以 — 标注。</p>
+        </div>
+        <div class="lc-cost-pill">
+          <span>固定成本口径：卖出印花税固定为 0.1%净收益（net_10bp · 未扣产品费）</span>
+        </div>
+      </div>
+
+      <!-- Monthly Calendar Controls -->
+      <div class="lab-filter-bar">
+        <div class="ctrl-group">
+          <span class="ctrl-label">月报主策略</span>
+          <div class="seg-pills is-wrap-mobile" id="lcStratPills">
+            <button type="button" class="seg-btn is-active" data-strat="iv">M4-30 IV</button>
+            <button type="button" class="seg-btn" data-strat="gmvp">M4-30 GMVP</button>
+            <button type="button" class="seg-btn" data-strat="tiered">M4-30 分层</button>
+            <button type="button" class="seg-btn" data-strat="ew">M4-30 等权</button>
+            <button type="button" class="seg-btn" data-strat="standard">M4-50 等权</button>
+            <button type="button" class="seg-btn" data-strat="hs">沪深 300</button>
+            <button type="button" class="seg-btn" data-strat="zz">中证 500</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">显示口径</span>
+          <div class="seg-pills is-wrap-mobile" id="lcBasisPills">
+            <button type="button" class="seg-btn is-active" data-basis="abs">绝对收益 (%)</button>
+            <button type="button" class="seg-btn" data-basis="rel_hs">相对沪深 300 (pp)</button>
+            <button type="button" class="seg-btn" data-basis="rel_zz">相对中证 500 (pp)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Heatmap Card (Desktop Matrix + Mobile Single-Year 3x4 Grid) -->
+      <div class="lab-card" id="lcCalendarCard">
+        <div class="card-head-row">
+          <h2 class="card-h" id="lcCalTitle">M4-30 IV · 月度绝对收益（%）</h2>
+          <div class="lc-cal-right">
+            <div class="seg-pills mobile-only-flex" id="lcMobileYearPills" aria-label="选择年份"></div>
+            <span class="scope-tag">2026 年样本截至 2026-10-30</span>
+          </div>
+        </div>
+        <!-- Desktop Full Heatmap Table -->
+        <div class="heatmap-desktop" id="lcHeatmapDesktop"></div>
+        <!-- Mobile Single-Year 3x4 Grid + Dedicated Annual Summary -->
+        <div class="heatmap-mobile" id="lcHeatmapMobile"></div>
+      </div>
+
+      <!-- Arbitrary Range Analyzer (Chart-First Hierarchy: Conclusion -> Chart -> Cumulative-to-Date Readout -> Table!) -->
+      <div class="lab-card is-primary" id="lcRangeSection" tabindex="-1">
+        <div class="card-head-row">
+          <div class="lc-head-main">
+            <div class="lc-head-title-row">
+              <h2 class="card-h" id="lcRangeHeading">区间对比：2026-06-01 — 2026-07-31</h2>
+              <div class="lc-role-badges" id="lcRoleBadges"></div>
+            </div>
+            <p class="table-note" id="lcRangeSubNote">图示为区间定基单位净值（首日前一交易日 = 1.0000，计入首日收益）；拖动图表可水平框选。</p>
+          </div>
+          <div class="lc-range-actions">
+            <button type="button" class="ctrl-btn is-edit-toggle" id="lcEditToggleBtn" aria-expanded="false" aria-controls="lcEditDrawer">编辑区间与曲线 ▾</button>
+            <button type="button" class="ghost-btn is-sm" id="lcBackCellBtn" hidden>回到原月份格</button>
+            <button type="button" class="ghost-btn is-sm" id="lcResetRangeBtn">重置全期</button>
+          </div>
+        </div>
+
+        <!-- Layer 1: Interval Conclusion Strip (Clearly separated from single-day crosshair telemetry below chart!) -->
+        <div class="lc-takeaway-strip num" id="lcKeyTakeaway" aria-live="polite"></div>
+
+        <!-- Collapsible Editing Area (Dates + Presets + Series Toggles; collapsed by default so chart sits immediately in 360x800 first screen!) -->
+        <div class="lc-edit-drawer" id="lcEditDrawer" hidden>
+          <div class="range-controls-row">
+            <div class="date-inputs">
+              <label class="date-field"><span>起始日</span><input type="date" id="lcStartInput" min="2023-01-09" max="2026-10-30" /></label>
+              <label class="date-field"><span>结束日</span><input type="date" id="lcEndInput" min="2023-01-09" max="2026-10-30" /></label>
+              <button type="button" class="ctrl-btn" id="lcApplyDatesBtn">应用日期</button>
+            </div>
+
+            <div class="preset-windows" id="lcPresetWindows" role="group" aria-label="快捷分析窗口">
+              <button type="button" class="preset-pill" data-win-preset="2026-06-01,2026-07-31">26年6–7月复盘</button>
+              <button type="button" class="preset-pill" data-win-preset="2026-06-01,2026-06-30">26年6月探底</button>
+              <button type="button" class="preset-pill" data-win-preset="2026-07-01,2026-07-31">26年7月反弹</button>
+              <button type="button" class="preset-pill" data-win-preset="2025-08-25,2026-06-30">最深回撤窗口</button>
+              <button type="button" class="preset-pill" data-win-preset="2024-12-02,2025-01-27">跨年 24-12→25-01</button>
+              <button type="button" class="preset-pill" data-win-preset="2023-01-09,2023-01-31">首月 23-01</button>
+              <button type="button" class="preset-pill" data-win-preset="2023-01-09,2026-10-30">全样本</button>
+            </div>
+          </div>
+          <div class="lc-legend-wrap">
+            <span class="ctrl-label">增减对比曲线</span>
+            <div class="lw-legend-strip" id="lcRangeLegend"></div>
+          </div>
+        </div>
+
+        <div class="snap-notice" id="lcSnapNotice" hidden></div>
+
+        <!-- Layer 2: Primary Chart -> Layer 3: Single-Day Telemetry -> Layer 4: Multi-Strategy Table -->
+        <div class="lc-range-grid">
+          <div class="lc-chart-col">
+            <div class="svg-wrap">
+              <svg id="lcRangeSvg" class="lab-svg is-brushable" tabindex="0" role="img" aria-label="任意区间多曲线定基净值对照图，可鼠标拖拽框选子区间或按左右方向键逐日观察"></svg>
+            </div>
+            <div class="lc-day-telemetry num" id="lcRangeTelemetry" aria-live="polite"></div>
+            <p class="chart-foot" id="lcRangeChartFoot">按住水平框选可缩放子区间；聚焦图表后按 ← / → 键逐日查值；点选右侧表格行或上方「编辑区间与曲线」可切换主线与叠加。</p>
+          </div>
+
+          <div class="lc-stats-side">
+            <div class="card-head-row">
+              <h3 class="card-h is-sm" id="lcTableTitle">区间内多方案同口径对照（点击行切换当前查看曲线）</h3>
+              <div class="lc-table-meta">
+                <button type="button" class="ghost-btn is-xs" id="lcToggleAnnBtn" hidden aria-pressed="false">展开年化折算</button>
+                <span class="scope-tag num" id="lcDaysBadge">—</span>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table num is-clickable" id="lcRangeTable">
+                <thead></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="table-note" id="lcRelSummaryNote">—</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 3: HOLDINGS, 2D/3D FACTOR SPACE & FACTOR LAB ==================== -->
+    <section class="lab-panel" id="lab-holdings" data-lab-panel="holdings" hidden>
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 03 · 持仓穿透、50 股因子空间与 101 因子筛查</span>
+          <h1 class="lab-title">固定截面持仓与因子暴露联动分析</h1>
+          <p class="lab-sub">信号日 2026-10-29，执行日 10-30（50 股研究持仓与 30 股 IV 目标权重）。雪球整数调仓单另见 11-25 截面。</p>
+        </div>
+        <div class="seg-pills is-wrap-mobile" id="lhSubTabPills" role="group" aria-label="持仓与因子子视图">
+          <button type="button" class="seg-btn is-active" data-htab="space">50 股持仓与因子空间</button>
+          <button type="button" class="seg-btn" data-htab="xueqiu">雪球 11-25 调仓与缓冲跟踪</button>
+          <button type="button" class="seg-btn" data-htab="factorlab">101 因子筛查与 M1 排查</button>
+        </div>
+      </div>
+
+      <!-- Sub-view 3A: 50-Stock 2D/3D Factor Space + Synchronized Holdings Table -->
+      <div id="lhViewSpace">
+        <div class="snapshot-stamp">
+          <strong>信号日 2026-10-29，执行日 10-30</strong>
+          <span>全池 284 只有效评分 · M4-30 IV 保留 29 只 + 新补 1 只（中国人保 #25）· 缓冲保留 2 只（南京银行全池第 41 / 表内第 39；渝农商行全池第 44 / 表内第 42）</span>
+        </div>
+
+        <div class="lh-space-grid">
+          <div class="lab-card is-primary">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-h" id="lhPlotTitle">50 股因子暴露空间（默认二维 · Z = (X + Y) / 4）</h2>
+                <p class="table-note" id="lhPlotSub">横轴 X = BP + EP（价值合成），纵轴 Y = LowVol60 + LowTurn20（低波低换手合成）；对角虚线为 M4 综合得分等值线。</p>
+              </div>
+              <div class="seg-pills" id="lhDimPills" role="group" aria-label="空间维度">
+                <button type="button" class="seg-btn is-active" data-dim="2d">二维散点</button>
+                <button type="button" class="seg-btn" data-dim="3d">三维平面</button>
+              </div>
+            </div>
+
+            <div class="lh-legend-row">
+              <span><i class="dot-iv"></i>M4-30 IV 核心持仓 (27)</span>
+              <span><i class="dot-buf"></i>前 45 名缓冲保留 (2)</span>
+              <span><i class="dot-add"></i>当期新补入 (1)</span>
+              <span><i class="dot-base"></i>仅 M4-50 底座 (20)</span>
+            </div>
+
+            <div id="lh2dWrap" class="svg-wrap">
+              <svg id="lh2dSvg" class="lab-svg is-square" role="img" aria-label="50 股二维因子空间散点图，点击任意点联动下方持仓表与详情"></svg>
+            </div>
+
+            <div id="lh3dWrap" hidden>
+              <div class="lh-3d-controls">
+                <span class="table-note">拖拽画布旋转视角；因综合得分 Z = (BP + EP + LowVol60 + LowTurn20)/4 = (X + Y)/4，全部 50 只股票严格共面。</span>
+                <div class="seg-pills">
+                  <button type="button" class="seg-btn" data-cam="default">默认视角</button>
+                  <button type="button" class="seg-btn" data-cam="top">俯视 X–Y</button>
+                  <button type="button" class="seg-btn" data-cam="edge">侧视共面检验</button>
+                </div>
+              </div>
+              <canvas id="lh3dCanvas" class="lh-canvas"></canvas>
+            </div>
+
+            <!-- Selected Stock Inline Detail Inspector -->
+            <div class="stock-inspector" id="lhInspector" hidden aria-live="polite">
+              <div class="inspector-head">
+                <div>
+                  <strong id="lhInspName">—</strong>
+                  <span class="num" id="lhInspMeta">—</span>
+                </div>
+                <button type="button" class="ghost-btn is-sm" id="lhInspCloseBtn">关闭详情并返回原位</button>
+              </div>
+              <div class="inspector-body">
+                <div class="insp-metrics num" id="lhInspMetrics"></div>
+                <div class="insp-factors num" id="lhInspFactors"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <div class="lh-table-filters">
+              <input type="search" id="lhSearchInput" class="search-input" placeholder="搜索代码或简称（如 南京银行 / 601009）" aria-label="检索 50 股持仓" />
+              <select id="lhIndFilter" class="select-input" aria-label="按申万一级行业筛选">
+                <option value="all">全部行业</option>
+              </select>
+              <select id="lhMemberFilter" class="select-input" aria-label="按持仓分组筛选">
+                <option value="all">全部 50 股</option>
+                <option value="iv30">M4-30 IV 持仓 (30)</option>
+                <option value="buffer">前 45 名缓冲保留 (2)</option>
+                <option value="base_only">仅 50 股底座 (20)</option>
+              </select>
+              <select id="lhSortSelect" class="select-input" aria-label="排序字段">
+                <option value="full_asc">按全池名次</option>
+                <option value="r50_asc">按 50 股表内序号</option>
+                <option value="ivw_desc">按 IV 目标权重</option>
+                <option value="score_desc">按综合得分</option>
+              </select>
+            </div>
+
+            <div class="lh-count-bar">
+              <span id="lhCountText">显示 50 / 50 只持仓</span>
+              <span class="quick-case-links">
+                <button type="button" class="link-btn" data-pick-stock="601009.SH">定位南京银行 (41/39)</button>
+                <button type="button" class="link-btn" data-pick-stock="601077.SH">定位渝农商行 (44/42)</button>
+              </span>
+            </div>
+
+            <div class="table-scroll is-tall">
+              <table class="data-table num is-clickable" id="lhHoldTable">
+                <thead>
+                  <tr><th>股票</th><th>行业</th><th>全池名次</th><th>50表序号</th><th>IV目标权重</th><th>综合分</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="table-note">口径：全池名次源自 2026-10-29 全部 284 只有效评分排序；IV 目标权重按 2026-10-30 与代码一一匹配，未入选 30 股显示 —；缺来源名次显示 —，绝不用表内序号冒充全池名次。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 3B: Xueqiu 11-25 Integer Orders & 50->30 Tracking -->
+      <div id="lhViewXueqiu" hidden>
+        <div class="lab-2col">
+          <div class="lab-card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-h">2026-11-25 雪球 ZH3689205 整数调仓清单（34 笔）</h2>
+                <p class="table-note">严格区分于 2026-10-30 IV 连续目标权重：雪球平台限制最多 30 股且须整数百分比，采用前 10 名 4% + 后 20 名 3% 分层方案。</p>
+              </div>
+              <select id="lhOrderFilter" class="select-input" aria-label="按调仓动作筛选">
+                <option value="all">全部 34 笔</option>
+                <option value="sell">清仓卖出</option>
+                <option value="buy">新增买入</option>
+                <option value="keep">保留调权</option>
+              </select>
+            </div>
+            <div class="table-scroll is-tall">
+              <table class="data-table num" id="lhOrdersTable">
+                <thead>
+                  <tr><th>股票</th><th>动作</th><th>旧 → 新</th><th>变动</th><th>信号排名</th><th>说明</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <h2 class="card-h">三类持仓口径辨析与 50→30 股缓冲换手对照</h2>
+            <table class="data-table num" id="lhTrackingTable">
+              <thead>
+                <tr><th>方案</th><th>规则说明</th><th>单边换手</th><th>相对 50 股底座年化 TE</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <div class="boundary-box">
+              <h3>为什么不能把雪球净值当成 M4-30 IV 实盘业绩？</h3>
+              <ul>
+                <li><strong>权重形式不同：</strong>M4-30 IV 为连续 60 日波动率倒数加权；雪球平台仅支持整数权重（前 10 股 4%、后 20 股 3%）。</li>
+                <li><strong>统计起点含切换前阶段：</strong>2026-11-18 按 M0a 分层建仓，2026-11-25 才切换至 M4 30 股，12-16 归档净值 0.9866（累计 −1.34%）混合了两阶段。</li>
+                <li><strong>执行机制差异：</strong>回测按次日开盘价撮合，模拟组合含人工手动调仓时点与停牌顺延。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-view 3C: 101-Factor Screen, 8-Factor IC / Correlation & M1 Alpha015 -->
+      <div id="lhViewFactorLab" hidden>
+        <div class="lab-filter-bar">
+          <div class="ctrl-group">
+            <span class="ctrl-label">股票池（作用于 101 因子筛查与 8 因子 IC/相关性）</span>
+            <div class="seg-pills" id="lfPoolPills">
+              <button type="button" class="seg-btn is-active" data-fpool="hs300">沪深 300</button>
+              <button type="button" class="seg-btn" data-fpool="zz500">中证 500</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-2col">
+          <div class="lab-card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-h">101 候选因子筛选（Holm 校正 + 覆盖率 ≥60%）</h2>
+                <span class="scope-tag" style="display:inline-block;margin-top:4px">固定训练期筛选（2019–2022）· 随左侧股票池切换</span>
+              </div>
+              <select id="lfAlphaSelect" class="select-input num" aria-label="选择 Alpha 编号"></select>
+            </div>
+            <div class="svg-wrap">
+              <svg id="lfScatterSvg" class="lab-svg is-compact" role="img" aria-label="101 候选因子训练期 Rank IC 与覆盖率散点图"></svg>
+            </div>
+            <div class="lf-detail-strip num" id="lfDetailStrip">—</div>
+
+            <!-- M1 Alpha015 Independent Fixed Diagnostic (clearly isolated from pool/stage switches!) -->
+            <div class="lf-m1-panel">
+              <div class="card-head-row">
+                <h3 class="card-h is-sm">M1 解除 Alpha015 缺值约束对照</h3>
+                <span class="scope-tag">独立归档实验 · 沪深 300 池全期（2023–2026.10）</span>
+              </div>
+              <p class="table-note">本项为沪深 300 全期独立归档诊断，不随上方股票池或阶段筛选变化。M1 公式不含 Alpha015；原共同池强制非空导致 3,789 次退出中 3,605 次（95.1%）为缺值被动卖出（属 M1 基准排查，非 M4 配权贡献）。</p>
+              <button type="button" class="m1-switch-bar" id="lfM1Switch" aria-pressed="true">
+                <span class="m1-track"><span class="m1-thumb"></span></span>
+                <span id="lfM1Label">已解除 Alpha015 缺值约束（干净池）</span>
+              </button>
+              <div class="m1-compare-grid num" id="lfM1Grid"></div>
+            </div>
+          </div>
+
+          <div class="lab-card">
+            <div class="card-head-row">
+              <div>
+                <h2 class="card-h">8 个核心因子 Rank IC 与相关性矩阵</h2>
+                <p class="table-note" id="lfIcScopeNote">当前显示：沪深 300 · 训练期 19–22</p>
+              </div>
+              <div class="seg-pills is-wrap-mobile" id="lfStagePills" role="group" aria-label="IC 与相关性阶段">
+                <button type="button" class="seg-btn is-active" data-fstage="train">训练期 19–22</button>
+                <button type="button" class="seg-btn" data-fstage="validation">验证期 23–24</button>
+                <button type="button" class="seg-btn" data-fstage="seen">留后 25–26.10</button>
+              </div>
+            </div>
+            <div class="lf-ic-bars num" id="lfIcBars"></div>
+            <div class="lf-corr-grid num" id="lfCorrGrid"></div>
+            <p class="table-note num" id="lfCorrReadout">点击矩阵任意格查看两因子平均秩相关系数。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 4: EXECUTION, CAPACITY, IMPACT & FEES ==================== -->
+    <section class="lab-panel" id="lab-execution" data-lab-panel="execution" hidden>
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 04 · 执行容量压力测试、市场冲击与四档 HWM 费率</span>
+          <h1 class="lab-title">资金能放多大，扣除产品费后能留下多少？</h1>
+          <p class="lab-sub">严格仅开放已归档资金档位（无虚构插值），分列常规调仓（/184）与独立五日清仓（/185），并区分策略层交易成本与产品层管理费/业绩报酬。</p>
+        </div>
+      </div>
+
+      <!-- 4A: Discrete AUM Stress Comparison (Base 50 + IV 30 + GMVP 30) -->
+      <div class="lab-card is-primary" id="leStressCard" tabindex="-1">
+        <div class="card-head-row">
+          <div>
+            <h2 class="card-h" id="leStressTitle">多方案离散资金规模 5% 参与率超限对照</h2>
+            <p class="table-note">三方案同轴对比：M4-50 标准底座、M4-30 IV、M4-30 GMVP；仅 50 股底座归档至 15 亿元，30 股配权方案归档至 10 亿元。</p>
+          </div>
+          <div class="seg-pills num" id="leCapPills" role="group" aria-label="归档资金规模">
+            <button type="button" class="seg-btn" data-ecap="1">1 亿</button>
+            <button type="button" class="seg-btn" data-ecap="2">2 亿</button>
+            <button type="button" class="seg-btn is-active" data-ecap="3">3 亿</button>
+            <button type="button" class="seg-btn" data-ecap="5">5 亿</button>
+            <button type="button" class="seg-btn" data-ecap="10">10 亿</button>
+            <button type="button" class="seg-btn" data-ecap="15">15 亿</button>
+          </div>
+        </div>
+
+        <div class="le-15-notice" id="le15Notice" hidden>
+          提示：<strong>15 亿元</strong> 档位仅 <strong>M4-50 标准底座</strong> 留存了历史压力测试记录；M4-30 IV 与 GMVP 未归档 15 亿情景，以下如实显示缺失而不做插值外推。
+        </div>
+
+        <div class="le-stress-grid" id="leStressGrid"></div>
+
+        <div class="le-p10-bar num" id="leP10Bar"></div>
+      </div>
+
+      <!-- 4B & 4C: Impact Curve + 4-Tier HWM Product Fee Simulator -->
+      <div class="lab-2col">
+        <div class="lab-card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-h">平方根市场冲击衰减曲线（预计算档案）</h2>
+              <p class="table-note">按 Δr = Y · σ · √(订单额 / ADV20) 估算冲击后净年化，标注 P10 容量边界。</p>
+            </div>
+            <div class="le-impact-ctls">
+              <div class="seg-pills" id="leImpactVerPills">
+                <button type="button" class="seg-btn is-active" data-iver="v4">30 股配权</button>
+                <button type="button" class="seg-btn" data-iver="legacy">双池对照</button>
+              </div>
+              <div class="seg-pills num" id="leImpactYPills">
+                <button type="button" class="seg-btn" data-iy="0.5">Y=0.5</button>
+                <button type="button" class="seg-btn is-active" data-iy="0.8">Y=0.8</button>
+                <button type="button" class="seg-btn" data-iy="1.0">Y=1.0</button>
+              </div>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="leImpactSvg" class="lab-svg is-compact" role="img" aria-label="平方根市场冲击年化衰减曲线"></svg>
+          </div>
+          <p class="chart-foot" id="leImpactFoot">—</p>
+        </div>
+
+        <div class="lab-card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-h">产品层四档 HWM 费率测算（交易成本 vs 产品费）</h2>
+              <p class="table-note">策略净值已扣卖出千一交易成本；此处叠加私募固定费与年度高水位业绩报酬。</p>
+            </div>
+            <div class="seg-pills" id="leFeeUnivPills">
+              <button type="button" class="seg-btn is-active" data-funiv="iv_30">M4-30 IV</button>
+              <button type="button" class="seg-btn" data-funiv="base_50">M4-50 底座</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table num is-clickable" id="leFeeTable">
+              <thead>
+                <tr><th>档位</th><th>固定费</th><th>业绩报酬口径</th><th>费后年化</th><th>费拖累</th><th>IR</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+          <div class="svg-wrap" style="margin-top:10px">
+            <svg id="leFeeSvg" class="lab-svg is-mini" role="img" aria-label="产品费前与费后净值对比曲线"></svg>
+          </div>
+          <p class="table-note" id="leFeeNote">基准为不含分红价格指数（000300.SH），存在约 10–12 pp 情景股息差；实际私募契约须以全收益指数（H00300.CSI）计提超额业绩报酬。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 5: INDUSTRY DECOMPOSITION & RETURN ATTRIBUTION ==================== -->
+    <section class="lab-panel" id="lab-risk" data-lab-panel="risk" hidden>
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 05 · 银行集中度拆解、全行业分布与收益归因</span>
+          <h1 class="lab-title">高银行暴露从何而来？收益又由哪些因子贡献？</h1>
+          <p class="lab-sub">严格沿用统一口径：申万一级行业快照最多沿用 45 个自然日，超期或缺失计入未分类；分母为每日全组合开盘权重（含未分类），全期 921 个交易日日均。</p>
+        </div>
+      </div>
+
+      <!-- 5A: Bank Decomposition + Top-10 Industry Exposure -->
+      <div class="lab-2col">
+        <div class="lab-card is-primary" id="lrBankCard" tabindex="-1">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-h">银行集中度来源分步对照（全期银行平均权重）</h2>
+              <p class="table-note">不混用「银行」与「金融合计（银行+非银）」；同轴标出拟议 35% 单一行业上限（当前回测未施加）。</p>
+            </div>
+            <div class="seg-pills" id="lrBankTabPills">
+              <button type="button" class="seg-btn is-active" data-rbtab="samepool">同池分步拆解</button>
+              <button type="button" class="seg-btn" data-rbtab="crosspool">跨池同规则对照</button>
+            </div>
+          </div>
+
+          <div class="bank-bars" id="lrBankBars"></div>
+
+          <div class="lr-opt-row" id="lrOptSchemes">
+            <span class="ctrl-label">同名单其他配权对照：</span>
+            <button type="button" class="preset-pill is-active" data-rb-extra="GMVP">GMVP 46.2%</button>
+            <button type="button" class="preset-pill" data-rb-extra="分层">分层 51.4%</button>
+            <button type="button" class="preset-pill" data-rb-extra="最大分散化">最大分散化 41.5%</button>
+          </div>
+          <p class="table-note" id="lrBankExplain">—</p>
+        </div>
+
+        <div class="lab-card">
+          <div class="card-head-row">
+            <h2 class="card-h">申万一级全行业前 10 分布（含未分类）</h2>
+            <select id="lrIndScopeSelect" class="select-input" aria-label="选择组合与截面">
+              <option value="iv_full">M4-30 IV · 全期均值</option>
+              <option value="iv_latest">M4-30 IV · 期末 2026-10-30</option>
+              <option value="gmvp_full">M4-30 GMVP · 全期均值</option>
+              <option value="gmvp_latest">M4-30 GMVP · 期末 2026-10-30</option>
+              <option value="hs50_full">M4-50 沪深300 · 全期均值</option>
+              <option value="zz50_full">M4-50 中证500 · 全期均值</option>
+            </select>
+          </div>
+          <div class="lr-ind-bars num" id="lrIndBars"></div>
+          <p class="table-note" id="lrIndFoot">—</p>
+        </div>
+      </div>
+
+      <!-- 5B: Overnight/Intraday Waterfall + Fama-MacBeth 7-Factor Attribution -->
+      <div class="lab-2col" style="margin-top:14px">
+        <div class="lab-card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-h">隔夜 / 盘中 / 交易成本复利精确闭合瀑布</h2>
+              <p class="table-note" id="lrWaterNote">全期 · 卖出印花税固定为 0.1% · 闭合误差 &lt; 10⁻¹⁴</p>
+            </div>
+            <div class="lr-attr-ctls">
+              <select id="lrWaterPool" class="select-input" aria-label="瀑布股票池">
+                <option value="hs300">沪深 300</option>
+                <option value="zz500">中证 500</option>
+              </select>
+              <select id="lrWaterModel" class="select-input" aria-label="瀑布模型">
+                <option value="M4">M4 四因子</option>
+                <option value="M5">M5 五因子</option>
+                <option value="M1">M1 基准</option>
+                <option value="M2">M2 纯价值</option>
+                <option value="M3b">M3b 价值+低波</option>
+              </select>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="lrWaterSvg" class="lab-svg is-compact" role="img" aria-label="隔夜与盘中收益闭合瀑布图"></svg>
+          </div>
+        </div>
+
+        <div class="lab-card">
+          <div class="card-head-row">
+            <div>
+              <h2 class="card-h">Fama–MacBeth 七因子滞后实际持仓归因（双池对照）</h2>
+              <p class="table-note">对比沪深 300 与中证 500 各因子年化贡献（pp）；可切至 M5 检验 E/B 代理跨池翻负。</p>
+            </div>
+            <div class="lr-attr-ctls">
+              <select id="lrFmModel" class="select-input" aria-label="归因模型">
+                <option value="M4">M4 四因子</option>
+                <option value="M5">M5（含 E/B 代理）</option>
+                <option value="M1">M1 基准</option>
+                <option value="M2">M2 纯价值</option>
+              </select>
+              <button type="button" class="ghost-btn is-sm" id="lrFmHighlightM5">检视 M5 E/B 翻负</button>
+            </div>
+          </div>
+          <div class="fm-grid num" id="lrFmGrid"></div>
+          <p class="table-note" id="lrFmNote">—</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAB 6: PROFESSOR Q&A, STATS BOUNDARIES & EVIDENCE DIRECTORY ==================== -->
+    <section class="lab-panel" id="lab-qa" data-lab-panel="qa" hidden>
+      <div class="lab-head">
+        <div>
+          <span class="lab-eyebrow">研究工作台 06 · 讲师追问、统计边界与证据索引</span>
+          <h1 class="lab-title">从任何一个追问，一步定位真实图表与原始口径</h1>
+          <p class="lab-sub">本地离线检索讲师高频问题、50 只持仓股票与全部研究证据；点击即可直达对应图表与数据口径。</p>
+        </div>
+      </div>
+
+      <div class="lab-card is-primary">
+        <div class="qa-search-bar">
+          <input type="search" id="lqSearchInput" class="search-input is-large" placeholder="输入追问、股票名/代码或关键词（如：第51名 / 3亿三日 / 6月分层 / 七月修复 / 35% / 南京银行）" aria-label="搜索讲师追问、股票与研究证据" />
+          <div class="qa-quick-tags" id="lqQuickTags">
+            <button type="button" class="preset-pill" data-q="为什么不选 GMVP">为什么不选 GMVP</button>
+            <button type="button" class="preset-pill" data-q="3亿三日">3 亿三日拆单</button>
+            <button type="button" class="preset-pill" data-q="35%">35% 执行了吗</button>
+            <button type="button" class="preset-pill" data-q="第51名">第 51 名卖不卖</button>
+            <button type="button" class="preset-pill" data-q="6月分层">6 月分层</button>
+            <button type="button" class="preset-pill" data-q="七月修复">7 月回前高</button>
+            <button type="button" class="preset-pill" data-q="雪球">雪球为何不同</button>
+            <button type="button" class="preset-pill" data-q="留后">留后算样本外吗</button>
+            <button type="button" class="preset-pill" data-q="分红">分红差</button>
+          </div>
+        </div>
+        <div class="qa-results-grid" id="lqResultsGrid"></div>
+      </div>
+
+      <div class="lab-2col" style="margin-top:14px">
+        <div class="lab-card">
+          <h2 class="card-h">全套 5 阶 Newey–West 配对检验（7 组 · 未校正多重比较）</h2>
+          <div class="table-scroll">
+            <table class="data-table num" id="lqNwTable">
+              <thead>
+                <tr><th>分组</th><th>实验 vs 对照</th><th>年化对数差</th><th>95% 区间</th><th>p 值</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="table-note">口径提醒：全期净几何年化差（GMVP − IV 约 +0.65 pp）与 Newey–West 检验对象（年化净对数收益差约 +0.54 pp，95% 区间 [−2.46, +3.55] pp，p = 0.722）为不同统计量；区间包含 0，现有证据不足以确认差异，亦不可据此断言二者等效。</p>
+        </div>
+
+        <div class="lab-card">
+          <div class="card-head-row">
+            <h2 class="card-h">数据血缘、复算校验与雪球归档凭证</h2>
+            <button type="button" class="ghost-btn is-sm" id="lqOpenSnowImgBtn">查看雪球归档截图</button>
+          </div>
+          <div class="lineage-grid num" id="lqLineageGrid"></div>
+          <p class="table-note">全部数据取自课程公开归档摘要；策略回测计入分红，沪深 300 价格指数不含分红，雪球模拟组合含切换前阶段且采用整数分层权重。</p>
+        </div>
+      </div>
+
+      <!-- Reader-facing Problem-Grouped Evidence Index + Legacy Backup Entry -->
+      <div class="lab-card" style="margin-top:14px">
+        <div class="card-head-row">
+          <div>
+            <h2 class="card-h">按研究问题查找证据</h2>
+            <p class="table-note">按研究环节直达本终端对应图表与数据；如需查阅早期版本布局，可打开独立离线备查页。</p>
+          </div>
+          <a class="ghost-btn is-sm" href="legacy/index.html" target="_blank" rel="noopener noreferrer">旧版研究终端（离线备查）↗</a>
+        </div>
+        <div class="evidence-dir-grid" id="lqEvidenceIndex"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       SLIDE-OVER CONTEXT EVIDENCE DRAWER (Presentation Quick Lookup)
+       ====================================================================== -->
+  <div class="sheet-backdrop" id="evidenceBackdrop" hidden>
+    <aside class="evidence-sheet" id="evidenceSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="sheetTitle">研究依据与口径说明</h2>
+          <p class="sheet-sub" id="sheetSub">—</p>
+        </div>
+        <button type="button" class="ctrl-btn" id="closeSheetBtn" aria-label="关闭依据抽屉">关闭 Esc</button>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </aside>
+  </div>
+
+  <!-- ======================================================================
+       QUICK PROFESSOR Q&A COMMAND MODAL (Instant Lookup from Any Screen)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="qaModalBackdrop" hidden>
+    <div class="qa-modal" id="qaModal" role="dialog" aria-modal="true" aria-labelledby="qaModalTitle" tabindex="-1">
+      <div class="qa-modal-head">
+        <div>
+          <h2 id="qaModalTitle">讲师追问与快速定位</h2>
+          <span class="qa-kbd-hint">↑ / ↓ 选择结果 · Enter 定位 · Esc 返回原焦点</span>
+        </div>
+        <button type="button" class="ctrl-btn" id="qaModalCloseBtn">关闭 Esc</button>
+      </div>
+      <input type="search" id="qaModalInput" class="search-input is-large" placeholder="输入关键词：第51名 / 3亿三日 / 6月分层 / 七月修复 / 35% / 南京银行 / 601009…" aria-label="快速检索追问或股票" autocomplete="off" />
+      <div class="qa-quick-tags" id="qaModalQuickTags">
+        <button type="button" class="preset-pill" data-mq="为什么不选 GMVP">为什么选 IV</button>
+        <button type="button" class="preset-pill" data-mq="3亿三日">3亿三日</button>
+        <button type="button" class="preset-pill" data-mq="第51名">第51名</button>
+        <button type="button" class="preset-pill" data-mq="6月分层">6月分层</button>
+        <button type="button" class="preset-pill" data-mq="七月修复">七月修复</button>
+        <button type="button" class="preset-pill" data-mq="35%">35%上限</button>
+        <button type="button" class="preset-pill" data-mq="南京银行">南京银行</button>
+        <button type="button" class="preset-pill" data-mq="渝农商行">渝农商行</button>
+      </div>
+      <div class="qa-modal-list" id="qaModalList" role="listbox" aria-label="匹配结果列表"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       XUEQIU ARCHIVE IMAGE LIGHTBOX (Offline Local WebP)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="snowLightbox" hidden>
+    <div class="lightbox-card" role="dialog" aria-modal="true" aria-label="雪球模拟组合归档截图" tabindex="-1">
+      <div class="qa-modal-head">
+        <h2>雪球公开模拟组合 ZH3689205（2026-12-16 归档）</h2>
+        <button type="button" class="ctrl-btn" id="snowLightboxClose">关闭 Esc</button>
+      </div>
+      <img id="snowLightboxImg" alt="雪球公开模拟组合 ZH3689205 2026-12-16 归档截图" />
+      <p class="table-note">说明：2026-11-18 按 M0a 分层建仓，2026-11-25 切换至 M4 30 股 4%/3% 整数分层，截至 2026-12-16 14:07（北京时间），页面顶栏净值 0.9866（累计 −1.34%）。图中悬浮点为 12 月 4 日。此记录含切换前阶段，不能代表 IV 实盘业绩。</p>
+    </div>
+  </div>
+
+  <div class="pres-toast" id="appToast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/release-data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/story-v9.js"></script>
+  <script src="assets/presentation.js"></script>
+  <script src="assets/research-lab.js"></script>
+  <script src="assets/app-v9.js"></script>
+</body>
+</html>
