@@ -1211,11 +1211,12 @@ def build_main_deck(D: dict):
     bench_ret = f"{snap_rec['benchmark_return']*100:+.2f}%".replace("-", "−")
     snap_mm_dd = snap_rec["snapshot_date"][5:]
     chart_mm_dd = snap_rec["chart_latest_date"][5:]
+    chart_end_mm_dd = snap_rec.get("chart_curve_end_date", snap_rec["chart_latest_date"])[5:]
     add_tb(s, 3.86, 5.89, 2.78, 0.32, nav_str, size=13.2, bold=True, color=INK, force_serif=True)
     add_tb(
-        s, 3.86, 6.24, 2.86, 0.56,
-        f"截至 {snap_mm_dd}（含切换前 M0a · 跑赢 {snap_rec['rank_beat_pct']:.2f}%）\n图表 {chart_mm_dd} 点 {chart_ret} vs 沪深300 {bench_ret}",
-        size=9.5, color=INK, line_spacing=1.22,
+        s, 3.86, 6.24, 2.90, 0.56,
+        f"截至 {snap_mm_dd}（含 M0a · 跑赢 {snap_rec['rank_beat_pct']:g}%）\n曲线至 {chart_end_mm_dd}｜图例 {chart_mm_dd} {chart_ret} vs {bench_ret}",
+        size=9.1, color=INK, line_spacing=1.22,
     )
     callout_ids = track_ids(s, n1b)
 
@@ -1239,7 +1240,7 @@ def build_main_deck(D: dict):
     add_speaker_notes(s, (
         "【时长与动画】0:35｜自动出左图与切换说明 → [点击1] 出右侧 3 条研究边界。\n"
         "【3 句核心提词】\n"
-        f"1. 左图雪球组合 {xv['portfolio_code']}：11-18 按 M0a 建仓，11-25 切换 M4 30 股 4%/3% 分层（换手约 16%）；{snap_mm_dd} 净值 {snap_rec['unit_nav']:.4f}（累计 {snap_rec['cum_return']*100:+.2f}%，含切换前 M0a；图表 {chart_mm_dd} 点 {chart_ret} vs 沪深300 {bench_ret}）。\n"
+        f"1. 左图雪球组合 {xv['portfolio_code']}：11-18 按 M0a 建仓，11-25 切换 M4 30 股 4%/3% 分层（换手约 16%）；{snap_mm_dd} 净值 {snap_rec['unit_nav']:.4f}（累计 {snap_rec['cum_return']*100:+.2f}%，当日 {snap_rec['daily_return']*100:+.2f}%，含切换前 M0a；曲线延至 {chart_end_mm_dd}，图例 {chart_mm_dd} 点 {chart_ret} vs 沪深300 {bench_ret}）。\n"
         "2. [点击] 三条诚实边界：其一，25–26 为历史留后区间且未校多重比较，需事前实盘检验。\n"
         "3. 其二，全期 +87.07pp 含约 10–12pp 股息差，专户须切全收益指数 H00300；其三，雪球限整数，下一步并行记录小数 IV 权重并落地 ≤35% 行业上限。\n"
         f"【必报数字】{xv['portfolio_code']} / {snap_mm_dd} 净值 {snap_rec['unit_nav']:.4f} ({snap_rec['cum_return']*100:+.2f}%) / 股息差 10–12pp / 单行业 ≤35%"
